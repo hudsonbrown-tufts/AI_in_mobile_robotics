@@ -1,0 +1,6 @@
+name: Finger Safe
+description: "Midterm 2: a USB camera looks down at white paper; a CNN counts the fingers shown. Press the button, show the 3-number code and the safe opens (a LEGO motor, driven by the laptop over MQTT); press again to close."
+icon: 🔐
+version: "1.0.0"
+ports: []
+bricks: []

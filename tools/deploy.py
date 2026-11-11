@@ -53,8 +53,21 @@ def run(cmd, check=True, timeout=None, quiet=False):
         return None
 
 
+def add_app_lab_adb_to_path():
+    """App Lab ships its own adb (Arduino15/packages/arduino/tools/adb/<version>/); use it if adb isn't on PATH."""
+    if shutil.which("adb"):
+        return
+    for base in (Path(os.environ.get("LOCALAPPDATA", "")) / "Arduino15", Path.home() / ".arduino15",
+                 Path.home() / "Library" / "Arduino15"):
+        found = sorted((base / "packages" / "arduino" / "tools" / "adb").glob("*/adb*"))
+        if found:
+            os.environ["PATH"] = str(found[-1].parent) + os.pathsep + os.environ.get("PATH", "")
+            return
+
+
 def find_adb_board():
     """Return ('adb', None) if exactly one board answers over USB, else None."""
+    add_app_lab_adb_to_path()
     if not shutil.which("adb"):
         return None
     print("Trying USB (adb) ...", end=" ", flush=True)

@@ -1,0 +1,4 @@
+# OpenCV (cv2) is already in App Lab's Python container (4.13 on 2026-11-11); listing
+# opencv-python-headless here made the installer fail ("no solution found").
+numpy
+paho-mqtt>=2.0

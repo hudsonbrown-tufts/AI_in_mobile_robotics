@@ -40,9 +40,9 @@ BUILD = HERE / "build"
 OUT = HERE / "step_counter_explained.mp4"
 W_PX, H_PX = 1920, 1080
 VOICE = "Microsoft Zira Desktop"
-VOICE_RATE = 3                     # System.Speech: -10 (slow) .. 10 (fast)
-GAP_S = 0.2                        # pause between sentences
-TAIL_S = 0.5                        # pause at the end of each scene
+VOICE_RATE = 0                     # System.Speech: -10 (slow) .. 10 (fast)
+GAP_S = 0.9                        # pause between sentences
+TAIL_S = 2.5                        # pause at the end of each scene
 
 DARK = "#1d2433"
 BLUE, GREEN, RED, ORANGE, PURPLE = "#1a56c4", "#2e9d4f", "#d63a2f", "#c77800", "#7b4fb0"
@@ -52,101 +52,81 @@ CHANNELS = ["ax", "ay", "az", "gx", "gy", "gz"]
 SPM = 120
 
 # ---------------------------------------------------------------- the script --
-# Each scene: title, its sentences as (spoken, caption), and "why" cards as
-# (from fraction of the scene, title, text).
+# Each scene: title, its sentences, and "why" cards as (from fraction of the
+# scene, title, text). Every sentence is BOTH what the voice says and the
+# caption on screen, word for word, so they always match. (Words are written
+# so the voice reads them right: no symbols like μ or ±.)
 SCENES = [
     {"title": "How the ankle step counter works",
-     "lines": [("How the step counter works, from the network to back propagation.",
-                "How the step counter works, from the network to backpropagation.")],
+     "lines": ["This is how the ankle step counter works, from the neural network to back propagation."],
      "why": []},
     {"title": "1 · The sensor",
-     "lines": [("The ankle sensor feels one leg: each swing is a stride, or two steps.",
-                "The ankle sensor feels one leg: each swing is a stride, or 2 steps."),
-               ("It sends six signals, fifty times a second.", "It sends 6 signals, 50 times a second.")],
+     "lines": ["The sensor on the right ankle feels one leg. Each swing of that leg is one stride, which is two steps.",
+               "It sends six signals, fifty times a second: three for acceleration, and three for rotation."],
      "why": []},
     {"title": "2 · The 2-second window",
-     "lines": [("Every quarter second, the network reads the last two seconds, scaled to the same size.",
-                "Every 0.24 s, the network reads the last 2 seconds, scaled to the same size.")],
+     "lines": ["Every quarter of a second, the network reads the last two seconds of motion.",
+               "The signals are scaled so all six are about the same size."],
      "why": [(0.0, "Scaling, no activation", "Accel ÷ 2 g and gyro ÷ 500 °/s puts all six signals at about −1…+1, "
                                              "so none drowns out the others. These are just measurements, so "
                                              "there is no activation yet.")]},
     {"title": "3 · Layer 1: convolution → ReLU → max-pool",
-     "lines": [("Layer one slides sixteen filters along the signals, since a stride looks the same anywhere.",
-                "Layer 1 slides 16 filters along the signals, since a stride looks the same anywhere."),
-               ("ReLU keeps positive matches and zeroes the rest. Without it, the layers would collapse into one.",
-                "ReLU keeps positive matches and zeroes the rest. Without it, the layers collapse into one."),
-               ("Max pooling halves the length.", "Max-pool halves the length.")],
+     "lines": ["Layer one slides sixteen small filters along the signals, because a stride looks the same "
+               "wherever it falls.",
+               "ReLU keeps the positive matches and sets the rest to zero. Without it, the layers would collapse "
+               "into one.",
+               "Max pooling keeps the stronger of each pair, and halves the length."],
      "why": [(0.0, "Convolution", "One small filter is reused at every position in the window, so it finds a heel "
                                   "spike or a swing anywhere. 688 weights instead of tens of thousands."),
-             (0.42, "ReLU: a = max(0, z)", "\"Is this pattern here? How much, or not at all.\" Without a "
+             ("line1", "ReLU: a = max(0, z)", "\"Is this pattern here? How much, or not at all.\" Without a "
                                           "non-linear step, three layers equal one plain filter. Its slope is 1 "
                                           "when on, so gradients pass back without shrinking."),
-             (0.72, "Max-pool", "Keep the stronger of each pair of neighbours: half as long, so the next layer "
+             ("line2", "Max-pool", "Keep the stronger of each pair of neighbours: half as long, so the next layer "
                                 "sees twice as far back, and small timing shifts don't matter.")]},
     {"title": "4 · Layers 2 and 3: the same recipe, seeing farther",
-     "lines": [("Layers two and three repeat this, each seeing farther back.",
-                "Layers 2 and 3 repeat this, each seeing farther back: about 0.7 s by layer 3.")],
+     "lines": ["Layers two and three repeat the same recipe. Each one sees farther back in time, about 0.7 seconds "
+               "by layer three."],
      "why": [(0.0, "Why stack layers", "Each layer combines the last one's patterns into longer ones: spike → "
                                        "'swing then heel strike' → most of a stride. Pooling doubles how far back "
                                        "each layer can see.")]},
     {"title": "5 · Average over time",
-     "lines": [("Averaging over time keeps how much stride is present, not where.",
-                "Averaging over time keeps HOW MUCH stride is present, not WHERE: exactly what a rate needs.")],
+     "lines": ["Averaging over time keeps how much stride pattern is in the window, not where it is. That is exactly "
+               "what a rate needs."],
      "why": [(0.0, "Why an average", "The step rate shouldn't depend on where in the window a stride lands. "
                                      "The average throws away 'where' and keeps 'how much'. No activation needed.")]},
     {"title": "6 · Two heads: a guess and an uncertainty",
-     "lines": [("Two heads give a guess, and an uncertainty.",
-                "Two heads give a guess μ and an uncertainty σ, for cadence and for walking speed."),
-               ("Softplus keeps both positive.", "Softplus keeps both positive.")],
+     "lines": ["Two heads give a best guess and an uncertainty, for cadence and for walking speed.",
+               "Softplus keeps both of them positive."],
      "why": [(0.0, "Softplus: ln(1 + eᶻ)", "A cadence and a spread can't be negative. Softplus is a smooth ReLU "
                                           "that never goes flat, so learning never gets stuck. +0.01 keeps σ "
                                           "from ever being 0.")]},
     {"title": "7 · Training in PyTorch: backpropagation",
-     "lines": [("Training runs in PyTorch. At first, the guess is wrong.",
-                "Training runs in PyTorch. At first, the guess is wrong."),
-               ("The loss punishes confident mistakes, and needless vagueness.",
-                "The loss punishes confident mistakes AND needless vagueness."),
-               ("Backward runs the chain rule in reverse, giving every weight a gradient.",
-                "loss.backward() runs the chain rule in reverse, giving every weight a gradient."),
-               ("Adam nudges each weight downhill, sixty-six times through the walks.",
-                "Adam nudges each weight downhill, 66 times through all the walks.")],
+     "lines": ["Training runs in PyTorch on the laptop. At first, the network's guess is wrong.",
+               "The loss punishes confident mistakes, and it also punishes needless vagueness.",
+               "Calling backward on the loss runs the chain rule in reverse, and gives every weight a gradient.",
+               "Adam then nudges each weight downhill. This repeats 66 times through all the walks."],
      "why": [(0.0, "The loss", "L = ln σ + (y − μ)² / (2σ²). A small σ with a big error costs a lot; a big σ "
                                "costs too. So σ learns to match the network's real mistakes."),
-             (0.45, "Backpropagation", "PyTorch recorded every calculation in the forward pass. The chain rule, "
+             ("line2", "Backpropagation", "PyTorch recorded every calculation in the forward pass. The chain rule, "
                                        "run backwards through it, says how much each of the 8,564 weights "
                                        "caused the error.")]},
     {"title": "8 · Why 5 networks",
-     "lines": [("Why five networks? One can't tell when it's out of its depth.",
-                "Why 5 networks? One network can't tell when it's out of its depth."),
-               ("Five copies start differently, and trust each walk differently.",
-                "5 copies start from different random weights and trust each walk differently."),
-               ("Where the data is clear, they agree. Where it isn't, they disagree, and the uncertainty grows.",
-                "Where the data is clear, they agree. Where it isn't, they disagree, and the ± grows.")],
+     "lines": ["Why five networks? One network can't tell when it is out of its depth.",
+               "Five copies start from different random weights, and trust each walk differently.",
+               "Where the data is clear, they agree. Where it isn't, they disagree, and the uncertainty grows."],
      "why": [(0.0, "Why 5", "One network's σ only knows 'this window is ambiguous'. On motion it never saw it can "
                             "be confidently wrong. Disagreement between copies catches that. 5 is enough to "
                             "measure a spread and still fast on the board.")]},
     {"title": "9 · From windows to a step count ±",
-     "lines": [("The board adds cadence times time, and the uncertainty adds up too.",
-                "Every 0.24 s the board adds cadence × time, and the uncertainty adds up too."),
-               ("COUNT_SENTENCE", "COUNT_CAPTION")],
+     "lines": ["Every quarter of a second, the board adds cadence times time, and the uncertainty adds up too.",
+               "COUNT_SENTENCE"],
      "why": []},
     {"title": "10 · Laptop → board",
-     "lines": [("PyTorch trains on the laptop; the board just runs the frozen network.",
-                "PyTorch trains on the laptop. The board just runs the frozen network (numpy, no backprop).")],
+     "lines": ["PyTorch trains on the laptop. The board just runs the frozen network, with no back propagation."],
      "why": []},
 ]
-
-
-def number_words(n):
-    ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen " \
-           "sixteen seventeen eighteen nineteen".split()
-    tens = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
-    if n < 20:
-        return ones[n]
-    if n < 100:
-        return tens[n // 10] + ("" if n % 10 == 0 else "-" + ones[n % 10])
-    rest = n % 100
-    return ones[n // 100] + " hundred" + ("" if rest == 0 else " " + number_words(rest))
+# Internally each line is (spoken, caption); they are always the same text.
+SCENES = [dict(sc, lines=[(s, s) for s in sc["lines"]]) for sc in SCENES]
 
 
 # ---------------------------------------------------------------- data --------
@@ -356,7 +336,9 @@ def base(fig, sc, t, length, caps):
     fig.add_artist(Rectangle((0, 0), 1, 0.12, transform=fig.transFigure, color=DARK, zorder=5))
     fig.text(0.5, 0.06, textwrap.fill(cap, 92), ha="center", va="center", color="white", fontsize=25,
              zorder=6, linespacing=1.3)
-    cards = [c for c in sc["why"] if t / length >= c[0]]
+    def card_start(c):          # a fraction of the scene, or "lineN" = when sentence N starts
+        return caps[int(c[0][4:])][0] / length if isinstance(c[0], str) else c[0]
+    cards = [c for c in sc["why"] if t / length >= card_start(c)]
     if cards:
         _, title, body = cards[-1]
         fig.add_artist(FancyBboxPatch((0.695, 0.17), 0.28, 0.69, boxstyle="round,pad=0.008,rounding_size=0.015",
@@ -465,8 +447,11 @@ def scene3(fig, t, T, D):
     ax.set_xticks([])
     ax.set_xlim(0, 99)
     clean(ax)
-    p = int(min(1.0, u / 0.4) * (len(z) - 1))
-    if u < 0.42:
+    # phases follow the narration: slide (sentence 0), ReLU (sentence 1), max-pool, then all 16 (sentence 2)
+    l1, l2 = D["_line_u"][1], D["_line_u"][2]
+    l3 = l2 + 0.45 * (1 - l2)
+    p = int(min(1.0, u / (0.95 * l1)) * (len(z) - 1))
+    if u < l1:
         ax.add_patch(Rectangle((p - 0.5, -1.4), 7, 2.3 * 5 + 2.8, fc=ORANGE, alpha=0.25, ec=ORANGE, lw=2.5))
     kin = fig.add_axes([0.05, 0.43, 0.07, 0.13])
     kin.imshow(D["kernel"], cmap="coolwarm", aspect="auto")
@@ -476,14 +461,14 @@ def scene3(fig, t, T, D):
     ao = fig.add_axes([0.16, 0.2, 0.49, 0.33])
     clean(ao)
     eq = r"$z_t = b + \Sigma_i\,\Sigma_k\; W_{i,k}\, x_{i,t+k}$"
-    if u < 0.42:
+    if u < l1:
         ao.plot(np.arange(p + 1), z[:p + 1], color=ORANGE, lw=2.5)
         ao.set_xlim(0, len(z))
         ao.set_ylim(z.min() * 1.1, z.max() * 1.1)
         ao.axhline(0, color="#999999", lw=1)
         ao.set_title("filter output z, one value per position", fontsize=17)
-    elif u < 0.72:
-        a = ramp(u, 0.42, 0.55)
+    elif u < l2:
+        a = ramp(u, l1, l1 + 0.12)
         ao.plot(z, color="#bbbbbb", lw=2)
         ao.fill_between(np.arange(len(z)), np.minimum(z, 0), 0, color=RED, alpha=0.35 * (1 - a))
         ao.plot(relu, color=ORANGE, lw=3, alpha=a)
@@ -492,15 +477,15 @@ def scene3(fig, t, T, D):
         ao.set_title(f"ReLU: negatives → 0   ({D['relu_off']:.0%} of all values in layers 1–3 switched off)",
                      fontsize=17)
         eq = r"$a_t = \mathrm{max}(0,\; z_t)$"
-    elif u < 0.86:
-        a = ramp(u, 0.72, 0.8)
+    elif u < l3:
+        a = ramp(u, l2, l2 + 0.08)
         ao.plot(relu, color="#cccccc", lw=2)
         ao.step(np.arange(len(pool)) * 2 + 1, pool, where="mid", color=PURPLE, lw=3, alpha=a)
         ao.set_xlim(0, len(z))
         ao.set_title("max-pool: keep the stronger of each pair  (94 → 47 values)", fontsize=17)
         eq = r"$p_t = \mathrm{max}(a_{2t},\; a_{2t+1})$"
     else:
-        a = ramp(u, 0.86, 0.95)
+        a = ramp(u, l3, l3 + 0.08)
         ao.imshow(D["acts"]["relu1"], aspect="auto", cmap="magma", alpha=a)
         ao.set_title("all 16 filters together: layer 1's output (16 × 94)", fontsize=17)
         ao.set_yticks([])
@@ -637,14 +622,17 @@ def scene7(fig, t, T, D):
     rt = fig.add_axes([0.42, 0.2, 0.25, 0.38])
     rt.axis("off")
     g = np.linspace(0, 200, 500)
-    if u < 0.16:
-        net_boxes(top, pulse=0.5 + 5 * u / 0.16)
+    # phases follow the narration: forward + loss (sentences 0, 1), backward (2), chain rule + Adam, epochs (3)
+    l1, l2, l3 = D["_line_u"][1:4]
+    l4 = l3 + 0.5 * (1 - l3)
+    if u < l1:
+        net_boxes(top, pulse=0.5 + 5 * min(1.0, u / (0.8 * l1)))
         low.plot(g, gauss(g, SPM * o[0], SPM * o[1]), color=NET[0], lw=3)
         low.axvline(y, color=RED, ls="--", lw=2.5)
         low.set_title(f"before training: {SPM * o[0]:.0f} ± {SPM * o[1]:.0f} steps/min (true {y:.0f})", fontsize=16)
         rt.text(0, 0.8, "1. Forward pass", fontsize=24, weight="bold", color=DARK)
         rt.text(0, 0.6, "a batch of windows flows\nthrough the network", fontsize=18)
-    elif u < 0.36:
+    elif u < l2:
         net_boxes(top)
         low.plot(g, gauss(g, SPM * o[0], SPM * o[1]), color=NET[0], lw=3)
         low.axvline(y, color=RED, ls="--", lw=2.5)
@@ -653,8 +641,8 @@ def scene7(fig, t, T, D):
         rt.text(0, 0.8, "2. Loss", fontsize=24, weight="bold", color=DARK)
         rt.text(0, 0.55, r"$L = \ln\sigma + \frac{(y-\mu)^2}{2\sigma^2}$", fontsize=26)
         rt.text(0, 0.3, f"= {D['init_loss']:.2f} for this window", fontsize=18)
-    elif u < 0.58:
-        v = (u - 0.36) / 0.22
+    elif u < l3:
+        v = min(1.0, (u - l2) / (0.8 * (l3 - l2)))
         order = ["heads", "average", "layer 3", "layer 2", "layer 1"]
         gmax = max(D["grad_norm"].values())
         glow = {}
@@ -672,7 +660,7 @@ def scene7(fig, t, T, D):
             if n in glow:
                 low.text(0.02, y0, f"|∂L/∂w| {n}: {D['grad_norm'][n]:.2f}", fontsize=17, transform=low.transAxes)
                 y0 -= 0.16
-    elif u < 0.74:
+    elif u < l4:
         net_boxes(top, glow={"heads": 1.0})
         low.axis("off")
         rt.axis("off")
@@ -681,13 +669,13 @@ def scene7(fig, t, T, D):
                  rf"$\partial\mu/\partial z = \mathrm{{sigmoid}}(z) = {ch['sigmoid']:.3f}$",
                  rf"$\partial z/\partial w = f_{{{ch['j'] + 1}}} = {ch['feature']:.3f}$",
                  rf"$\partial L/\partial w = {ch['product']:.3f}$   (PyTorch: {ch['grad']:.3f})",
-                 rf"$w \leftarrow w - \eta\,\partial L/\partial w$:  {ch['w']:.4f} → {ch['w_new_sgd']:.4f}"]
+                 rf"$w \leftarrow w - \eta\,\partial L/\partial w$:  {ch['w']:.6f} → {ch['w_new_sgd']:.6f}"]
         for i, s in enumerate(lines):
             fig.text(0.06, 0.55 - 0.065 * i, s, fontsize=22 if i else 18, color=DARK if i < 5 else BLUE,
-                     alpha=ramp(u, 0.58 + 0.025 * i, 0.6 + 0.025 * i))
-        fig.text(0.06, 0.6, "4. Chain rule on one weight, then Adam's step", fontsize=24, weight="bold", color=DARK)
+                     alpha=ramp(u, l3 + (l4 - l3) * 0.06 * i, l3 + (l4 - l3) * (0.06 * i + 0.05)))
+        fig.text(0.06, 0.625, "4. Chain rule on one weight, then Adam's step", fontsize=24, weight="bold", color=DARK)
     else:
-        v = ramp(u, 0.74, 0.97)
+        v = ramp(u, l4, l4 + 0.85 * (1 - l4))
         net_boxes(top)
         curve = D["loss_curve"]
         n = max(1, int(v * len(curve)))
@@ -707,9 +695,9 @@ def scene7(fig, t, T, D):
         ax.set_title(f"guess: {SPM * mu:.0f} ± {SPM * sd:.0f} steps/min", fontsize=17)
         ax.tick_params(labelsize=13)
         clean(ax)
-        fig.text(0.06, 0.6, "5. Repeat for every batch, every epoch", fontsize=24, weight="bold", color=DARK)
+        fig.text(0.06, 0.625, "5. Repeat for every batch, every epoch", fontsize=24, weight="bold", color=DARK)
     low.tick_params(labelsize=13)
-    if u < 0.36:
+    if u < l2:
         low.set_yticks([])
         low.set_xlim(0, 200)
         low.set_xlabel("cadence (steps/min)", fontsize=15)
@@ -719,8 +707,11 @@ def scene7(fig, t, T, D):
 def scene8(fig, t, T, D):
     u = t / T
     n = len(NET)
+    # follows the narration: the 5 copies (sentence 1), agree, then disagree (sentence 2), then the equation
+    l1, l2 = D["_line_u"][1], D["_line_u"][2]
+    l_unf, l_eq = l2 + 0.35 * (1 - l2), l2 + 0.7 * (1 - l2)
     for k in range(n):
-        a = ramp(u, 0.04 * k, 0.04 * k + 0.12)
+        a = ramp(u, 0.5 * l1 + 0.025 * k, 0.5 * l1 + 0.025 * k + 0.06)
         if a <= 0:
             continue
         ax = fig.add_axes([0.05 + 0.125 * k, 0.63, 0.11, 0.19])
@@ -731,9 +722,9 @@ def scene8(fig, t, T, D):
         ax.set_ylim(0, max(3, D["trust"].max()))
         ax.set_title(f"network {k + 1}", fontsize=17, color=NET[k], weight="bold", alpha=a)
         ax.set_xlabel("trust in each recording", fontsize=12, alpha=a)
-    for col, (key, true, lo_u, title) in enumerate((("typ", D["true_typ"], 0.3, "normal walking: they agree"),
-                                                    ("unf", D["true_unf"], 0.62, "unusual moment: they disagree"))):
-        a = ramp(u, lo_u, lo_u + 0.12)
+    for col, (key, true, lo_u, title) in enumerate((("typ", D["true_typ"], l2, "normal walking: they agree"),
+                                                    ("unf", D["true_unf"], l_unf, "unusual moment: they disagree"))):
+        a = ramp(u, lo_u, lo_u + 0.06)
         if a <= 0:
             continue
         ax = fig.add_axes([0.06 + 0.32 * col, 0.19, 0.28, 0.24])
@@ -750,10 +741,10 @@ def scene8(fig, t, T, D):
         ax.set_title(f"{title}\ncombined {SPM * e['rate']:.0f} ± {SPM * e['rate_sd']:.0f} (true {true:.0f})",
                      fontsize=16, alpha=a)
         clean(ax)
-    if u > 0.85:
+    if u > l_eq:
         fig.text(0.06, 0.54, r"$\bar\sigma^2 = \frac{1}{5}\Sigma_k\,\sigma_k^2 + \frac{1}{5}\Sigma_k\,(\mu_k-\bar\mu)^2$"
                              "    own unsureness + disagreement", fontsize=21, color=DARK,
-                 alpha=ramp(u, 0.85, 0.93))
+                 alpha=ramp(u, l_eq, l_eq + 0.06))
 
 
 def scene9(fig, t, T, D):
@@ -819,7 +810,7 @@ def scene10(fig, t, T, D):
 
 
 DRAW = [scene0, scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9, scene10]
-MIN_LEN = [3.0, 5.0, 4.0, 8.0, 4.0, 4.0, 5.0, 11.0, 8.0, 6.0, 4.0]
+MIN_LEN = [5.0, 11.0, 10.0, 24.0, 11.0, 10.0, 12.0, 36.0, 20.0, 15.0, 8.0]
 
 
 # ---------------------------------------------------------------- rendering ---
@@ -841,6 +832,7 @@ def render_scene(args):
     for f in range(n):
         t = f / fps
         base(fig, sc, t, length, caps)
+        D["_line_u"] = [s / length for s, _ in caps]     # when each sentence starts (fraction of the scene)
         DRAW[i](fig, t, length, D)
         fig.canvas.draw()
         proc.stdin.write(fig.canvas.buffer_rgba().tobytes())
@@ -863,9 +855,8 @@ def main():
     if D["walk"]:
         f = D["walk"]["final"]
         n, pm, counted = int(round(f["steps"])), int(round(1.96 * f["steps_sd"])), D["walk"]["counted"]
-        scenes[9]["lines"][1] = (f"You counted {number_words(counted)}. The network said {number_words(n)}, "
-                                 f"plus or minus {number_words(pm)}.",
-                                 f"You counted {counted} steps. The network said {n} ± {pm}.")
+        line = f"You counted {counted} steps. The network said {n}, plus or minus {pm}."
+        scenes[9]["lines"][1] = (line, line)
     D["scenes"] = scenes
     data_path = BUILD / "data.pkl"
     data_path.write_bytes(pickle.dumps(D))

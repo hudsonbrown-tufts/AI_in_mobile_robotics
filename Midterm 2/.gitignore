@@ -1,0 +1,16 @@
+__pycache__/
+testing/data_fake/
+# copied into the app by deploy_safe.py (the originals are in this folder)
+finger-safe/python/config.py
+finger-safe/python/camera.py
+finger-safe/python/paper_box.py
+finger-safe/python/finger_net.py
+finger-safe/python/safe.py
+finger-safe/python/models/
+finger-safe/python/calibration.json
+finger-safe/python/calibration_empty.png
+# made on the laptop while running
+lock_state.json
+# hand photos stay on this laptop (the GitHub repo is public)
+data/
+figures/mistakes.png

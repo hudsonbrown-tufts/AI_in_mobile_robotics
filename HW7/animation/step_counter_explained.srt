@@ -1,83 +1,87 @@
 1
-00:00:00,400 --> 00:00:03,605
-How the step counter works, from the network to backpropagation.
+00:00:00,400 --> 00:00:07,920
+This is how the ankle step counter works, from the neural network to back propagation.
 
 2
-00:00:04,055 --> 00:00:07,643
-The ankle sensor feels one leg: each swing is a stride, or 2 steps.
+00:00:08,370 --> 00:00:16,071
+The sensor on the right ankle feels one leg. Each swing of that leg is one stride, which is two steps.
 
 3
-00:00:07,693 --> 00:00:10,270
-It sends 6 signals, 50 times a second.
+00:00:16,121 --> 00:00:25,034
+It sends six signals, fifty times a second: three for acceleration, and three for rotation.
 
 4
-00:00:10,720 --> 00:00:15,122
-Every 0.24 s, the network reads the last 2 seconds, scaled to the same size.
+00:00:25,484 --> 00:00:30,810
+Every quarter of a second, the network reads the last two seconds of motion.
 
 5
-00:00:15,572 --> 00:00:19,484
-Layer 1 slides 16 filters along the signals, since a stride looks the same anywhere.
+00:00:30,860 --> 00:00:36,503
+The signals are scaled so all six are about the same size.
 
 6
-00:00:19,534 --> 00:00:24,323
-ReLU keeps positive matches and zeroes the rest. Without it, the layers collapse into one.
+00:00:36,953 --> 00:00:44,328
+Layer one slides sixteen small filters along the signals, because a stride looks the same wherever it falls.
 
 7
-00:00:24,373 --> 00:00:25,974
-Max-pool halves the length.
+00:00:44,378 --> 00:00:52,271
+ReLU keeps the positive matches and sets the rest to zero. Without it, the layers would collapse into one.
 
 8
-00:00:26,424 --> 00:00:29,974
-Layers 2 and 3 repeat this, each seeing farther back: about 0.7 s by layer 3.
+00:00:52,321 --> 00:01:00,503
+Max pooling keeps the stronger of each pair, and halves the length.
 
 9
-00:00:30,424 --> 00:00:33,974
-Averaging over time keeps HOW MUCH stride is present, not WHERE: exactly what a rate needs.
+00:01:00,953 --> 00:01:11,819
+Layers two and three repeat the same recipe. Each one sees farther back in time, about 0.7 seconds by layer three.
 
 10
-00:00:34,424 --> 00:00:36,424
-Two heads give a guess μ and an uncertainty σ, for cadence and for walking speed.
+00:01:12,269 --> 00:01:22,150
+Averaging over time keeps how much stride pattern is in the window, not where it is. That is exactly what a rate needs.
 
 11
-00:00:36,474 --> 00:00:38,974
-Softplus keeps both positive.
+00:01:22,600 --> 00:01:27,996
+Two heads give a best guess and an uncertainty, for cadence and for walking speed.
 
 12
-00:00:39,424 --> 00:00:42,684
-Training runs in PyTorch. At first, the guess is wrong.
+00:01:28,046 --> 00:01:34,150
+Softplus keeps both of them positive.
 
 13
-00:00:42,734 --> 00:00:45,430
-The loss punishes confident mistakes AND needless vagueness.
+00:01:34,600 --> 00:01:41,042
+Training runs in PyTorch on the laptop. At first, the network's guess is wrong.
 
 14
-00:00:45,480 --> 00:00:48,429
-loss.backward() runs the chain rule in reverse, giving every weight a gradient.
+00:01:41,092 --> 00:01:46,636
+The loss punishes confident mistakes, and it also punishes needless vagueness.
 
 15
-00:00:48,479 --> 00:00:51,872
-Adam nudges each weight downhill, 66 times through all the walks.
+00:01:46,686 --> 00:01:52,624
+Calling backward on the loss runs the chain rule in reverse, and gives every weight a gradient.
 
 16
-00:00:52,322 --> 00:00:55,402
-Why 5 networks? One network can't tell when it's out of its depth.
+00:01:52,674 --> 00:02:10,150
+Adam then nudges each weight downhill. This repeats 66 times through all the walks.
 
 17
-00:00:55,452 --> 00:00:58,302
-5 copies start from different random weights and trust each walk differently.
+00:02:10,600 --> 00:02:16,170
+Why five networks? One network can't tell when it is out of its depth.
 
 18
-00:00:58,352 --> 00:01:03,520
-Where the data is clear, they agree. Where it isn't, they disagree, and the ± grows.
+00:02:16,220 --> 00:02:21,724
+Five copies start from different random weights, and trust each walk differently.
 
 19
-00:01:03,970 --> 00:01:06,974
-Every 0.24 s the board adds cadence × time, and the uncertainty adds up too.
+00:02:21,774 --> 00:02:31,004
+Where the data is clear, they agree. Where it isn't, they disagree, and the uncertainty grows.
 
 20
-00:01:07,024 --> 00:01:11,599
-You counted 111 steps. The network said 110 ± 6.
+00:02:31,454 --> 00:02:38,202
+Every quarter of a second, the board adds cadence times time, and the uncertainty adds up too.
 
 21
-00:01:12,049 --> 00:01:15,599
-PyTorch trains on the laptop. The board just runs the frozen network (numpy, no backprop).
+00:02:38,252 --> 00:02:47,443
+You counted 111 steps. The network said 110, plus or minus 6.
+
+22
+00:02:47,893 --> 00:02:56,977
+PyTorch trains on the laptop. The board just runs the frozen network, with no back propagation.
