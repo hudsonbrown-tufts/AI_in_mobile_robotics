@@ -1,0 +1,3 @@
+__pycache__/
+# synthetic test route (testing/sim_route.py regenerates it)
+data/sim/

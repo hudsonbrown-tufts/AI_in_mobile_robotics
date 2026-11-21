@@ -1,0 +1,11 @@
+{
+ "mode": "demo",
+ "seconds": 116.5,
+ "steps": 98.8,
+ "ticks": 447,
+ "reached": 18,
+ "K": 18,
+ "arrived": true,
+ "wrong_ticks": 0,
+ "recorded": "2026-11-21 13:43:25"
+}

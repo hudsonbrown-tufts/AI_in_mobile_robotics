@@ -1,0 +1,13 @@
+{
+  "steps": 19,
+  "direction": "up",
+  "stairs": 18,
+  "rise_m": 0.178,
+  "run_m": 0.33,
+  "distance_m": 5.94,
+  "height_m": 3.204,
+  "recorded": "2026-11-21 13:21:33",
+  "auto_steps": 20,
+  "label_note": "typed 19 steps = 9.5 strides, found 10 (threshold 132 deg/s), up 3.20 m",
+  "labels_ok": true
+}

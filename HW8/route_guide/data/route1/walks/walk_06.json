@@ -1,0 +1,11 @@
+{
+ "mode": "dagger",
+ "seconds": 101.9,
+ "steps": 93.3,
+ "ticks": 390,
+ "reached": 18,
+ "K": 18,
+ "arrived": true,
+ "wrong_ticks": 148,
+ "recorded": "2026-11-21 14:00:44"
+}

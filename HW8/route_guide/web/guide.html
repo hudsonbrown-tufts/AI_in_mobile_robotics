@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Route Guide</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  main { min-height: 100vh; display: flex; flex-direction: column; }
+  .bigbox { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; min-height: 52vh; }
+  .bigbox .ico { font-size: 140px; }
+  .bigbox .txt { font-size: 40px; }
+  .bigbox .sub { font-size: 20px; margin-top: 14px; }
+  .bigbox.arrived { background: var(--green); }
+  .bigbox.idle { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <h1 class="grow">Route guide <span class="muted" id="routeName"></span></h1>
+    <span class="chip" id="board">connecting...</span>
+  </div>
+  <div class="bigbox idle" id="box">
+    <div class="ico" id="ico">&#9873;</div>
+    <div class="txt" id="txt">Stand at the start</div>
+    <div class="sub" id="sub">then press Start</div>
+  </div>
+  <div class="bar" style="margin-top:12px"><div id="progress"></div></div>
+  <div class="row muted" style="margin-top:6px">
+    <span class="grow" id="info"></span>
+    <label class="row"><input type="checkbox" id="voice" checked> voice</label>
+  </div>
+  <button class="huge primary" id="startBtn" style="margin-top:12px">Start</button>
+  <button class="huge hidden" id="stopBtn" style="margin-top:12px">Stop</button>
+  <div class="err" id="err"></div>
+  <p class="muted" style="text-align:center"><a href="/train">training page</a></p>
+</main>
+<script src="/static/common.js"></script>
+<script>
+let lastText = "";
+
+$("startBtn").onclick = async () => {
+  $("err").textContent = "";
+  try {
+    await api("/api/guide/start", {});
+    lastText = "";
+    keepAwake(true);
+    say("Starting. " + "Follow the instructions.");
+    refresh();
+  } catch (e) { $("err").textContent = e.message; }
+};
+$("stopBtn").onclick = async () => {
+  try { await api("/api/guide/stop", {}); keepAwake(false); refresh(); } catch (e) { $("err").textContent = e.message; }
+};
+
+async function refresh() {
+  const g = await api("/api/guide");
+  boardChip($("board"), g.board);
+  $("routeName").textContent = g.route_name;
+  $("startBtn").classList.toggle("hidden", g.active);
+  $("stopBtn").classList.toggle("hidden", !g.active);
+  $("startBtn").disabled = !g.ready || !g.board.online;
+  const box = $("box");
+  if (!g.ready) {
+    box.className = "bigbox idle";
+    $("ico").textContent = "⚙"; $("txt").textContent = "No model yet"; $("sub").textContent = "train it on the training page";
+    return;
+  }
+  if (!g.active || !g.instr) {
+    box.className = "bigbox idle";
+    $("ico").innerHTML = "&#9873;"; $("txt").textContent = "Stand at the start"; $("sub").textContent = "then press Start";
+    $("progress").style.width = "0%";
+    $("info").textContent = g.board.online ? "" : "waiting for the board";
+    return;
+  }
+  const i = g.instr;
+  box.className = "bigbox" + (i.arrived ? " arrived" : "");
+  $("ico").textContent = i.icon;
+  $("txt").textContent = i.text;
+  $("sub").textContent = i.next_text;
+  $("progress").style.width = `${Math.round(100 * i.progress)}%`;
+  $("info").textContent = `step ${i.k + 1} of ${i.K}  ·  ${g.steps} steps walked  ·  ${g.seconds} s`;
+  // speak / buzz when the instruction itself changes (not every countdown number)
+  const key = `${i.k}`;
+  if (key !== lastText) {
+    lastText = key;
+    if ($("voice").checked) say(i.text + (i.next_text && !i.arrived ? ". " + i.next_text : ""));
+    buzz(i.arrived ? [200, 100, 200, 100, 400] : [80, 60, 80]);
+  }
+}
+
+poll(refresh, 300);
+</script>
+</body>
+</html>

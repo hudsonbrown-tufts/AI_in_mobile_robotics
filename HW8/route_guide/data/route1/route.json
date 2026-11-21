@@ -1,0 +1,79 @@
+{
+ "name": "route1",
+ "segments": [
+  {
+   "type": "walk",
+   "count": 3
+  },
+  {
+   "type": "turn",
+   "dir": "right"
+  },
+  {
+   "type": "walk",
+   "count": 34
+  },
+  {
+   "type": "turn",
+   "dir": "left"
+  },
+  {
+   "type": "walk",
+   "count": 3
+  },
+  {
+   "type": "stairs",
+   "dir": "down",
+   "count": 18
+  },
+  {
+   "type": "walk",
+   "count": 2
+  },
+  {
+   "type": "stairs",
+   "dir": "down",
+   "count": 6
+  },
+  {
+   "type": "walk",
+   "count": 1
+  },
+  {
+   "type": "turn",
+   "dir": "left"
+  },
+  {
+   "type": "walk",
+   "count": 3
+  },
+  {
+   "type": "turn",
+   "dir": "left"
+  },
+  {
+   "type": "walk",
+   "count": 14
+  },
+  {
+   "type": "turn",
+   "dir": "left"
+  },
+  {
+   "type": "walk",
+   "count": 3
+  },
+  {
+   "type": "stairs",
+   "dir": "up",
+   "count": 4
+  },
+  {
+   "type": "walk",
+   "count": 5
+  },
+  {
+   "type": "arrive"
+  }
+ ]
+}
