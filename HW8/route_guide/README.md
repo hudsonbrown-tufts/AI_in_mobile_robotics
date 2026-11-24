@@ -7,7 +7,7 @@ It uses the **stair step tracker** (`../stair_step_tracker`, unchanged: steps, m
 - You train it with a phone page by walking the route **up to 10 times**. You correct it as you go (DAgger), then **behavior cloning** trains the model.
 - A second, simpler phone page runs the model and only says where to go.
 
-**Everything runs on the UNO Q**, including training. The laptop is only needed to deploy, and optionally for faster training or a backup of the walks.
+**Everything runs on the UNO Q**, including training and **its own WiFi network**: the phone joins the board's hotspot, so no outside WiFi is needed. The laptop is only needed to deploy, and optionally for faster training or a backup of the walks.
 
 Design and decisions: [PLAN.md](PLAN.md). Log: [PROGRESS.md](PROGRESS.md).
 
@@ -17,10 +17,10 @@ UNO Q
   App Lab app "stair-step-wearable" (unchanged)  --MQTT .../hw8/steps/state + raw-->  Mosquitto container (HW6)
   Docker container "route-guide" (this folder)   <--MQTT 127.0.0.1-----------------/
       server.py: features.py -> policy.py (BC network + RouteFollower), walk recording, numpy training
-      port 8080 on the board's WiFi address
+      port 8080, on the board's own WiFi "HudsonArduino-guide" (board_wifi.py; the board is 10.42.0.1)
 
-phone, same WiFi:  http://<board>:8080/train   route, walks, DAgger corrections, Train
-                   http://<board>:8080/guide   "Turn left", "Walk 5 more steps", ...
+phone, on the board's WiFi:  http://10.42.0.1:8080/train   route, walks, DAgger corrections, Train
+                             http://10.42.0.1:8080/guide   "Turn left", "Walk 5 more steps", ...
 laptop (optional): laptop_train.py  downloads walks, trains with PyTorch, uploads the model
 ```
 - The container restarts by itself (`--restart unless-stopped`), so the guide is there whenever the board boots, next to the step tracker (the startup app).
@@ -36,6 +36,7 @@ laptop (optional): laptop_train.py  downloads walks, trains with PyTorch, upload
 | `route.py` | route format, checks, instruction text |
 | `settings.py` | ports, paths, walk limit (10); board mode (`ROUTE_GUIDE_ON_BOARD=1`) vs laptop mode |
 | `web/` | `train.html` + `train.js`, `guide.html`, `common.js`, `style.css` |
+| `board_wifi.py` | switches the board between hosting its own WiFi (`hotspot`, the default after boot) and joining one (`client`, for internet) |
 | `deploy_guide.py` | puts it on the board: copies the code (+ the tracker's `mqttlib.py`), builds the image, (re)starts the container |
 | `docker/Dockerfile` | the image: python 3.13 + numpy + paho-mqtt (the code is mounted, not baked in) |
 | `laptop_train.py` | optional: download walks from the board, train with PyTorch, upload the model |
@@ -45,7 +46,7 @@ laptop (optional): laptop_train.py  downloads walks, trains with PyTorch, upload
 
 ## Using it
 1. The stair step tracker runs on the board as its startup app, and the route guide container starts with the board.
-2. On the phone (same WiFi as the board), open **`http://<board>:8080/train`** (now `http://10.247.137.108:8080/train`):
+2. On the phone, join the board's WiFi **HudsonArduino-guide** (the password is `HOTSPOT_PASSWORD` in `tools/board_secrets.py`; if the phone warns that it has no internet, stay connected). Then open **`http://10.42.0.1:8080/train`**:
    1. **Route:** type in the route in order (the count box, then + Walk steps / + Up stairs / + Down stairs / + Turn ...), then press **Save route**. Tap a step to change its count.
    2. **Walk 1, demonstration:** stand at the start and press **Start walk**. Walk the route. Tap **Next** each time you finish a route step (after the steps, after each turn, after the stairs, then "Done: arrived"). Then press **Stop and save**.
    3. **Train on all walks:** it trains on the board, in about 2–3 minutes for 8–10 walks. The log shows how well the guide did on walks it never saw.
@@ -55,6 +56,16 @@ laptop (optional): laptop_train.py  downloads walks, trains with PyTorch, upload
 3. Open **`/guide`**, stand at the start, press **Start**, and follow it.
 
 **Faster training on the laptop (optional):** `.venv/Scripts/python HW8/route_guide/laptop_train.py`. It downloads all walks into `data/route1/` (a backup), trains with PyTorch in about 40 s, and uploads the model; the board installs it at once.
+
+## The board's WiFi
+The board hosts its own network, **HudsonArduino-guide** (WPA2, the board is `10.42.0.1`), from every boot on. It has one WiFi radio, so while it hosts it is **not** on Tufts_Robot and has no internet. Walking doesn't need internet, but `--rebuild`, App Lab updates and the clock do.
+```
+python HW8/route_guide/board_wifi.py status            # which mode, plus the last switch log
+python HW8/route_guide/board_wifi.py hotspot           # host the WiFi (stays on after reboots)
+python HW8/route_guide/board_wifi.py hotspot --test 60 # host it for 60 s, then go back (a dry run)
+python HW8/route_guide/board_wifi.py client            # join Tufts_Robot again (run with the laptop on the hotspot)
+```
+To deploy while it hosts, put the laptop on HudsonArduino-guide (deploy.py tries 10.42.0.1 first). A failed switch goes back to the mode it came from. If the board is ever unreachable, plug in USB (deploy.py uses adb first) and run `board_wifi.py client`.
 
 ## Deploying / maintenance (from the laptop)
 ```

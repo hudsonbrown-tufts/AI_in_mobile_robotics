@@ -498,15 +498,26 @@ def _json_default(o):
 
 
 def own_address(toward):
-    """This computer's address on the network that reaches `toward`; no packets are sent."""
+    """This computer's address on the network that reaches `toward`; no packets are sent.
+
+    Only used for the startup message, so it never fails. On the board's own WiFi
+    (board_wifi.py hotspot) there is no default route, so 192.168.1.1 is
+    "unreachable" and the hostname doesn't resolve; that used to crash the
+    server at every boot. 10.42.0.2 (a phone on the hotspot) finds the board's
+    hotspot address instead."""
+    for target in (toward, "10.42.0.2", "192.168.1.1"):
+        if not target:
+            continue
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.connect((target, 1))
+                return s.getsockname()[0]
+        except OSError:
+            pass
     try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect((toward or "192.168.1.1", 1))
-        ip = s.getsockname()[0]
-        s.close()
-        return ip
-    except OSError:
         return socket.gethostbyname(socket.gethostname())
+    except OSError:
+        return "<board>"
 
 
 def main():
@@ -518,7 +529,7 @@ def main():
     threading.Thread(target=hub.connect_loop, daemon=True).start()
     server = ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(hub))
     if settings.ON_BOARD:
-        ip = own_address("192.168.1.1")
+        ip = own_address(None)
     else:
         hosts = settings.broker_candidates()
         ip = own_address(hosts[0] if hosts else None)

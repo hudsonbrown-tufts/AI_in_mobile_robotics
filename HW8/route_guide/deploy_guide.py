@@ -99,6 +99,10 @@ def main():
               f"-v {HOME}/app:/app:ro -v {HOME}/data:/data {IMAGE}", check=True)
     sh(board, f"sleep 4; docker logs --tail 20 {CONTAINER}")
     ip = D.board_ip(board)
+    if ip == "10.42.0.1":
+        print("\n(The board is hosting its own WiFi; see board_wifi.py.)")
+    elif ip:
+        print("\n(The board is on an outside WiFi. To have it host its own: python HW8/route_guide/board_wifi.py hotspot)")
     if ip:
         print(f"\nOn the phone (same WiFi as the board):  http://{ip}:8080/train   and   http://{ip}:8080/guide")
 

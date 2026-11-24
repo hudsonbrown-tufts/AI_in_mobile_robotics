@@ -44,8 +44,41 @@ Hudson was training the stair step tracker at the time, so none of this code has
 - The board server was checked over WiFi: status (board online, 8 walks, the model), and the pages load.
 - **Not tested:** a reboot (the restart policy is the same as the broker's); walking with the phone against the board server.
 
+## 2026-11-23: the board hosts its own WiFi; the guide runs on it
+- `board_wifi.py`: NetworkManager hotspot "HudsonArduino-guide" (WPA2, 2.4 GHz ch 6, the board is 10.42.0.1, DHCP from NM's dnsmasq). Autoconnect priority 100, so it comes up at every boot. Password: `HOTSPOT_PASSWORD` in tools/board_secrets.py (gitignored).
+  - One radio (ath10k): while hosting, the board is off Tufts_Robot and has no internet. `client` switches back.
+  - Switches run as a detached script on the board (they drop ssh); a failed switch goes back to the previous mode.
+  - tools/board_secrets.py HOSTS now tries 10.42.0.1 first.
+- Dry run (`hotspot --test 60`): the AP came up at 10.42.0.1, the guide was listening on 8080, and the board rejoined Tufts_Robot by itself. The containers were unaffected.
+- Then switched to hotspot mode for good (the board left Tufts_Robot as expected).
+- **Not tested:** a phone on the hotspot (pages, speech), and a reboot in hotspot mode.
+
+## 2026-11-23: fix: the guide crashed at every boot in hotspot mode
+- After a reboot the hotspot came up fine, but `route-guide` crash-looped: `own_address()` (only used for the startup message) raised "Network is unreachable", because the hotspot has no default route, and then a name-resolution error. It had worked once only because the server was started on Tufts_Robot before the switch.
+- Fix: `own_address()` never raises; on the board it finds the hotspot address via 10.42.0.2.
+- `hotspot --test` now restarts the container while hosting (like a boot) and fetches /train. Result: running, 0 restarts, /train answers at 10.42.0.1. Then switched back to hotspot mode for good.
+
+## 2026-11-23: fix: the guide jumped ahead partway down the 18-stair flight
+- Hudson saw it on the stairs. The held-out tests showed it too: the old follower announced the landing / "down 6 stairs" 16–17 steps early (walks 2, 3).
+- **Cause 1:** going down 18 stairs and going down 6 stairs look the same to the network; on the long flight it often said "down 6" (p = 0.8–0.97). Only the cumulative inputs differ, and those vary between walks.
+- **Cause 2:** the follower let the belief run ahead. It could skip over a whole step during a pause at the top, and tiny floor belief in later steps grew every tick the network favoured them. Even when only one step ahead was allowed, the 2-step landing beat the 18-stair flight, because the net's leftover for it is divided by its small prior.
+- **Fix (policy.py RouteFollower; no retraining, same model files):**
+  - progress gate: leaving a walk / stairs step waits for GATE_START = 50% of its typical steps (or metres down / up), measured since the guide entered it;
+  - the shown step is held below 50% unless the next step leads for 5 s;
+  - skipping only over turns;
+  - belief only from one step behind to one step ahead.
+  - `RouteFollower(policy, gate=False)` is the old one.
+- **Leave-one-walk-out on the laptop's 8 route1 walks** (old → new):
+  - follower 60.8% → 65.4% of ticks right;
+  - mean announcement error 2.23 → 1.71 s;
+  - instructions >5 steps early: 12 → 4. None of the 4 are on the stairs; they are the left turn at the end of the 14-step walk, as before but smaller;
+  - arrived 7/8 both, with 3 s of standing added at the end (the logs stop at the last tap).
+  - The landing is now announced within 2 steps of reaching it, except walk 8, where it is 16 steps late (old: also 16).
+- GATE_START 0.4–0.6 and hold 5–10 s all gave about the same numbers.
+- **Not deployed yet:** the board was on its hotspot. Deploy from the laptop while it is on HudsonArduino-guide.
+
 ## Next
-1. Hudson: use http://10.247.137.108:8080/train and /guide; continue DAgger walks (8/10 so far).
+1. Hudson: join WiFi HudsonArduino-guide, use http://10.42.0.1:8080/train and /guide; continue DAgger walks (8/10 so far).
 
 ## Original test plan
 1. `python -m pyflakes HW8/route_guide` (syntax and unused names).
