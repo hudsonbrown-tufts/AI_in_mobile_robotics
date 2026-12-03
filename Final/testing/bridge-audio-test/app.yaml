@@ -1,0 +1,6 @@
+name: Bridge Audio Test
+description: "Final project Stage 0: how fast the Bridge can carry audio from Linux to the STM32 (for speech out of the A0 DAC)."
+icon: 🔊
+version: "1.0.0"
+ports: []
+bricks: []

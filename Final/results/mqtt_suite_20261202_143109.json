@@ -1,0 +1,504 @@
+{
+ "stage": "stage1",
+ "status": {
+  "app": "smart-glasses",
+  "version": "stage1",
+  "state": "idle",
+  "doing": "nothing (waiting for a command)",
+  "commands_done": 42,
+  "last_command": "type \"bye\" on the matrix",
+  "last_result": "done",
+  "matrix": "ok",
+  "mqtt": "connected",
+  "errors": [],
+  "uptime_s": 174,
+  "waiting": 0
+ },
+ "rows": [
+  {
+   "name": "assignment example",
+   "command": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic hudson message \"I am done\"",
+   "ok": true,
+   "reply_s": 1.87,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.87
+    },
+    {
+     "topic": "hudson",
+     "text": "I am done",
+     "after_s": 1.96
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "plain wording",
+   "command": "write Hi on the LED matrix and then tell me over MQTT that it is done",
+   "ok": true,
+   "reply_s": 1.89,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.89
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "long text scrolls",
+   "command": "show \"Smart Glasses by Hudson\" on the matrix and tell me when it is done",
+   "ok": true,
+   "reply_s": 9.27,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 9.27
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "custom reply",
+   "command": "display ok on the led matrix and reply with message 'finished!'",
+   "ok": true,
+   "reply_s": 1.79,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "finished!",
+     "after_s": 1.79
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "status",
+   "command": "/status",
+   "ok": true,
+   "reply_s": 0.31,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Smart Glasses is running (stage1, up 1 min). Doing now: nothing (waiting for a command). Commands done: 11; last: '/status' -> done. Matrix: ok. Waiting: 0.",
+     "after_s": 0.31
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "out of domain",
+   "command": "make me a sandwich and tell me when it's done",
+   "ok": true,
+   "reply_s": 0.53,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I don't understand that yet. In this version I only understand: type \"your text\" on the LED matrix (and optionally: then tell me when it is done), or /status.",
+     "after_s": 0.53
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "no reply asked",
+   "command": "type \"bye\" on the matrix",
+   "ok": true,
+   "reply_s": null,
+   "messages": [],
+   "round": 1
+  },
+  {
+   "name": "assignment example",
+   "command": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic hudson message \"I am done\"",
+   "ok": true,
+   "reply_s": 1.81,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.81
+    },
+    {
+     "topic": "hudson",
+     "text": "I am done",
+     "after_s": 1.9
+    }
+   ],
+   "round": 2
+  },
+  {
+   "name": "plain wording",
+   "command": "write Hi on the LED matrix and then tell me over MQTT that it is done",
+   "ok": true,
+   "reply_s": 1.76,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.76
+    }
+   ],
+   "round": 2
+  },
+  {
+   "name": "long text scrolls",
+   "command": "show \"Smart Glasses by Hudson\" on the matrix and tell me when it is done",
+   "ok": true,
+   "reply_s": 9.39,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 9.39
+    }
+   ],
+   "round": 2
+  },
+  {
+   "name": "custom reply",
+   "command": "display ok on the led matrix and reply with message 'finished!'",
+   "ok": true,
+   "reply_s": 1.81,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "finished!",
+     "after_s": 1.81
+    }
+   ],
+   "round": 2
+  },
+  {
+   "name": "status",
+   "command": "/status",
+   "ok": true,
+   "reply_s": 0.3,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Smart Glasses is running (stage1, up 2 min). Doing now: nothing (waiting for a command). Commands done: 18; last: '/status' -> done. Matrix: ok. Waiting: 0.",
+     "after_s": 0.3
+    }
+   ],
+   "round": 2
+  },
+  {
+   "name": "out of domain",
+   "command": "make me a sandwich and tell me when it's done",
+   "ok": true,
+   "reply_s": 0.43,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I don't understand that yet. In this version I only understand: type \"your text\" on the LED matrix (and optionally: then tell me when it is done), or /status.",
+     "after_s": 0.43
+    }
+   ],
+   "round": 2
+  },
+  {
+   "name": "no reply asked",
+   "command": "type \"bye\" on the matrix",
+   "ok": true,
+   "reply_s": null,
+   "messages": [],
+   "round": 2
+  },
+  {
+   "name": "assignment example",
+   "command": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic hudson message \"I am done\"",
+   "ok": true,
+   "reply_s": 1.81,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.81
+    },
+    {
+     "topic": "hudson",
+     "text": "I am done",
+     "after_s": 1.9
+    }
+   ],
+   "round": 3
+  },
+  {
+   "name": "plain wording",
+   "command": "write Hi on the LED matrix and then tell me over MQTT that it is done",
+   "ok": true,
+   "reply_s": 1.79,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.79
+    }
+   ],
+   "round": 3
+  },
+  {
+   "name": "long text scrolls",
+   "command": "show \"Smart Glasses by Hudson\" on the matrix and tell me when it is done",
+   "ok": true,
+   "reply_s": 9.65,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 9.65
+    }
+   ],
+   "round": 3
+  },
+  {
+   "name": "custom reply",
+   "command": "display ok on the led matrix and reply with message 'finished!'",
+   "ok": true,
+   "reply_s": 1.82,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "finished!",
+     "after_s": 1.82
+    }
+   ],
+   "round": 3
+  },
+  {
+   "name": "status",
+   "command": "/status",
+   "ok": true,
+   "reply_s": 0.31,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Smart Glasses is running (stage1, up 2 min). Doing now: nothing (waiting for a command). Commands done: 25; last: '/status' -> done. Matrix: ok. Waiting: 0.",
+     "after_s": 0.31
+    }
+   ],
+   "round": 3
+  },
+  {
+   "name": "out of domain",
+   "command": "make me a sandwich and tell me when it's done",
+   "ok": true,
+   "reply_s": 0.42,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I don't understand that yet. In this version I only understand: type \"your text\" on the LED matrix (and optionally: then tell me when it is done), or /status.",
+     "after_s": 0.42
+    }
+   ],
+   "round": 3
+  },
+  {
+   "name": "no reply asked",
+   "command": "type \"bye\" on the matrix",
+   "ok": true,
+   "reply_s": null,
+   "messages": [],
+   "round": 3
+  },
+  {
+   "name": "assignment example",
+   "command": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic hudson message \"I am done\"",
+   "ok": true,
+   "reply_s": 1.79,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.79
+    },
+    {
+     "topic": "hudson",
+     "text": "I am done",
+     "after_s": 1.87
+    }
+   ],
+   "round": 4
+  },
+  {
+   "name": "plain wording",
+   "command": "write Hi on the LED matrix and then tell me over MQTT that it is done",
+   "ok": true,
+   "reply_s": 1.77,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.77
+    }
+   ],
+   "round": 4
+  },
+  {
+   "name": "long text scrolls",
+   "command": "show \"Smart Glasses by Hudson\" on the matrix and tell me when it is done",
+   "ok": true,
+   "reply_s": 9.39,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 9.39
+    }
+   ],
+   "round": 4
+  },
+  {
+   "name": "custom reply",
+   "command": "display ok on the led matrix and reply with message 'finished!'",
+   "ok": true,
+   "reply_s": 1.8,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "finished!",
+     "after_s": 1.8
+    }
+   ],
+   "round": 4
+  },
+  {
+   "name": "status",
+   "command": "/status",
+   "ok": true,
+   "reply_s": 0.33,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Smart Glasses is running (stage1, up 2 min). Doing now: nothing (waiting for a command). Commands done: 32; last: '/status' -> done. Matrix: ok. Waiting: 0.",
+     "after_s": 0.33
+    }
+   ],
+   "round": 4
+  },
+  {
+   "name": "out of domain",
+   "command": "make me a sandwich and tell me when it's done",
+   "ok": true,
+   "reply_s": 0.63,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I don't understand that yet. In this version I only understand: type \"your text\" on the LED matrix (and optionally: then tell me when it is done), or /status.",
+     "after_s": 0.63
+    }
+   ],
+   "round": 4
+  },
+  {
+   "name": "no reply asked",
+   "command": "type \"bye\" on the matrix",
+   "ok": true,
+   "reply_s": null,
+   "messages": [],
+   "round": 4
+  },
+  {
+   "name": "assignment example",
+   "command": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic hudson message \"I am done\"",
+   "ok": true,
+   "reply_s": 1.74,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.74
+    },
+    {
+     "topic": "hudson",
+     "text": "I am done",
+     "after_s": 1.83
+    }
+   ],
+   "round": 5
+  },
+  {
+   "name": "plain wording",
+   "command": "write Hi on the LED matrix and then tell me over MQTT that it is done",
+   "ok": true,
+   "reply_s": 1.77,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 1.77
+    }
+   ],
+   "round": 5
+  },
+  {
+   "name": "long text scrolls",
+   "command": "show \"Smart Glasses by Hudson\" on the matrix and tell me when it is done",
+   "ok": true,
+   "reply_s": 9.39,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 9.39
+    }
+   ],
+   "round": 5
+  },
+  {
+   "name": "custom reply",
+   "command": "display ok on the led matrix and reply with message 'finished!'",
+   "ok": true,
+   "reply_s": 1.79,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "finished!",
+     "after_s": 1.79
+    }
+   ],
+   "round": 5
+  },
+  {
+   "name": "status",
+   "command": "/status",
+   "ok": true,
+   "reply_s": 0.3,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Smart Glasses is running (stage1, up 3 min). Doing now: nothing (waiting for a command). Commands done: 39; last: '/status' -> done. Matrix: ok. Waiting: 0.",
+     "after_s": 0.3
+    }
+   ],
+   "round": 5
+  },
+  {
+   "name": "out of domain",
+   "command": "make me a sandwich and tell me when it's done",
+   "ok": true,
+   "reply_s": 0.43,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I don't understand that yet. In this version I only understand: type \"your text\" on the LED matrix (and optionally: then tell me when it is done), or /status.",
+     "after_s": 0.43
+    }
+   ],
+   "round": 5
+  },
+  {
+   "name": "no reply asked",
+   "command": "type \"bye\" on the matrix",
+   "ok": true,
+   "reply_s": null,
+   "messages": [],
+   "round": 5
+  }
+ ]
+}

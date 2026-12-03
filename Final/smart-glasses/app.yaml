@@ -1,0 +1,6 @@
+name: Smart Glasses
+description: "ME193 final: glasses for a blind user. An on-device LLM takes commands on MQTT (ME193/q/hudson/cmd), and a head nod or a wake word makes the glasses say what object is in front of the camera."
+icon: 👓
+version: "0.1.0"
+ports: []
+bricks: []

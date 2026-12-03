@@ -1,0 +1,67 @@
+{
+ "results": [
+  {
+   "block_bytes": 32,
+   "calls_per_s": 102.2,
+   "bytes_per_s": 3271,
+   "slowest_call_ms": 10.9,
+   "errors": []
+  },
+  {
+   "block_bytes": 64,
+   "calls_per_s": 78.4,
+   "bytes_per_s": 5017,
+   "slowest_call_ms": 14.8,
+   "errors": []
+  },
+  {
+   "block_bytes": 128,
+   "calls_per_s": 50.1,
+   "bytes_per_s": 6413,
+   "slowest_call_ms": 21.5,
+   "errors": []
+  },
+  {
+   "block_bytes": 256,
+   "calls_per_s": 0.0,
+   "bytes_per_s": 0,
+   "slowest_call_ms": 0.0,
+   "errors": [
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")",
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")"
+   ]
+  },
+  {
+   "block_bytes": 512,
+   "calls_per_s": 0.0,
+   "bytes_per_s": 0,
+   "slowest_call_ms": 0.0,
+   "errors": [
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")",
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")"
+   ]
+  },
+  {
+   "block_bytes": 1024,
+   "calls_per_s": 0.0,
+   "bytes_per_s": 0,
+   "slowest_call_ms": 0.0,
+   "errors": [
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")",
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")"
+   ]
+  },
+  {
+   "block_bytes": 2048,
+   "calls_per_s": 0.0,
+   "bytes_per_s": 0,
+   "slowest_call_ms": 0.0,
+   "errors": [
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")",
+    "ValueError(\"Request 'audio' failed: message size exceeds the limit (6)\")"
+   ]
+  }
+ ],
+ "sketch_total_bytes": 44256,
+ "time": "2026-12-02 19:16:56"
+}
