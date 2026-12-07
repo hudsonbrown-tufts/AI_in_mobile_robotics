@@ -1,18 +1,21 @@
 # Final project plan: Smart Glasses (an on-device LLM on the UNO Q)
 
-Status: **plan only, waiting for Hudson's go-ahead.** No code is written until then.
-Updated 2026-12-02 with Hudson's answers (section 11).
+Status: **Stages 0–3 done** (see PROGRESS.md); Stage 4 is next, when the board is on.
+Updated 2026-12-03: **no speaker.** The spoken answers go through the board's
+website to Hudson's phone (its speaker or a headset): section 4, "Sound out".
 Hudson writes the write-up (Notion page). This folder keeps everything the
 write-up and the two movies need: measurements, figures, photos, logs.
 
 ## 1. The idea (Hudson's words, cleaned up)
 **Smart Glasses**: a 3D-printed glasses frame with a camera (the Midterm 2
 webcam, which has a microphone), an IMU, and a 5 mm LED, wired to an Arduino
-UNO Q, with a small speaker. A blind person nods their head in a specific way,
-and the glasses say out loud what object is in front of them. They can also say
+UNO Q. A blind person nods their head in a specific way, and the glasses say
+out loud what object is in front of them, through the wearer's phone (its
+speaker or a headset), which keeps the board's website open. They can also say
 a wake word they choose, then ask a question out loud. The 5 mm LED shows other
 people that the camera is on; the UNO Q's LED matrix shows what the glasses are
-doing. The board also serves a settings website (wake word, volume, ...). The board also takes typed
+doing. The board also serves a website: the settings, and the page that plays
+the spoken answers on the phone. The board also takes typed
 commands over MQTT, runs them through an on-device LLM, does the task, and
 answers.
 
@@ -25,7 +28,7 @@ answers.
   quantized models only, and we measure RAM and time for every one.
 - **Safety.** The user can't see. A confident wrong answer is worse than "I'm
   not sure". The rules are in section 8.
-- **One USB-C port.** The camera, the microphone and the speaker share it
+- **One USB-C port.** The camera (with its microphone) and power share it
   through a powered USB-C hub.
 
 ## 3. The assignment, as a checklist
@@ -53,32 +56,46 @@ answers.
 | IMU | MPU-6050 on the temple (the arm of the glasses), on I2C to the STM32 side, as in HW6–HW8 (`Wire`, 0x68). Its sketch code is reused | decided |
 | Camera-on light | **A standard 5 mm LED** + resistor on the front of the frame, on a sketch pin. It is on whenever the camera or microphone is recording | decided |
 | LED matrix | The UNO Q's built-in matrix: text from commands, plus icons for listening / thinking / speaking | decided |
-| Speaker | Hudson's small bare speaker (+/− wires) near the ear, through his PAM8403 amp, fed from an STM32 pin (Plan A) or a USB audio adapter (Plan B); see "Getting sound out" below | decided (pin checked in Stage 0) |
+| Sound out | **Hudson's phone**, its speaker or a headset (wired or Bluetooth), playing the answers from the board's website. No speaker, amp or USB audio adapter on the glasses | decided 2026-12-03 |
 | UNO Q, hub, battery | In a small box on the belt or in a pocket; a powered USB-C hub; a USB power bank | decided (Hudson has both) |
 
-**Getting sound out.** The UNO Q has no headphone jack or speaker output, and a
-pin can't power the speaker directly (a pin gives about 20 mA; the speaker
-would try to draw far more). Hudson's amp is a **PAM8403** (5 V, line-level input),
-and its input draws almost nothing, so a pin can drive *the amp* safely.
-- **Plan A (no purchase, tested first in Stage 0):** an STM32 pin → the PAM8403's
-  L input → the speaker. If the pin is a DAC (analog output) it connects
-  directly; if it's a PWM pin, it goes through a resistor + capacitor low-pass
-  filter. Wiring: board GND → amp GND, board 5 V → amp 5 V, amp L+/L− → the
-  speaker. The speech is made on the Linux side (text to speech) and streamed
-  to the STM32 over the Bridge at about 8–16 kHz. That rate has never been tried
-  here (the IMU sends 50 rows a second), so Stage 0 measures it with a real
-  speech clip: does it keep up, and is it clear?
-- **Plan B (if Plan A is too slow or sounds bad):** a USB audio adapter (about
-  $5–10) on the hub → its 3.5 mm output → the same PAM8403 → the speaker. This
-  is Linux's normal sound path, so it's simple and clear.
-- **Checked in Stage 0:** the DAC is on **A0** (and A1), 12-bit. The Bridge carries
-  at most about 6.4 kB/s (128-byte blocks; bigger ones are refused), which is less
-  than live 8 kHz speech needs. So Plan A buffers each sentence in the STM32's RAM
-  and starts playing after about 0.5 s of lead.
-- **Better options found in Stage 0:** the board has its own sound card, but its
-  line/headphone outputs are only on the JMISC connector under the board, which
-  needs a carrier board (e.g. the UNO Breakout Carrier). With one, the PAM8403
-  takes normal Linux audio. Or Plan B's USB audio adapter.
+**Sound out: through the phone (decided 2026-12-03).** The glasses have no speaker.
+The board's website has a **Listen page**; the phone keeps it open, and every
+spoken answer is played there, on the phone's speaker or a headset connected
+to the phone.
+- **How it works:** the page keeps a live connection to the board (a websocket,
+  or server-sent events). When a skill says something, the board pushes it to
+  the page and the phone plays it. Browsers only allow sound after a tap, so the
+  page has one big "Start audio" button. It plays a short tone when connected,
+  and it reconnects by itself.
+- **Who makes the voice** (compared in Stage 4, see 6c):
+  - **A. the board** makes the audio (text-to-speech on the board, e.g. Piper)
+    and sends a short audio clip; the phone only plays it. Everything stays
+    under our control and on the device.
+  - **B. the phone** speaks the text with its own built-in voice (the browser's
+    `speechSynthesis`); the board only sends the text. Nothing to run on the
+    board, and good voices, but the voice depends on the phone.
+- **Network:** the phone must reach the board.
+  - Same WiFi (Tufts_Robot in the lab), or the board joins the **phone's
+    hotspot**. The board already has "Hudson's Phone" saved, and the hotspot
+    also gives the board internet for the MQTT broker.
+  - The board's own hotspot (HW8) is not suitable: no internet, so
+    test.mosquitto.org can't be reached.
+- **Things to test, because phones pause web pages:**
+  - when the screen locks or the browser goes to the background (iOS is
+    strict), sound and the connection may stop;
+  - the plan is to keep the screen on (auto-lock off while wearing the glasses).
+    The Wake Lock API needs HTTPS, which the board's plain-http page doesn't
+    have;
+  - test with the real phone and a headset.
+- **Safety:** if no Listen page is connected, the glasses can't talk. Then:
+  - the answer goes on the LED matrix;
+  - the 5 mm LED blinks a "no audio" pattern;
+  - `/status` and the status topic say "no audio page connected".
+  The page also keeps a written list of recent answers.
+- **History:** the Stage 0 sound findings (the A0 DAC, the Bridge's 6.4 kB/s,
+  the board's own line-out on JMISC) stay in PROGRESS.md. They're no longer
+  needed.
 
 Replication materials, kept up to date in this folder:
 - `cad/`: mount files (STL + the source, e.g. an Onshape link);
@@ -97,8 +114,9 @@ Replication materials, kept up to date in this folder:
         |    plan --> checked against the skill list --> skills run one at a time             |
         +-----------------------------------------------------------------------------------+
            |          |            |              |             |              |
-       matrix text  5 mm LED  identify object   read IMU     speak (TTS)   reply / status
-       (STM32)    (STM32)      (vision model)   (yaw ...)    (speaker)     (MQTT + website)
+       matrix text  5 mm LED  identify object   read IMU     speak (TTS)        reply / status
+       (STM32)    (STM32)      (vision model)   (yaw ...)    (website →         (MQTT + website)
+                                                              phone/headset)
 ```
 - **Typed commands go through the LLM.** It turns free text into a small JSON
   plan, for example `[{"skill":"matrix_text","text":"Hi"},{"skill":"reply","text":"I am done"}]`.
@@ -119,11 +137,13 @@ Replication materials, kept up to date in this folder:
   replies too. The board would then hear its own replies as new commands, so
   every reply is marked (e.g. `{"from":"smart-glasses", ...}`) and the board
   ignores messages it sent itself. The plain text ("I am done") stays readable.
-- **Settings website,** served by the board on the same WiFi (the App Lab web
-  page on port 7000, or our own server). Settings are saved on the board and
-  take effect without a restart:
+- **The website,** served by the board (the App Lab web page on port 7000, or
+  our own server). It has two parts:
+  - the **Listen page**, which the phone keeps open: it plays the spoken
+    answers (section 4, "Sound out");
+  - the **settings**, saved on the board and taking effect without a restart:
   - wake word;
-  - speaker volume and voice speed;
+  - voice speed and which voice (volume is the phone's own);
   - the "not sure" confidence threshold;
   - head-nod sensitivity, and nod on/off;
   - MQTT broker and topics;
@@ -144,9 +164,9 @@ Replication materials, kept up to date in this folder:
   - `status()`;
   - `cannot_do(reason)`.
 - **Where things run.** The App Lab app holds the main program and the sketch
-  (matrix, LEDs, IMU). If App Lab's container can't use the speaker or
-  microphone, the models and audio go in a separate Docker container that
-  restarts with the board, like `route-guide` in HW8. That's tested in Stage 0.
+  (matrix, LEDs, IMU). Stage 0 showed the App Lab container can use the webcam
+  and its microphone. The LLM runs in its own container (`llm-server`), like
+  `route-guide` in HW8.
 
 ## 6. Models: candidates, and how we choose (measured on the board)
 We don't train an LLM from scratch; that would need far more data and compute
@@ -208,8 +228,11 @@ neither is good enough, a small LoRA fine-tune on generated example commands
   - Measured: detections out of 50 real wake words, false wakes per 10 minutes
     of talking or TV, CPU use while listening, and which words work badly
     (short words are worse; the website will warn about them).
-- **Text to speech:** Piper (natural voice) vs eSpeak NG (robotic, tiny),
-  measured on time to start speaking and clarity.
+- **Text to speech, played on the phone:** (A) the board makes the audio, with
+  Piper (natural) or eSpeak NG (robotic, tiny), vs (B) the phone's own voice
+  (browser `speechSynthesis`).
+  - Measured: time from the answer to the first sound on the phone, clarity,
+    and whether it keeps working with the screen locked or a headset on.
 - **Head gesture:**
   - recordings from the glasses IMU of the trigger gesture, e.g. a double nod,
     and of normal head movement (looking around, walking, talking);
@@ -223,8 +246,8 @@ neither is good enough, a small LoRA fine-tune on generated example commands
 0. **Board check:**
    - free RAM, free disk, the clock, internet (it must be in WiFi *client*
      mode for test.mosquitto.org; `HW8/route_guide/board_wifi.py client`);
-   - the hub with the camera, microphone and speaker plugged in: `/dev/video*`,
-     `arecord -l`, `aplay -l`, from inside the containers;
+   - the hub with the camera and microphone plugged in: `/dev/video*`,
+     `arecord -l`, from inside the containers;
    - check that the websockets broker answers.
 1. **No model yet:**
    - MQTT on `ME193/q/hudson/cmd` with a fixed parser for "type X on the
@@ -239,7 +262,8 @@ neither is good enough, a small LoRA fine-tune on generated example commands
    - matrix and reply (the assignment's example works end to end here);
    - IMU readings (yaw, pitch, roll);
    - LEDs;
-   - speaker (TTS);
+   - spoken answers through the website's Listen page on the phone (TTS
+     comparison, screen-lock and headset tests, the "no audio page" fallback);
    - camera + object model (the 6a comparison);
    - microphone (STT).
 5. **The glasses:**
@@ -253,7 +277,8 @@ neither is good enough, a small LoRA fine-tune on generated example commands
    - the full MQTT suite, about 100 commands, run several times, with pass
      rates and times;
    - repeated identify trials;
-   - unplug the camera or the network, and check it says so and doesn't crash;
+   - unplug the camera or the network, or close the phone's Listen page, and
+     check it says so and doesn't crash;
    - start on boot.
 7. **Wrap-up:** results tables, figures, the replication README, movie material.
 
@@ -282,7 +307,7 @@ Final/
   vision/                object-name list, embedding export, photo test set, benchmarks
   gesture/               recording tool, detector, training
   wake/                  wake-word tests and benchmarks
-  web/                   the settings website
+  web/                   the website: settings + the Listen page (spoken answers on the phone)
   testing/               MQTT test harness, fake camera / IMU for laptop tests
   results/               every measurement as CSV/JSON + figures for the write-up
   media/                 photos, diagrams, VIDEO_NOTES.md (see below)
@@ -296,7 +321,7 @@ picture or data file is.
   - hardware photos at each build step;
   - the architecture diagram above as clean figures;
   - a real recorded run: the MQTT command → the plan the LLM wrote → the
-    matrix, LEDs and speaker → the reply;
+    matrix, the LED and the phone speaking → the reply;
   - a nod → the photo → the answer.
 - **The 2–4 min transformer movie (Hudson's voice):** follows the Midterm 2
   approach: script first, Hudson records, then build to the recording. It uses
@@ -319,8 +344,9 @@ picture or data file is.
 5. Name: **Smart Glasses** (app folder `smart-glasses`).
 
 6. IMU: the MPU-6050 again.
-7. Speaker: a small bare speaker (+/− wires) through Hudson's PAM8403 amp, fed by a **USB-to-headphone-jack adapter** on the hub (decided 2026-12-02 after Stage 0 showed the Bridge is too slow for live speech).
+7. ~~Speaker through a PAM8403 amp and a USB-to-headphone adapter~~ (2026-12-02). **Replaced 2026-12-03: no speaker.** The answers are spoken through the board's website on Hudson's phone, on its speaker or a headset (section 4, "Sound out").
 8. A powered USB-C hub and a power bank: Hudson has both.
 
 ### Still open
-- ~~Which STM32 pin can do analog output~~: A0/A1 (Stage 0). The Bridge is too slow for live speech, so Plan A needs buffering (section 4).
+- Who makes the voice: the board (Piper) or the phone's own voice. Measured in Stage 4.
+- Which network the phone and the board share for demos: Tufts_Robot, or the board on the phone's hotspot.

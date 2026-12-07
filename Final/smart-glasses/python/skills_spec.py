@@ -166,3 +166,57 @@ def parse_plan(text):
     except ValueError as exc:
         return None, [f"invalid JSON: {exc}"]
     return obj, check_plan(obj)
+
+
+# ------------------------------------------------------------ plan repair (Stage 4) ----
+# The most common mistake of the chosen LLM (Stage 3): a step finds a value and the plan never uses
+# it ("imu yaw; reply 'I am done'", "identify; say 'It looks like a pizza'"), and an extra status step
+# nobody asked for. Telling the model its mistake didn't help (the retry fixed 0 of 8), so two fixed,
+# readable rules repair those plans before the checker. Measured on the saved Stage 3 answers
+# (Final/llm/rescore_repair.py).
+OUTPUT_SKILLS = ("reply", "say", "matrix_text")
+STATUS_WORDS = re.compile(r"status|doing|running|working|\bup\b|alive", re.IGNORECASE)
+GENERIC = re.compile(r"\b(done|finished|complete|ok)\b", re.IGNORECASE)
+
+
+def _label(v):
+    if v == "object":
+        return "It looks like {object}"
+    if v == "motion":
+        return "You are {motion}"
+    return v.capitalize() + ": {" + v + "} degrees"
+
+
+def repair_plan(obj, command, channel="mqtt"):
+    """-> (plan obj, list of repairs made). Never adds anything but the value the plan itself found."""
+    if not isinstance(obj, dict) or not isinstance(obj.get("plan"), list):
+        return obj, []
+    plan = [dict(s) for s in obj["plan"] if isinstance(s, dict)]
+    notes = []
+    # R2: drop a status step the user didn't ask for (only when other steps exist)
+    if len(plan) > 1 and any(s.get("skill") == "status" for s in plan) and not STATUS_WORDS.search(command or ""):
+        plan = [s for s in plan if s.get("skill") != "status"]
+        notes.append("removed an unrequested status step")
+    # R1: a value found but never used goes into the last output step after it (or a new reply / say)
+    for i, step in enumerate(list(plan)):
+        if step.get("skill") not in PRODUCES:
+            continue
+        for v in PRODUCES[step["skill"]](step):
+            if not v:
+                continue
+            used = any("{" + v + "}" in str(s.get("text", "")) for s in plan[i + 1:])
+            if used:
+                continue
+            outs = [s for s in plan[i + 1:] if s.get("skill") in OUTPUT_SKILLS and not PLACEHOLDER.search(str(s.get("text", "")))]
+            if outs:
+                s = outs[-1]
+                old = str(s.get("text", ""))
+                if v == "object" or GENERIC.search(old) or not old.strip():
+                    s["text"] = _label(v)
+                else:
+                    s["text"] = old.rstrip(". ") + " (" + ("{" + v + "}" + ("" if v == "motion" else " degrees")) + ")"
+                notes.append(f"put {{{v}}} into the {s['skill']} step")
+            else:
+                plan.append({"skill": "say" if channel == "voice" else "reply", "text": _label(v)})
+                notes.append(f"added a step to give {{{v}}}")
+    return {"plan": plan}, notes

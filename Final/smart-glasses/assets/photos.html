@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111418">
+  <title>Glasses Photos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Test photos</h1>
+    <a href="/" class="pill on">Listen page</a> <a href="nod.html" class="pill">Nod</a>
+  </header>
+
+  <main>
+    <div class="preview-box">
+      <img id="preview" alt="live view from the glasses camera">
+      <span id="cam" class="badge">starting camera…</span>
+    </div>
+    <p class="hint">Hold the object 30–60 cm in front of the camera. Change the angle, distance and
+      background between bursts. The 5 mm LED on the glasses is on while the camera is on.</p>
+
+    <section class="card">
+      <h2>1. What is it?</h2>
+      <input id="label" list="suggest" placeholder="e.g. mug, keys, water bottle" autocomplete="off">
+      <datalist id="suggest"></datalist>
+      <div class="row">
+        <label class="inline"><input type="radio" name="count" value="1"> 1</label>
+        <label class="inline"><input type="radio" name="count" value="3" checked> 3</label>
+        <label class="inline"><input type="radio" name="count" value="5"> 5</label>
+        <span class="muted">photos per tap</span>
+      </div>
+      <button id="take" class="big">Take photos</button>
+      <p id="msg" class="msg"></p>
+      <button id="undo">Undo last burst</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Junk photos (nothing to name)</h2>
+      <p class="muted small">These check that the glasses say "I'm not sure" instead of guessing.</p>
+      <div class="chips" id="junk"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Progress <span id="total" class="muted"></span></h2>
+      <p class="muted small">Goal: about 30–40 different objects × 3–5 photos, plus about 20 junk photos.
+        Tap a name to fill it in.</p>
+      <div class="chips" id="todo"></div>
+      <h2 class="mt">Saved</h2>
+      <ol id="counts" class="history"></ol>
+    </section>
+  </main>
+
+  <script src="photos.js"></script>
+</body>
+</html>

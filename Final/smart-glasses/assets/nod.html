@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111418">
+  <title>Nod Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Nod trainer</h1>
+    <span><a href="/" class="pill">Listen</a> <a href="photos.html" class="pill">Photos</a></span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Live head motion <span id="imu" class="muted"></span></h2>
+      <canvas id="plot" class="plot"></canvas>
+      <div class="legend"><span class="c0">● x</span> <span class="c1">● y</span> <span class="c2">● z</span>
+        <span class="muted">gyro, deg/s</span></div>
+      <div class="scorebar"><div id="score"></div><span id="thr"></span></div>
+      <p class="muted small" id="scoretext">No detector yet: record and train below.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Your nod <span id="n-nod" class="muted"></span></h2>
+      <p class="muted small">Pick a nod you'd never do by accident (for example a quick double nod:
+        down-up-down-up). Tap, wait for the beep, then do it once. Aim for 15–20, some softer, some stronger.</p>
+      <button id="rec-nod" class="big">Record a nod</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Normal movement <span id="n-normal" class="muted"></span></h2>
+      <p class="muted small">30 seconds of everything that should NOT trigger it: look around, walk,
+        talk, turn your head, nod "yes" the ordinary way. Aim for 4 or more.</p>
+      <button id="rec-normal" class="big alt">Record 30 s of normal movement</button>
+    </section>
+
+    <p id="msg" class="msg"></p>
+    <button id="undo">Undo last recording</button>
+
+    <section class="card mt">
+      <h2>3. Train</h2>
+      <button id="train" class="big">Train the detector</button>
+      <div id="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Try it</h2>
+      <div id="flash" class="flash">nod?</div>
+      <label class="inline"><input type="checkbox" id="enabled" checked>
+        A nod makes the glasses say what they see</label>
+      <p class="muted small">Turn this off while practising, so test nods don't make the glasses talk.</p>
+    </section>
+  </main>
+
+  <script src="nod.js"></script>
+</body>
+</html>

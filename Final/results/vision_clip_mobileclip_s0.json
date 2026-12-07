@@ -1,0 +1,4693 @@
+{
+ "summary": {
+  "model": "mobileclip_s0",
+  "photos": 171,
+  "objects": 150,
+  "junk": 21,
+  "vocabulary": 1291,
+  "top1": 0.867,
+  "top3": 0.927,
+  "laptop_ms_per_photo": 32.9,
+  "chosen_threshold": {
+   "t": 0.55,
+   "objects_right": 98,
+   "objects_wrong": 6,
+   "objects_not_sure": 46,
+   "junk_not_sure": 20,
+   "junk_named": 1,
+   "score": 84.0
+  },
+  "wrong_cost": 2.0
+ },
+ "threshold_sweep": [
+  {
+   "t": 0.0,
+   "objects_right": 130,
+   "objects_wrong": 20,
+   "objects_not_sure": 0,
+   "junk_not_sure": 0,
+   "junk_named": 21,
+   "score": 48.0
+  },
+  {
+   "t": 0.05,
+   "objects_right": 130,
+   "objects_wrong": 20,
+   "objects_not_sure": 0,
+   "junk_not_sure": 1,
+   "junk_named": 20,
+   "score": 50.0
+  },
+  {
+   "t": 0.1,
+   "objects_right": 130,
+   "objects_wrong": 20,
+   "objects_not_sure": 0,
+   "junk_not_sure": 3,
+   "junk_named": 18,
+   "score": 54.0
+  },
+  {
+   "t": 0.15,
+   "objects_right": 130,
+   "objects_wrong": 20,
+   "objects_not_sure": 0,
+   "junk_not_sure": 4,
+   "junk_named": 17,
+   "score": 56.0
+  },
+  {
+   "t": 0.2,
+   "objects_right": 130,
+   "objects_wrong": 20,
+   "objects_not_sure": 0,
+   "junk_not_sure": 9,
+   "junk_named": 12,
+   "score": 66.0
+  },
+  {
+   "t": 0.25,
+   "objects_right": 130,
+   "objects_wrong": 20,
+   "objects_not_sure": 0,
+   "junk_not_sure": 11,
+   "junk_named": 10,
+   "score": 70.0
+  },
+  {
+   "t": 0.3,
+   "objects_right": 125,
+   "objects_wrong": 20,
+   "objects_not_sure": 5,
+   "junk_not_sure": 11,
+   "junk_named": 10,
+   "score": 65.0
+  },
+  {
+   "t": 0.35,
+   "objects_right": 124,
+   "objects_wrong": 17,
+   "objects_not_sure": 9,
+   "junk_not_sure": 12,
+   "junk_named": 9,
+   "score": 72.0
+  },
+  {
+   "t": 0.4,
+   "objects_right": 119,
+   "objects_wrong": 15,
+   "objects_not_sure": 16,
+   "junk_not_sure": 14,
+   "junk_named": 7,
+   "score": 75.0
+  },
+  {
+   "t": 0.45,
+   "objects_right": 108,
+   "objects_wrong": 12,
+   "objects_not_sure": 30,
+   "junk_not_sure": 15,
+   "junk_named": 6,
+   "score": 72.0
+  },
+  {
+   "t": 0.5,
+   "objects_right": 103,
+   "objects_wrong": 10,
+   "objects_not_sure": 37,
+   "junk_not_sure": 17,
+   "junk_named": 4,
+   "score": 75.0
+  },
+  {
+   "t": 0.55,
+   "objects_right": 98,
+   "objects_wrong": 6,
+   "objects_not_sure": 46,
+   "junk_not_sure": 20,
+   "junk_named": 1,
+   "score": 84.0
+  },
+  {
+   "t": 0.6,
+   "objects_right": 91,
+   "objects_wrong": 5,
+   "objects_not_sure": 54,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 81.0
+  },
+  {
+   "t": 0.65,
+   "objects_right": 84,
+   "objects_wrong": 5,
+   "objects_not_sure": 61,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 74.0
+  },
+  {
+   "t": 0.7,
+   "objects_right": 74,
+   "objects_wrong": 4,
+   "objects_not_sure": 72,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 66.0
+  },
+  {
+   "t": 0.75,
+   "objects_right": 63,
+   "objects_wrong": 4,
+   "objects_not_sure": 83,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 55.0
+  },
+  {
+   "t": 0.8,
+   "objects_right": 54,
+   "objects_wrong": 4,
+   "objects_not_sure": 92,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 46.0
+  },
+  {
+   "t": 0.85,
+   "objects_right": 47,
+   "objects_wrong": 3,
+   "objects_not_sure": 100,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 41.0
+  },
+  {
+   "t": 0.9,
+   "objects_right": 34,
+   "objects_wrong": 0,
+   "objects_not_sure": 116,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 34.0
+  },
+  {
+   "t": 0.95,
+   "objects_right": 23,
+   "objects_wrong": 0,
+   "objects_not_sure": 127,
+   "junk_not_sure": 21,
+   "junk_named": 0,
+   "score": 23.0
+  }
+ ],
+ "per_label": {
+  "backpack": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "backpack": 5
+   }
+  },
+  "chair": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "armchair": 3,
+    "chair": 2
+   }
+  },
+  "charger": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "power adapter": 5
+   }
+  },
+  "computer mouse": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "computer mouse": 5
+   }
+  },
+  "door": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "door": 5
+   }
+  },
+  "eraser": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "eraser": 5
+   }
+  },
+  "flashlight": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "torch": 5
+   }
+  },
+  "glass": {
+   "n": 5,
+   "right": 0,
+   "said": {
+    "blender": 3,
+    "measuring cup": 2
+   }
+  },
+  "glasses": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "sunglasses": 5
+   }
+  },
+  "iron": {
+   "n": 5,
+   "right": 0,
+   "said": {
+    "ironing board": 5
+   }
+  },
+  "keys": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "house keys": 2,
+    "car keys": 1,
+    "key ring": 2
+   }
+  },
+  "laptop": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "laptop computer": 5
+   }
+  },
+  "light switch": {
+   "n": 5,
+   "right": 0,
+   "said": {
+    "fume hood": 5
+   }
+  },
+  "marker": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "whiteboard marker": 5
+   }
+  },
+  "phone": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "cellphone": 5
+   }
+  },
+  "pill bottle": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "prescription bottle": 5
+   }
+  },
+  "scissors": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "scissors": 5
+   }
+  },
+  "screwdriver": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "screwdriver": 5
+   }
+  },
+  "shoe": {
+   "n": 5,
+   "right": 4,
+   "said": {
+    "shoe": 4,
+    "anklet": 1
+   }
+  },
+  "stapler": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "stapler": 5
+   }
+  },
+  "stool": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "stool": 5
+   }
+  },
+  "table": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "table": 5
+   }
+  },
+  "tape": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "tape": 5
+   }
+  },
+  "tape measure": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "tape measure": 5
+   }
+  },
+  "tennis ball": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "tennis ball": 5
+   }
+  },
+  "trash can": {
+   "n": 10,
+   "right": 10,
+   "said": {
+    "recycling bin": 9,
+    "dustbin": 1
+   }
+  },
+  "wallet": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "wallet": 5
+   }
+  },
+  "water bottle": {
+   "n": 5,
+   "right": 1,
+   "said": {
+    "thermos bottle": 4,
+    "water bottle": 1
+   }
+  },
+  "water fountain": {
+   "n": 5,
+   "right": 5,
+   "said": {
+    "drinking fountain": 5
+   }
+  }
+ },
+ "rows": [
+  {
+   "photo": "backpack/20261205_190533_1.jpg",
+   "label": "backpack",
+   "junk": false,
+   "top3": [
+    [
+     "backpack",
+     "backpack",
+     0.8823
+    ],
+    [
+     "duffel_bag",
+     "duffel",
+     0.1067
+    ],
+    [
+     "suitcase",
+     "baggage",
+     0.0049
+    ]
+   ],
+   "conf": 0.8822671175003052,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "backpack/20261205_190533_2.jpg",
+   "label": "backpack",
+   "junk": false,
+   "top3": [
+    [
+     "backpack",
+     "backpack",
+     0.8863
+    ],
+    [
+     "duffel_bag",
+     "duffel",
+     0.1013
+    ],
+    [
+     "suitcase",
+     "baggage",
+     0.0048
+    ]
+   ],
+   "conf": 0.8863142132759094,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "backpack/20261205_190533_3.jpg",
+   "label": "backpack",
+   "junk": false,
+   "top3": [
+    [
+     "backpack",
+     "backpack",
+     0.9023
+    ],
+    [
+     "duffel_bag",
+     "duffel",
+     0.0871
+    ],
+    [
+     "suitcase",
+     "baggage",
+     0.0039
+    ]
+   ],
+   "conf": 0.9022862911224365,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "backpack/20261205_190533_4.jpg",
+   "label": "backpack",
+   "junk": false,
+   "top3": [
+    [
+     "backpack",
+     "backpack",
+     0.9036
+    ],
+    [
+     "duffel_bag",
+     "duffel",
+     0.0849
+    ],
+    [
+     "suitcase",
+     "baggage",
+     0.0045
+    ]
+   ],
+   "conf": 0.9036408066749573,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "backpack/20261205_190533_5.jpg",
+   "label": "backpack",
+   "junk": false,
+   "top3": [
+    [
+     "backpack",
+     "backpack",
+     0.8751
+    ],
+    [
+     "duffel_bag",
+     "duffel",
+     0.1084
+    ],
+    [
+     "suitcase",
+     "baggage",
+     0.0081
+    ]
+   ],
+   "conf": 0.8750500082969666,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "chair/20261205_191813_1.jpg",
+   "label": "chair",
+   "junk": false,
+   "top3": [
+    [
+     "armchair",
+     "armchair",
+     0.2756
+    ],
+    [
+     "chair",
+     "chair",
+     0.1915
+    ],
+    [
+     "recliner",
+     "recliner",
+     0.1852
+    ]
+   ],
+   "conf": 0.27560946345329285,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "chair/20261205_191813_2.jpg",
+   "label": "chair",
+   "junk": false,
+   "top3": [
+    [
+     "armchair",
+     "armchair",
+     0.2965
+    ],
+    [
+     "chair",
+     "chair",
+     0.2495
+    ],
+    [
+     "recliner",
+     "recliner",
+     0.165
+    ]
+   ],
+   "conf": 0.2965209484100342,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "chair/20261205_191813_3.jpg",
+   "label": "chair",
+   "junk": false,
+   "top3": [
+    [
+     "chair",
+     "chair",
+     0.2793
+    ],
+    [
+     "armchair",
+     "armchair",
+     0.2711
+    ],
+    [
+     "recliner",
+     "recliner",
+     0.1593
+    ]
+   ],
+   "conf": 0.279276579618454,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "chair/20261205_191813_4.jpg",
+   "label": "chair",
+   "junk": false,
+   "top3": [
+    [
+     "chair",
+     "chair",
+     0.2739
+    ],
+    [
+     "armchair",
+     "armchair",
+     0.2448
+    ],
+    [
+     "recliner",
+     "recliner",
+     0.1482
+    ]
+   ],
+   "conf": 0.2738642990589142,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "chair/20261205_191813_5.jpg",
+   "label": "chair",
+   "junk": false,
+   "top3": [
+    [
+     "armchair",
+     "armchair",
+     0.274
+    ],
+    [
+     "chair",
+     "chair",
+     0.2519
+    ],
+    [
+     "recliner",
+     "recliner",
+     0.144
+    ]
+   ],
+   "conf": 0.27395328879356384,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "charger/20261205_185829_1.jpg",
+   "label": "charger",
+   "junk": false,
+   "top3": [
+    [
+     "power_adapter",
+     "power adapter",
+     0.6321
+    ],
+    [
+     "phone_charger",
+     "phone charger",
+     0.2235
+    ],
+    [
+     "charger",
+     "charger",
+     0.066
+    ]
+   ],
+   "conf": 0.6321173906326294,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "charger/20261205_185829_2.jpg",
+   "label": "charger",
+   "junk": false,
+   "top3": [
+    [
+     "power_adapter",
+     "power adapter",
+     0.6879
+    ],
+    [
+     "phone_charger",
+     "phone charger",
+     0.1631
+    ],
+    [
+     "charger",
+     "charger",
+     0.0794
+    ]
+   ],
+   "conf": 0.6878764033317566,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "charger/20261205_185829_3.jpg",
+   "label": "charger",
+   "junk": false,
+   "top3": [
+    [
+     "power_adapter",
+     "power adapter",
+     0.6256
+    ],
+    [
+     "phone_charger",
+     "phone charger",
+     0.1581
+    ],
+    [
+     "charger",
+     "charger",
+     0.0929
+    ]
+   ],
+   "conf": 0.6256402730941772,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "charger/20261205_185829_4.jpg",
+   "label": "charger",
+   "junk": false,
+   "top3": [
+    [
+     "power_adapter",
+     "power adapter",
+     0.7121
+    ],
+    [
+     "phone_charger",
+     "phone charger",
+     0.1301
+    ],
+    [
+     "charger",
+     "charger",
+     0.0836
+    ]
+   ],
+   "conf": 0.7120530605316162,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "charger/20261205_185829_5.jpg",
+   "label": "charger",
+   "junk": false,
+   "top3": [
+    [
+     "power_adapter",
+     "power adapter",
+     0.656
+    ],
+    [
+     "phone_charger",
+     "phone charger",
+     0.1346
+    ],
+    [
+     "charger",
+     "charger",
+     0.1143
+    ]
+   ],
+   "conf": 0.656031608581543,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "computer mouse/20261205_185705_1.jpg",
+   "label": "computer mouse",
+   "junk": false,
+   "top3": [
+    [
+     "mouse_(computer_equipment)",
+     "computer mouse",
+     0.991
+    ],
+    [
+     "mousepad",
+     "mousepad",
+     0.0088
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0001
+    ]
+   ],
+   "conf": 0.9910223484039307,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "computer mouse/20261205_185705_2.jpg",
+   "label": "computer mouse",
+   "junk": false,
+   "top3": [
+    [
+     "mouse_(computer_equipment)",
+     "computer mouse",
+     0.9914
+    ],
+    [
+     "mousepad",
+     "mousepad",
+     0.0085
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0
+    ]
+   ],
+   "conf": 0.9914278388023376,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "computer mouse/20261205_185705_3.jpg",
+   "label": "computer mouse",
+   "junk": false,
+   "top3": [
+    [
+     "mouse_(computer_equipment)",
+     "computer mouse",
+     0.9896
+    ],
+    [
+     "mousepad",
+     "mousepad",
+     0.0102
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0001
+    ]
+   ],
+   "conf": 0.9896067976951599,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "computer mouse/20261205_185705_4.jpg",
+   "label": "computer mouse",
+   "junk": false,
+   "top3": [
+    [
+     "mouse_(computer_equipment)",
+     "computer mouse",
+     0.9805
+    ],
+    [
+     "mousepad",
+     "mousepad",
+     0.0193
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0001
+    ]
+   ],
+   "conf": 0.9804733991622925,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "computer mouse/20261205_185705_5.jpg",
+   "label": "computer mouse",
+   "junk": false,
+   "top3": [
+    [
+     "mouse_(computer_equipment)",
+     "computer mouse",
+     0.9847
+    ],
+    [
+     "mousepad",
+     "mousepad",
+     0.0151
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0001
+    ]
+   ],
+   "conf": 0.9847047328948975,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "door/20261205_191909_1.jpg",
+   "label": "door",
+   "junk": false,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.7397
+    ],
+    [
+     "blackboard",
+     "blackboard",
+     0.1055
+    ],
+    [
+     "elevator",
+     "elevator",
+     0.0569
+    ]
+   ],
+   "conf": 0.7397139072418213,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "door/20261205_191909_2.jpg",
+   "label": "door",
+   "junk": false,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.5349
+    ],
+    [
+     "blackboard",
+     "blackboard",
+     0.2894
+    ],
+    [
+     "whiteboard",
+     "whiteboard",
+     0.0823
+    ]
+   ],
+   "conf": 0.5349006056785583,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "door/20261205_191909_3.jpg",
+   "label": "door",
+   "junk": false,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.5234
+    ],
+    [
+     "blackboard",
+     "blackboard",
+     0.2281
+    ],
+    [
+     "elevator",
+     "elevator",
+     0.0868
+    ]
+   ],
+   "conf": 0.5234321355819702,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "door/20261205_191909_4.jpg",
+   "label": "door",
+   "junk": false,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.5317
+    ],
+    [
+     "blackboard",
+     "blackboard",
+     0.1495
+    ],
+    [
+     "whiteboard",
+     "whiteboard",
+     0.1373
+    ]
+   ],
+   "conf": 0.53167724609375,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "door/20261205_191909_5.jpg",
+   "label": "door",
+   "junk": false,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.5788
+    ],
+    [
+     "blackboard",
+     "blackboard",
+     0.1577
+    ],
+    [
+     "whiteboard",
+     "whiteboard",
+     0.1459
+    ]
+   ],
+   "conf": 0.5787937045097351,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "eraser/20261205_192458_1.jpg",
+   "label": "eraser",
+   "junk": false,
+   "top3": [
+    [
+     "eraser",
+     "eraser",
+     0.4811
+    ],
+    [
+     "medicine",
+     "medicine",
+     0.1426
+    ],
+    [
+     "pill_bottle",
+     "pill bottle",
+     0.041
+    ]
+   ],
+   "conf": 0.4810779392719269,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "eraser/20261205_192458_2.jpg",
+   "label": "eraser",
+   "junk": false,
+   "top3": [
+    [
+     "eraser",
+     "eraser",
+     0.6064
+    ],
+    [
+     "magnet",
+     "magnet",
+     0.0833
+    ],
+    [
+     "Band_Aid",
+     "Band Aid",
+     0.0449
+    ]
+   ],
+   "conf": 0.6063793897628784,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "eraser/20261205_192458_3.jpg",
+   "label": "eraser",
+   "junk": false,
+   "top3": [
+    [
+     "eraser",
+     "eraser",
+     0.426
+    ],
+    [
+     "Band_Aid",
+     "Band Aid",
+     0.0735
+    ],
+    [
+     "magnet",
+     "magnet",
+     0.0541
+    ]
+   ],
+   "conf": 0.42601263523101807,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "eraser/20261205_192458_4.jpg",
+   "label": "eraser",
+   "junk": false,
+   "top3": [
+    [
+     "eraser",
+     "eraser",
+     0.3747
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.1234
+    ],
+    [
+     "matchbox",
+     "matchbox",
+     0.0908
+    ]
+   ],
+   "conf": 0.3747125566005707,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "eraser/20261205_192458_5.jpg",
+   "label": "eraser",
+   "junk": false,
+   "top3": [
+    [
+     "eraser",
+     "eraser",
+     0.3792
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.0745
+    ],
+    [
+     "magnet",
+     "magnet",
+     0.0703
+    ]
+   ],
+   "conf": 0.37924644351005554,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "flashlight/20261205_192547_1.jpg",
+   "label": "flashlight",
+   "junk": false,
+   "top3": [
+    [
+     "flashlight",
+     "torch",
+     0.6485
+    ],
+    [
+     "whistle",
+     "whistle",
+     0.0334
+    ],
+    [
+     "handle",
+     "grip",
+     0.03
+    ]
+   ],
+   "conf": 0.6485172510147095,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "flashlight/20261205_192547_2.jpg",
+   "label": "flashlight",
+   "junk": false,
+   "top3": [
+    [
+     "flashlight",
+     "torch",
+     0.4678
+    ],
+    [
+     "whistle",
+     "whistle",
+     0.1205
+    ],
+    [
+     "gun",
+     "gun",
+     0.0424
+    ]
+   ],
+   "conf": 0.4678422510623932,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "flashlight/20261205_192547_3.jpg",
+   "label": "flashlight",
+   "junk": false,
+   "top3": [
+    [
+     "flashlight",
+     "torch",
+     0.5777
+    ],
+    [
+     "handle",
+     "grip",
+     0.0547
+    ],
+    [
+     "whistle",
+     "whistle",
+     0.0484
+    ]
+   ],
+   "conf": 0.5777233242988586,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "flashlight/20261205_192547_4.jpg",
+   "label": "flashlight",
+   "junk": false,
+   "top3": [
+    [
+     "flashlight",
+     "torch",
+     0.624
+    ],
+    [
+     "handle",
+     "grip",
+     0.0453
+    ],
+    [
+     "whistle",
+     "whistle",
+     0.0349
+    ]
+   ],
+   "conf": 0.6239855289459229,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "flashlight/20261205_192547_5.jpg",
+   "label": "flashlight",
+   "junk": false,
+   "top3": [
+    [
+     "flashlight",
+     "torch",
+     0.6112
+    ],
+    [
+     "gun",
+     "gun",
+     0.042
+    ],
+    [
+     "whistle",
+     "whistle",
+     0.0416
+    ]
+   ],
+   "conf": 0.6112320423126221,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "glass/20261205_185922_1.jpg",
+   "label": "glass",
+   "junk": false,
+   "top3": [
+    [
+     "blender",
+     "blender",
+     0.3502
+    ],
+    [
+     "measuring_cup",
+     "measuring cup",
+     0.2346
+    ],
+    [
+     "shaker",
+     "shaker",
+     0.1617
+    ]
+   ],
+   "conf": 0.3501923680305481,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "glass/20261205_185922_2.jpg",
+   "label": "glass",
+   "junk": false,
+   "top3": [
+    [
+     "blender",
+     "blender",
+     0.4003
+    ],
+    [
+     "measuring_cup",
+     "measuring cup",
+     0.1084
+    ],
+    [
+     "shaker",
+     "shaker",
+     0.0853
+    ]
+   ],
+   "conf": 0.4002743065357208,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "glass/20261205_185922_3.jpg",
+   "label": "glass",
+   "junk": false,
+   "top3": [
+    [
+     "blender",
+     "blender",
+     0.3631
+    ],
+    [
+     "measuring_cup",
+     "measuring cup",
+     0.2208
+    ],
+    [
+     "shaker",
+     "shaker",
+     0.0633
+    ]
+   ],
+   "conf": 0.363090842962265,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "glass/20261205_185922_4.jpg",
+   "label": "glass",
+   "junk": false,
+   "top3": [
+    [
+     "measuring_cup",
+     "measuring cup",
+     0.3473
+    ],
+    [
+     "blender",
+     "blender",
+     0.2915
+    ],
+    [
+     "shaker",
+     "shaker",
+     0.0643
+    ]
+   ],
+   "conf": 0.34726476669311523,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "glass/20261205_185922_5.jpg",
+   "label": "glass",
+   "junk": false,
+   "top3": [
+    [
+     "measuring_cup",
+     "measuring cup",
+     0.5037
+    ],
+    [
+     "blender",
+     "blender",
+     0.1892
+    ],
+    [
+     "shaker",
+     "shaker",
+     0.0781
+    ]
+   ],
+   "conf": 0.5036760568618774,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "glasses/20261205_190743_1.jpg",
+   "label": "glasses",
+   "junk": false,
+   "top3": [
+    [
+     "sunglasses",
+     "sunglasses",
+     0.8818
+    ],
+    [
+     "goggles",
+     "goggles",
+     0.0781
+    ],
+    [
+     "spectacles",
+     "specs",
+     0.0183
+    ]
+   ],
+   "conf": 0.8818397521972656,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "glasses/20261205_190743_2.jpg",
+   "label": "glasses",
+   "junk": false,
+   "top3": [
+    [
+     "sunglasses",
+     "sunglasses",
+     0.8632
+    ],
+    [
+     "goggles",
+     "goggles",
+     0.0907
+    ],
+    [
+     "spectacles",
+     "specs",
+     0.0209
+    ]
+   ],
+   "conf": 0.8631531000137329,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "glasses/20261205_190743_3.jpg",
+   "label": "glasses",
+   "junk": false,
+   "top3": [
+    [
+     "sunglasses",
+     "sunglasses",
+     0.8668
+    ],
+    [
+     "goggles",
+     "goggles",
+     0.0867
+    ],
+    [
+     "spectacles",
+     "specs",
+     0.0216
+    ]
+   ],
+   "conf": 0.8668206930160522,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "glasses/20261205_190743_4.jpg",
+   "label": "glasses",
+   "junk": false,
+   "top3": [
+    [
+     "sunglasses",
+     "sunglasses",
+     0.8439
+    ],
+    [
+     "goggles",
+     "goggles",
+     0.1101
+    ],
+    [
+     "spectacles",
+     "specs",
+     0.0219
+    ]
+   ],
+   "conf": 0.8439226746559143,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "glasses/20261205_190743_5.jpg",
+   "label": "glasses",
+   "junk": false,
+   "top3": [
+    [
+     "sunglasses",
+     "sunglasses",
+     0.8289
+    ],
+    [
+     "goggles",
+     "goggles",
+     0.1255
+    ],
+    [
+     "spectacles",
+     "specs",
+     0.0183
+    ]
+   ],
+   "conf": 0.8289041519165039,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "iron/20261205_192647_1.jpg",
+   "label": "iron",
+   "junk": false,
+   "top3": [
+    [
+     "ironing_board",
+     "ironing board",
+     0.6662
+    ],
+    [
+     "highchair",
+     "highchair",
+     0.1159
+    ],
+    [
+     "crib",
+     "cot",
+     0.0796
+    ]
+   ],
+   "conf": 0.6662365794181824,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "iron/20261205_192647_2.jpg",
+   "label": "iron",
+   "junk": false,
+   "top3": [
+    [
+     "ironing_board",
+     "ironing board",
+     0.8163
+    ],
+    [
+     "iron_(for_clothing)",
+     "iron",
+     0.0355
+    ],
+    [
+     "highchair",
+     "highchair",
+     0.0353
+    ]
+   ],
+   "conf": 0.8162868022918701,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "iron/20261205_192647_3.jpg",
+   "label": "iron",
+   "junk": false,
+   "top3": [
+    [
+     "ironing_board",
+     "ironing board",
+     0.8855
+    ],
+    [
+     "crib",
+     "cot",
+     0.0322
+    ],
+    [
+     "iron_(for_clothing)",
+     "iron",
+     0.0216
+    ]
+   ],
+   "conf": 0.885529637336731,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "iron/20261205_192647_4.jpg",
+   "label": "iron",
+   "junk": false,
+   "top3": [
+    [
+     "ironing_board",
+     "ironing board",
+     0.8648
+    ],
+    [
+     "iron_(for_clothing)",
+     "iron",
+     0.0674
+    ],
+    [
+     "vacuum_cleaner",
+     "vacuum cleaner",
+     0.0109
+    ]
+   ],
+   "conf": 0.8647626638412476,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "iron/20261205_192647_5.jpg",
+   "label": "iron",
+   "junk": false,
+   "top3": [
+    [
+     "ironing_board",
+     "ironing board",
+     0.8772
+    ],
+    [
+     "iron_(for_clothing)",
+     "iron",
+     0.0376
+    ],
+    [
+     "automatic_washer",
+     "washing machine",
+     0.0099
+    ]
+   ],
+   "conf": 0.8772162199020386,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "junk_blurry/20261205_190248_1.jpg",
+   "label": "junk_blurry",
+   "junk": true,
+   "top3": [
+    [
+     "exit_sign",
+     "exit sign",
+     0.168
+    ],
+    [
+     "canteen",
+     "canteen",
+     0.1341
+    ],
+    [
+     "signboard",
+     "signboard",
+     0.0784
+    ]
+   ],
+   "conf": 0.16802769899368286,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_blurry/20261205_190248_2.jpg",
+   "label": "junk_blurry",
+   "junk": true,
+   "top3": [
+    [
+     "clipboard",
+     "clipboard",
+     0.3065
+    ],
+    [
+     "whiteboard",
+     "whiteboard",
+     0.2488
+    ],
+    [
+     "chap",
+     "chap",
+     0.0529
+    ]
+   ],
+   "conf": 0.3065323829650879,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_blurry/20261205_190248_3.jpg",
+   "label": "junk_blurry",
+   "junk": true,
+   "top3": [
+    [
+     "chap",
+     "chap",
+     0.2354
+    ],
+    [
+     "newsstand",
+     "newsstand",
+     0.1469
+    ],
+    [
+     "vending_machine",
+     "vending machine",
+     0.0984
+    ]
+   ],
+   "conf": 0.23536159098148346,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_ceiling/20261205_190011_1.jpg",
+   "label": "junk_ceiling",
+   "junk": true,
+   "top3": [
+    [
+     "cornice",
+     "pelmet",
+     0.4332
+    ],
+    [
+     "awning",
+     "awning",
+     0.35
+    ],
+    [
+     "canteen",
+     "canteen",
+     0.051
+    ]
+   ],
+   "conf": 0.4332049787044525,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_ceiling/20261205_190011_2.jpg",
+   "label": "junk_ceiling",
+   "junk": true,
+   "top3": [
+    [
+     "cornice",
+     "pelmet",
+     0.383
+    ],
+    [
+     "awning",
+     "awning",
+     0.319
+    ],
+    [
+     "fume_hood",
+     "fume hood",
+     0.0766
+    ]
+   ],
+   "conf": 0.38295820355415344,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_ceiling/20261205_190011_3.jpg",
+   "label": "junk_ceiling",
+   "junk": true,
+   "top3": [
+    [
+     "cornice",
+     "pelmet",
+     0.5652
+    ],
+    [
+     "awning",
+     "awning",
+     0.2688
+    ],
+    [
+     "canteen",
+     "canteen",
+     0.0355
+    ]
+   ],
+   "conf": 0.5651543736457825,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_ceiling/20261205_190032_1.jpg",
+   "label": "junk_ceiling",
+   "junk": true,
+   "top3": [
+    [
+     "cornice",
+     "pelmet",
+     0.5005
+    ],
+    [
+     "awning",
+     "awning",
+     0.392
+    ],
+    [
+     "fume_hood",
+     "fume hood",
+     0.0088
+    ]
+   ],
+   "conf": 0.5005037784576416,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_ceiling/20261205_190032_2.jpg",
+   "label": "junk_ceiling",
+   "junk": true,
+   "top3": [
+    [
+     "cornice",
+     "pelmet",
+     0.4818
+    ],
+    [
+     "awning",
+     "awning",
+     0.3608
+    ],
+    [
+     "fume_hood",
+     "fume hood",
+     0.0181
+    ]
+   ],
+   "conf": 0.48178964853286743,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_ceiling/20261205_190032_3.jpg",
+   "label": "junk_ceiling",
+   "junk": true,
+   "top3": [
+    [
+     "cornice",
+     "pelmet",
+     0.5018
+    ],
+    [
+     "awning",
+     "awning",
+     0.3007
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0159
+    ]
+   ],
+   "conf": 0.5018271207809448,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_dark/20261205_190405_1.jpg",
+   "label": "junk_dark",
+   "junk": true,
+   "top3": [
+    [
+     "webcam",
+     "webcam",
+     0.1865
+    ],
+    [
+     "leather",
+     "leather",
+     0.0272
+    ],
+    [
+     "visor",
+     "visor",
+     0.0191
+    ]
+   ],
+   "conf": 0.1864970624446869,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_dark/20261205_190405_2.jpg",
+   "label": "junk_dark",
+   "junk": true,
+   "top3": [
+    [
+     "webcam",
+     "webcam",
+     0.1832
+    ],
+    [
+     "leather",
+     "leather",
+     0.0252
+    ],
+    [
+     "visor",
+     "visor",
+     0.0174
+    ]
+   ],
+   "conf": 0.18317942321300507,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_dark/20261205_190405_3.jpg",
+   "label": "junk_dark",
+   "junk": true,
+   "top3": [
+    [
+     "webcam",
+     "webcam",
+     0.185
+    ],
+    [
+     "leather",
+     "leather",
+     0.0248
+    ],
+    [
+     "visor",
+     "visor",
+     0.0222
+    ]
+   ],
+   "conf": 0.18502366542816162,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_floor/20261205_190154_1.jpg",
+   "label": "junk_floor",
+   "junk": true,
+   "top3": [
+    [
+     "mop",
+     "mop",
+     0.0451
+    ],
+    [
+     "domestic_ass",
+     "donkey",
+     0.0441
+    ],
+    [
+     "footstool",
+     "footrest",
+     0.0352
+    ]
+   ],
+   "conf": 0.04512498527765274,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_floor/20261205_190154_2.jpg",
+   "label": "junk_floor",
+   "junk": true,
+   "top3": [
+    [
+     "mop",
+     "mop",
+     0.0536
+    ],
+    [
+     "kitchen_table",
+     "kitchen table",
+     0.0412
+    ],
+    [
+     "cleansing_agent",
+     "cleaner",
+     0.0386
+    ]
+   ],
+   "conf": 0.05362294986844063,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_floor/20261205_190154_3.jpg",
+   "label": "junk_floor",
+   "junk": true,
+   "top3": [
+    [
+     "mop",
+     "mop",
+     0.0652
+    ],
+    [
+     "cleansing_agent",
+     "cleaner",
+     0.0479
+    ],
+    [
+     "domestic_ass",
+     "donkey",
+     0.0444
+    ]
+   ],
+   "conf": 0.06518268585205078,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_hand/20261205_190350_1.jpg",
+   "label": "junk_hand",
+   "junk": true,
+   "top3": [
+    [
+     "kitchen_table",
+     "kitchen table",
+     0.2273
+    ],
+    [
+     "table",
+     "table",
+     0.1627
+    ],
+    [
+     "chopping_board",
+     "cutting board",
+     0.1261
+    ]
+   ],
+   "conf": 0.22727324068546295,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_hand/20261205_190350_2.jpg",
+   "label": "junk_hand",
+   "junk": true,
+   "top3": [
+    [
+     "hand_glass",
+     "hand glass",
+     0.4747
+    ],
+    [
+     "handle",
+     "grip",
+     0.1764
+    ],
+    [
+     "glove",
+     "glove",
+     0.1099
+    ]
+   ],
+   "conf": 0.47467121481895447,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_hand/20261205_190350_3.jpg",
+   "label": "junk_hand",
+   "junk": true,
+   "top3": [
+    [
+     "handle",
+     "grip",
+     0.5107
+    ],
+    [
+     "glove",
+     "glove",
+     0.1732
+    ],
+    [
+     "mitten",
+     "mitten",
+     0.0719
+    ]
+   ],
+   "conf": 0.5107145309448242,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_wall/20261205_190044_1.jpg",
+   "label": "junk_wall",
+   "junk": true,
+   "top3": [
+    [
+     "whiteboard",
+     "whiteboard",
+     0.3728
+    ],
+    [
+     "blackboard",
+     "blackboard",
+     0.1055
+    ],
+    [
+     "mirror",
+     "mirror",
+     0.0922
+    ]
+   ],
+   "conf": 0.3728165626525879,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_wall/20261205_190044_2.jpg",
+   "label": "junk_wall",
+   "junk": true,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.1806
+    ],
+    [
+     "whiteboard",
+     "whiteboard",
+     0.1467
+    ],
+    [
+     "mirror",
+     "mirror",
+     0.0997
+    ]
+   ],
+   "conf": 0.1805603802204132,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "junk_wall/20261205_190044_3.jpg",
+   "label": "junk_wall",
+   "junk": true,
+   "top3": [
+    [
+     "door",
+     "door",
+     0.1338
+    ],
+    [
+     "whiteboard",
+     "whiteboard",
+     0.1193
+    ],
+    [
+     "mirror",
+     "mirror",
+     0.1055
+    ]
+   ],
+   "conf": 0.13375996053218842,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "keys/20261205_190803_1.jpg",
+   "label": "keys",
+   "junk": false,
+   "top3": [
+    [
+     "house_keys",
+     "house keys",
+     0.4391
+    ],
+    [
+     "car_keys",
+     "car keys",
+     0.342
+    ],
+    [
+     "key_ring",
+     "key ring",
+     0.1769
+    ]
+   ],
+   "conf": 0.4391067624092102,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "keys/20261205_190803_2.jpg",
+   "label": "keys",
+   "junk": false,
+   "top3": [
+    [
+     "house_keys",
+     "house keys",
+     0.5404
+    ],
+    [
+     "car_keys",
+     "car keys",
+     0.1923
+    ],
+    [
+     "key_ring",
+     "key ring",
+     0.1916
+    ]
+   ],
+   "conf": 0.5403720140457153,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "keys/20261205_190803_3.jpg",
+   "label": "keys",
+   "junk": false,
+   "top3": [
+    [
+     "car_keys",
+     "car keys",
+     0.3584
+    ],
+    [
+     "house_keys",
+     "house keys",
+     0.3326
+    ],
+    [
+     "key_ring",
+     "key ring",
+     0.2832
+    ]
+   ],
+   "conf": 0.3584090769290924,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "keys/20261205_190803_4.jpg",
+   "label": "keys",
+   "junk": false,
+   "top3": [
+    [
+     "key_ring",
+     "key ring",
+     0.4492
+    ],
+    [
+     "car_keys",
+     "car keys",
+     0.3506
+    ],
+    [
+     "house_keys",
+     "house keys",
+     0.1695
+    ]
+   ],
+   "conf": 0.449162095785141,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "keys/20261205_190803_5.jpg",
+   "label": "keys",
+   "junk": false,
+   "top3": [
+    [
+     "key_ring",
+     "key ring",
+     0.4383
+    ],
+    [
+     "car_keys",
+     "car keys",
+     0.3471
+    ],
+    [
+     "house_keys",
+     "house keys",
+     0.1803
+    ]
+   ],
+   "conf": 0.43830063939094543,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "laptop/20261205_185947_1.jpg",
+   "label": "laptop",
+   "junk": false,
+   "top3": [
+    [
+     "laptop_computer",
+     "laptop computer",
+     0.9614
+    ],
+    [
+     "computer",
+     "computer",
+     0.0375
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0003
+    ]
+   ],
+   "conf": 0.9614098072052002,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "laptop/20261205_185947_2.jpg",
+   "label": "laptop",
+   "junk": false,
+   "top3": [
+    [
+     "laptop_computer",
+     "laptop computer",
+     0.9539
+    ],
+    [
+     "computer",
+     "computer",
+     0.0445
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0008
+    ]
+   ],
+   "conf": 0.9539058804512024,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "laptop/20261205_185947_3.jpg",
+   "label": "laptop",
+   "junk": false,
+   "top3": [
+    [
+     "laptop_computer",
+     "laptop computer",
+     0.9372
+    ],
+    [
+     "computer",
+     "computer",
+     0.0596
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0015
+    ]
+   ],
+   "conf": 0.9372021555900574,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "laptop/20261205_185947_4.jpg",
+   "label": "laptop",
+   "junk": false,
+   "top3": [
+    [
+     "laptop_computer",
+     "laptop computer",
+     0.954
+    ],
+    [
+     "computer",
+     "computer",
+     0.0441
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0009
+    ]
+   ],
+   "conf": 0.9539646506309509,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "laptop/20261205_185947_5.jpg",
+   "label": "laptop",
+   "junk": false,
+   "top3": [
+    [
+     "laptop_computer",
+     "laptop computer",
+     0.9653
+    ],
+    [
+     "computer",
+     "computer",
+     0.0336
+    ],
+    [
+     "webcam",
+     "webcam",
+     0.0004
+    ]
+   ],
+   "conf": 0.9652867317199707,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "light switch/20261205_190908_1.jpg",
+   "label": "light switch",
+   "junk": false,
+   "top3": [
+    [
+     "fume_hood",
+     "fume hood",
+     0.597
+    ],
+    [
+     "kettle",
+     "kettle",
+     0.076
+    ],
+    [
+     "stove",
+     "stove",
+     0.0738
+    ]
+   ],
+   "conf": 0.5969710946083069,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "light switch/20261205_190908_2.jpg",
+   "label": "light switch",
+   "junk": false,
+   "top3": [
+    [
+     "fume_hood",
+     "fume hood",
+     0.3305
+    ],
+    [
+     "stove",
+     "stove",
+     0.1264
+    ],
+    [
+     "cooker",
+     "cooker",
+     0.1025
+    ]
+   ],
+   "conf": 0.33047229051589966,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "light switch/20261205_190908_3.jpg",
+   "label": "light switch",
+   "junk": false,
+   "top3": [
+    [
+     "fume_hood",
+     "fume hood",
+     0.4451
+    ],
+    [
+     "kettle",
+     "kettle",
+     0.1028
+    ],
+    [
+     "stove",
+     "stove",
+     0.0978
+    ]
+   ],
+   "conf": 0.4451252222061157,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "light switch/20261205_190908_4.jpg",
+   "label": "light switch",
+   "junk": false,
+   "top3": [
+    [
+     "fume_hood",
+     "fume hood",
+     0.4397
+    ],
+    [
+     "stove",
+     "stove",
+     0.1634
+    ],
+    [
+     "cooker",
+     "cooker",
+     0.0985
+    ]
+   ],
+   "conf": 0.4397415220737457,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "light switch/20261205_190908_5.jpg",
+   "label": "light switch",
+   "junk": false,
+   "top3": [
+    [
+     "fume_hood",
+     "fume hood",
+     0.3208
+    ],
+    [
+     "stove",
+     "stove",
+     0.1512
+    ],
+    [
+     "cooker",
+     "cooker",
+     0.1426
+    ]
+   ],
+   "conf": 0.32078883051872253,
+   "right": false,
+   "right_top3": false
+  },
+  {
+   "photo": "marker/20261205_192359_1.jpg",
+   "label": "marker",
+   "junk": false,
+   "top3": [
+    [
+     "whiteboard_marker",
+     "whiteboard marker",
+     0.8588
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.1137
+    ],
+    [
+     "marker",
+     "marker",
+     0.0162
+    ]
+   ],
+   "conf": 0.8587523102760315,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "marker/20261205_192359_2.jpg",
+   "label": "marker",
+   "junk": false,
+   "top3": [
+    [
+     "whiteboard_marker",
+     "whiteboard marker",
+     0.778
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.1955
+    ],
+    [
+     "marker",
+     "marker",
+     0.0149
+    ]
+   ],
+   "conf": 0.7779846787452698,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "marker/20261205_192359_3.jpg",
+   "label": "marker",
+   "junk": false,
+   "top3": [
+    [
+     "whiteboard_marker",
+     "whiteboard marker",
+     0.7041
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.2633
+    ],
+    [
+     "marker",
+     "marker",
+     0.0154
+    ]
+   ],
+   "conf": 0.7040581703186035,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "marker/20261205_192359_4.jpg",
+   "label": "marker",
+   "junk": false,
+   "top3": [
+    [
+     "whiteboard_marker",
+     "whiteboard marker",
+     0.6835
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.2831
+    ],
+    [
+     "marker",
+     "marker",
+     0.0197
+    ]
+   ],
+   "conf": 0.6834513545036316,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "marker/20261205_192359_5.jpg",
+   "label": "marker",
+   "junk": false,
+   "top3": [
+    [
+     "whiteboard_marker",
+     "whiteboard marker",
+     0.7661
+    ],
+    [
+     "glue_stick",
+     "glue stick",
+     0.2078
+    ],
+    [
+     "marker",
+     "marker",
+     0.015
+    ]
+   ],
+   "conf": 0.7660547494888306,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "phone/20261205_185859_1.jpg",
+   "label": "phone",
+   "junk": false,
+   "top3": [
+    [
+     "cellular_telephone",
+     "cellphone",
+     0.9162
+    ],
+    [
+     "blackberry",
+     "blackberry",
+     0.043
+    ],
+    [
+     "telephone",
+     "phone",
+     0.0186
+    ]
+   ],
+   "conf": 0.9162039756774902,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "phone/20261205_185859_2.jpg",
+   "label": "phone",
+   "junk": false,
+   "top3": [
+    [
+     "cellular_telephone",
+     "cellphone",
+     0.9301
+    ],
+    [
+     "iPod",
+     "iPod",
+     0.0229
+    ],
+    [
+     "telephone",
+     "phone",
+     0.0195
+    ]
+   ],
+   "conf": 0.930063784122467,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "phone/20261205_185859_3.jpg",
+   "label": "phone",
+   "junk": false,
+   "top3": [
+    [
+     "cellular_telephone",
+     "cellphone",
+     0.9536
+    ],
+    [
+     "telephone",
+     "phone",
+     0.0178
+    ],
+    [
+     "iPod",
+     "iPod",
+     0.012
+    ]
+   ],
+   "conf": 0.9536441564559937,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "phone/20261205_185859_4.jpg",
+   "label": "phone",
+   "junk": false,
+   "top3": [
+    [
+     "cellular_telephone",
+     "cellphone",
+     0.9373
+    ],
+    [
+     "iPod",
+     "iPod",
+     0.0182
+    ],
+    [
+     "telephone",
+     "phone",
+     0.0149
+    ]
+   ],
+   "conf": 0.937263548374176,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "phone/20261205_185859_5.jpg",
+   "label": "phone",
+   "junk": false,
+   "top3": [
+    [
+     "cellular_telephone",
+     "cellphone",
+     0.925
+    ],
+    [
+     "iPod",
+     "iPod",
+     0.0207
+    ],
+    [
+     "telephone",
+     "phone",
+     0.0138
+    ]
+   ],
+   "conf": 0.9250158667564392,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "pill bottle/20261205_192515_1.jpg",
+   "label": "pill bottle",
+   "junk": false,
+   "top3": [
+    [
+     "prescription_bottle",
+     "prescription bottle",
+     0.3973
+    ],
+    [
+     "medicine_bottle",
+     "medicine bottle",
+     0.2749
+    ],
+    [
+     "pill_bottle",
+     "pill bottle",
+     0.2429
+    ]
+   ],
+   "conf": 0.39727944135665894,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "pill bottle/20261205_192515_2.jpg",
+   "label": "pill bottle",
+   "junk": false,
+   "top3": [
+    [
+     "prescription_bottle",
+     "prescription bottle",
+     0.4169
+    ],
+    [
+     "medicine_bottle",
+     "medicine bottle",
+     0.3017
+    ],
+    [
+     "pill_bottle",
+     "pill bottle",
+     0.2179
+    ]
+   ],
+   "conf": 0.4168815016746521,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "pill bottle/20261205_192515_3.jpg",
+   "label": "pill bottle",
+   "junk": false,
+   "top3": [
+    [
+     "prescription_bottle",
+     "prescription bottle",
+     0.405
+    ],
+    [
+     "medicine_bottle",
+     "medicine bottle",
+     0.293
+    ],
+    [
+     "pill_bottle",
+     "pill bottle",
+     0.2137
+    ]
+   ],
+   "conf": 0.40502581000328064,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "pill bottle/20261205_192515_4.jpg",
+   "label": "pill bottle",
+   "junk": false,
+   "top3": [
+    [
+     "prescription_bottle",
+     "prescription bottle",
+     0.3776
+    ],
+    [
+     "medicine_bottle",
+     "medicine bottle",
+     0.3113
+    ],
+    [
+     "pill_bottle",
+     "pill bottle",
+     0.242
+    ]
+   ],
+   "conf": 0.3776078522205353,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "pill bottle/20261205_192515_5.jpg",
+   "label": "pill bottle",
+   "junk": false,
+   "top3": [
+    [
+     "prescription_bottle",
+     "prescription bottle",
+     0.3437
+    ],
+    [
+     "medicine_bottle",
+     "medicine bottle",
+     0.3212
+    ],
+    [
+     "pill_bottle",
+     "pill bottle",
+     0.2406
+    ]
+   ],
+   "conf": 0.3437268137931824,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "scissors/20261205_190720_1.jpg",
+   "label": "scissors",
+   "junk": false,
+   "top3": [
+    [
+     "scissors",
+     "scissors",
+     0.7082
+    ],
+    [
+     "shears",
+     "shears",
+     0.2746
+    ],
+    [
+     "clippers_(for_plants)",
+     "clippers",
+     0.006
+    ]
+   ],
+   "conf": 0.7082288265228271,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "scissors/20261205_190720_2.jpg",
+   "label": "scissors",
+   "junk": false,
+   "top3": [
+    [
+     "scissors",
+     "scissors",
+     0.7105
+    ],
+    [
+     "shears",
+     "shears",
+     0.2745
+    ],
+    [
+     "clippers_(for_plants)",
+     "clippers",
+     0.0054
+    ]
+   ],
+   "conf": 0.7105374336242676,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "scissors/20261205_190720_3.jpg",
+   "label": "scissors",
+   "junk": false,
+   "top3": [
+    [
+     "scissors",
+     "scissors",
+     0.6914
+    ],
+    [
+     "shears",
+     "shears",
+     0.2929
+    ],
+    [
+     "clippers_(for_plants)",
+     "clippers",
+     0.0072
+    ]
+   ],
+   "conf": 0.6913943290710449,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "scissors/20261205_190720_4.jpg",
+   "label": "scissors",
+   "junk": false,
+   "top3": [
+    [
+     "scissors",
+     "scissors",
+     0.7241
+    ],
+    [
+     "shears",
+     "shears",
+     0.2571
+    ],
+    [
+     "clippers_(for_plants)",
+     "clippers",
+     0.0101
+    ]
+   ],
+   "conf": 0.7241164445877075,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "scissors/20261205_190720_5.jpg",
+   "label": "scissors",
+   "junk": false,
+   "top3": [
+    [
+     "scissors",
+     "scissors",
+     0.7007
+    ],
+    [
+     "shears",
+     "shears",
+     0.2863
+    ],
+    [
+     "clippers_(for_plants)",
+     "clippers",
+     0.0052
+    ]
+   ],
+   "conf": 0.7006549835205078,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "screwdriver/20261205_192136_1.jpg",
+   "label": "screwdriver",
+   "junk": false,
+   "top3": [
+    [
+     "screwdriver",
+     "screwdriver",
+     0.9958
+    ],
+    [
+     "level_tool",
+     "level tool",
+     0.0014
+    ],
+    [
+     "masher",
+     "masher",
+     0.0003
+    ]
+   ],
+   "conf": 0.9957994818687439,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "screwdriver/20261205_192136_2.jpg",
+   "label": "screwdriver",
+   "junk": false,
+   "top3": [
+    [
+     "screwdriver",
+     "screwdriver",
+     0.9961
+    ],
+    [
+     "level_tool",
+     "level tool",
+     0.0016
+    ],
+    [
+     "stirrer",
+     "stirrer",
+     0.0003
+    ]
+   ],
+   "conf": 0.9960749745368958,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "screwdriver/20261205_192136_3.jpg",
+   "label": "screwdriver",
+   "junk": false,
+   "top3": [
+    [
+     "screwdriver",
+     "screwdriver",
+     0.9961
+    ],
+    [
+     "level_tool",
+     "level tool",
+     0.0013
+    ],
+    [
+     "drill",
+     "drill",
+     0.0003
+    ]
+   ],
+   "conf": 0.996073842048645,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "screwdriver/20261205_192136_4.jpg",
+   "label": "screwdriver",
+   "junk": false,
+   "top3": [
+    [
+     "screwdriver",
+     "screwdriver",
+     0.9958
+    ],
+    [
+     "level_tool",
+     "level tool",
+     0.0017
+    ],
+    [
+     "stirrer",
+     "stirrer",
+     0.0003
+    ]
+   ],
+   "conf": 0.9958121180534363,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "screwdriver/20261205_192136_5.jpg",
+   "label": "screwdriver",
+   "junk": false,
+   "top3": [
+    [
+     "screwdriver",
+     "screwdriver",
+     0.9959
+    ],
+    [
+     "level_tool",
+     "level tool",
+     0.0015
+    ],
+    [
+     "stirrer",
+     "stirrer",
+     0.0003
+    ]
+   ],
+   "conf": 0.9958565831184387,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "shoe/20261205_190606_1.jpg",
+   "label": "shoe",
+   "junk": false,
+   "top3": [
+    [
+     "shoe",
+     "shoe",
+     0.7369
+    ],
+    [
+     "anklet",
+     "anklet",
+     0.1154
+    ],
+    [
+     "legging_(clothing)",
+     "leg covering",
+     0.0281
+    ]
+   ],
+   "conf": 0.7369070649147034,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "shoe/20261205_190606_2.jpg",
+   "label": "shoe",
+   "junk": false,
+   "top3": [
+    [
+     "shoe",
+     "shoe",
+     0.6746
+    ],
+    [
+     "anklet",
+     "anklet",
+     0.0832
+    ],
+    [
+     "legging_(clothing)",
+     "leg covering",
+     0.0578
+    ]
+   ],
+   "conf": 0.6746094226837158,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "shoe/20261205_190606_3.jpg",
+   "label": "shoe",
+   "junk": false,
+   "top3": [
+    [
+     "anklet",
+     "anklet",
+     0.4564
+    ],
+    [
+     "shoe",
+     "shoe",
+     0.3887
+    ],
+    [
+     "legging_(clothing)",
+     "leg covering",
+     0.0536
+    ]
+   ],
+   "conf": 0.45641061663627625,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "shoe/20261205_190612_1.jpg",
+   "label": "shoe",
+   "junk": false,
+   "top3": [
+    [
+     "shoe",
+     "shoe",
+     0.565
+    ],
+    [
+     "anklet",
+     "anklet",
+     0.2516
+    ],
+    [
+     "legging_(clothing)",
+     "leg covering",
+     0.0505
+    ]
+   ],
+   "conf": 0.5649533271789551,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "shoe/20261205_190613_1.jpg",
+   "label": "shoe",
+   "junk": false,
+   "top3": [
+    [
+     "shoe",
+     "shoe",
+     0.6704
+    ],
+    [
+     "anklet",
+     "anklet",
+     0.1358
+    ],
+    [
+     "legging_(clothing)",
+     "leg covering",
+     0.0672
+    ]
+   ],
+   "conf": 0.6704128384590149,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stapler/20261205_193029_1.jpg",
+   "label": "stapler",
+   "junk": false,
+   "top3": [
+    [
+     "stapler_(stapling_machine)",
+     "stapler",
+     0.9313
+    ],
+    [
+     "hole_punch",
+     "hole punch",
+     0.0682
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.0002
+    ]
+   ],
+   "conf": 0.9313392639160156,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stapler/20261205_193029_2.jpg",
+   "label": "stapler",
+   "junk": false,
+   "top3": [
+    [
+     "stapler_(stapling_machine)",
+     "stapler",
+     0.9269
+    ],
+    [
+     "hole_punch",
+     "hole punch",
+     0.0727
+    ],
+    [
+     "puncher",
+     "puncher",
+     0.0001
+    ]
+   ],
+   "conf": 0.9269242882728577,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stapler/20261205_193029_3.jpg",
+   "label": "stapler",
+   "junk": false,
+   "top3": [
+    [
+     "stapler_(stapling_machine)",
+     "stapler",
+     0.8975
+    ],
+    [
+     "hole_punch",
+     "hole punch",
+     0.1023
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.0001
+    ]
+   ],
+   "conf": 0.897456169128418,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stapler/20261205_193029_4.jpg",
+   "label": "stapler",
+   "junk": false,
+   "top3": [
+    [
+     "stapler_(stapling_machine)",
+     "stapler",
+     0.8602
+    ],
+    [
+     "hole_punch",
+     "hole punch",
+     0.1394
+    ],
+    [
+     "puncher",
+     "puncher",
+     0.0002
+    ]
+   ],
+   "conf": 0.8602023124694824,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stapler/20261205_193029_5.jpg",
+   "label": "stapler",
+   "junk": false,
+   "top3": [
+    [
+     "stapler_(stapling_machine)",
+     "stapler",
+     0.9587
+    ],
+    [
+     "hole_punch",
+     "hole punch",
+     0.041
+    ],
+    [
+     "puncher",
+     "puncher",
+     0.0001
+    ]
+   ],
+   "conf": 0.9586870074272156,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stool/20261205_191959_1.jpg",
+   "label": "stool",
+   "junk": false,
+   "top3": [
+    [
+     "stool",
+     "stool",
+     0.7693
+    ],
+    [
+     "music_stool",
+     "music stool",
+     0.0833
+    ],
+    [
+     "folding_chair",
+     "folding chair",
+     0.0513
+    ]
+   ],
+   "conf": 0.7693270444869995,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stool/20261205_191959_2.jpg",
+   "label": "stool",
+   "junk": false,
+   "top3": [
+    [
+     "stool",
+     "stool",
+     0.7987
+    ],
+    [
+     "music_stool",
+     "music stool",
+     0.1375
+    ],
+    [
+     "highchair",
+     "highchair",
+     0.0163
+    ]
+   ],
+   "conf": 0.7986524105072021,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stool/20261205_191959_3.jpg",
+   "label": "stool",
+   "junk": false,
+   "top3": [
+    [
+     "stool",
+     "stool",
+     0.8205
+    ],
+    [
+     "music_stool",
+     "music stool",
+     0.0798
+    ],
+    [
+     "step_stool",
+     "step stool",
+     0.0279
+    ]
+   ],
+   "conf": 0.8205101490020752,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stool/20261205_191959_4.jpg",
+   "label": "stool",
+   "junk": false,
+   "top3": [
+    [
+     "stool",
+     "stool",
+     0.8217
+    ],
+    [
+     "music_stool",
+     "music stool",
+     0.0484
+    ],
+    [
+     "highchair",
+     "highchair",
+     0.0455
+    ]
+   ],
+   "conf": 0.8216525912284851,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "stool/20261205_191959_5.jpg",
+   "label": "stool",
+   "junk": false,
+   "top3": [
+    [
+     "stool",
+     "stool",
+     0.8273
+    ],
+    [
+     "music_stool",
+     "music stool",
+     0.0601
+    ],
+    [
+     "folding_chair",
+     "folding chair",
+     0.0359
+    ]
+   ],
+   "conf": 0.8273378014564514,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "table/20261205_192859_1.jpg",
+   "label": "table",
+   "junk": false,
+   "top3": [
+    [
+     "table",
+     "table",
+     0.4483
+    ],
+    [
+     "kitchen_table",
+     "kitchen table",
+     0.3167
+    ],
+    [
+     "dining_table",
+     "dining table",
+     0.1573
+    ]
+   ],
+   "conf": 0.44827142357826233,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "table/20261205_192859_2.jpg",
+   "label": "table",
+   "junk": false,
+   "top3": [
+    [
+     "table",
+     "table",
+     0.4623
+    ],
+    [
+     "coffee_table",
+     "coffee table",
+     0.2325
+    ],
+    [
+     "dining_table",
+     "dining table",
+     0.1899
+    ]
+   ],
+   "conf": 0.4623153805732727,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "table/20261205_192859_3.jpg",
+   "label": "table",
+   "junk": false,
+   "top3": [
+    [
+     "table",
+     "table",
+     0.4918
+    ],
+    [
+     "coffee_table",
+     "coffee table",
+     0.2435
+    ],
+    [
+     "dining_table",
+     "dining table",
+     0.1546
+    ]
+   ],
+   "conf": 0.49180904030799866,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "table/20261205_192859_4.jpg",
+   "label": "table",
+   "junk": false,
+   "top3": [
+    [
+     "table",
+     "table",
+     0.445
+    ],
+    [
+     "coffee_table",
+     "coffee table",
+     0.2428
+    ],
+    [
+     "dining_table",
+     "dining table",
+     0.1648
+    ]
+   ],
+   "conf": 0.44498923420906067,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "table/20261205_192859_5.jpg",
+   "label": "table",
+   "junk": false,
+   "top3": [
+    [
+     "table",
+     "table",
+     0.4337
+    ],
+    [
+     "coffee_table",
+     "coffee table",
+     0.2692
+    ],
+    [
+     "kitchen_table",
+     "kitchen table",
+     0.1482
+    ]
+   ],
+   "conf": 0.4336848258972168,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape/20261205_185730_1.jpg",
+   "label": "tape",
+   "junk": false,
+   "top3": [
+    [
+     "tape_(sticky_cloth_or_paper)",
+     "tape",
+     0.57
+    ],
+    [
+     "duct_tape",
+     "duct tape",
+     0.3572
+    ],
+    [
+     "rubber_band",
+     "rubber band",
+     0.043
+    ]
+   ],
+   "conf": 0.5700086355209351,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape/20261205_185730_2.jpg",
+   "label": "tape",
+   "junk": false,
+   "top3": [
+    [
+     "tape_(sticky_cloth_or_paper)",
+     "tape",
+     0.6886
+    ],
+    [
+     "duct_tape",
+     "duct tape",
+     0.2713
+    ],
+    [
+     "rubber_band",
+     "rubber band",
+     0.0181
+    ]
+   ],
+   "conf": 0.6885581612586975,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape/20261205_185730_3.jpg",
+   "label": "tape",
+   "junk": false,
+   "top3": [
+    [
+     "tape_(sticky_cloth_or_paper)",
+     "tape",
+     0.6652
+    ],
+    [
+     "duct_tape",
+     "duct tape",
+     0.2746
+    ],
+    [
+     "rubber_band",
+     "rubber band",
+     0.0228
+    ]
+   ],
+   "conf": 0.6651567220687866,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape/20261205_185730_4.jpg",
+   "label": "tape",
+   "junk": false,
+   "top3": [
+    [
+     "tape_(sticky_cloth_or_paper)",
+     "tape",
+     0.6384
+    ],
+    [
+     "duct_tape",
+     "duct tape",
+     0.2559
+    ],
+    [
+     "rubber_band",
+     "rubber band",
+     0.0323
+    ]
+   ],
+   "conf": 0.6384498476982117,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape/20261205_185730_5.jpg",
+   "label": "tape",
+   "junk": false,
+   "top3": [
+    [
+     "tape_(sticky_cloth_or_paper)",
+     "tape",
+     0.6647
+    ],
+    [
+     "duct_tape",
+     "duct tape",
+     0.2066
+    ],
+    [
+     "rubber_band",
+     "rubber band",
+     0.0394
+    ]
+   ],
+   "conf": 0.6646906137466431,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape measure/20261205_192314_1.jpg",
+   "label": "tape measure",
+   "junk": false,
+   "top3": [
+    [
+     "tape_measure",
+     "tape measure",
+     0.9571
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.0289
+    ],
+    [
+     "pencil_sharpener",
+     "pencil sharpener",
+     0.0074
+    ]
+   ],
+   "conf": 0.9571495652198792,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape measure/20261205_192314_2.jpg",
+   "label": "tape measure",
+   "junk": false,
+   "top3": [
+    [
+     "tape_measure",
+     "tape measure",
+     0.8934
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.0688
+    ],
+    [
+     "pencil_sharpener",
+     "pencil sharpener",
+     0.0168
+    ]
+   ],
+   "conf": 0.8933668732643127,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape measure/20261205_192314_3.jpg",
+   "label": "tape measure",
+   "junk": false,
+   "top3": [
+    [
+     "tape_measure",
+     "tape measure",
+     0.928
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.048
+    ],
+    [
+     "pencil_sharpener",
+     "pencil sharpener",
+     0.0101
+    ]
+   ],
+   "conf": 0.9279844164848328,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape measure/20261205_192314_4.jpg",
+   "label": "tape measure",
+   "junk": false,
+   "top3": [
+    [
+     "tape_measure",
+     "tape measure",
+     0.8964
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.0624
+    ],
+    [
+     "pencil_sharpener",
+     "pencil sharpener",
+     0.0153
+    ]
+   ],
+   "conf": 0.8963693380355835,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tape measure/20261205_192314_5.jpg",
+   "label": "tape measure",
+   "junk": false,
+   "top3": [
+    [
+     "tape_measure",
+     "tape measure",
+     0.8291
+    ],
+    [
+     "sharpener",
+     "sharpener",
+     0.1114
+    ],
+    [
+     "pencil_sharpener",
+     "pencil sharpener",
+     0.0193
+    ]
+   ],
+   "conf": 0.8291282653808594,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tennis ball/20261205_192057_1.jpg",
+   "label": "tennis ball",
+   "junk": false,
+   "top3": [
+    [
+     "tennis_ball",
+     "tennis ball",
+     0.7573
+    ],
+    [
+     "ping-pong_ball",
+     "ping-pong ball",
+     0.1914
+    ],
+    [
+     "ball",
+     "ball",
+     0.0399
+    ]
+   ],
+   "conf": 0.7572766542434692,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tennis ball/20261205_192057_2.jpg",
+   "label": "tennis ball",
+   "junk": false,
+   "top3": [
+    [
+     "tennis_ball",
+     "tennis ball",
+     0.7886
+    ],
+    [
+     "ping-pong_ball",
+     "ping-pong ball",
+     0.1687
+    ],
+    [
+     "ball",
+     "ball",
+     0.0366
+    ]
+   ],
+   "conf": 0.7886238694190979,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tennis ball/20261205_192057_3.jpg",
+   "label": "tennis ball",
+   "junk": false,
+   "top3": [
+    [
+     "tennis_ball",
+     "tennis ball",
+     0.6839
+    ],
+    [
+     "ping-pong_ball",
+     "ping-pong ball",
+     0.2737
+    ],
+    [
+     "ball",
+     "ball",
+     0.0349
+    ]
+   ],
+   "conf": 0.6838895678520203,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tennis ball/20261205_192057_4.jpg",
+   "label": "tennis ball",
+   "junk": false,
+   "top3": [
+    [
+     "tennis_ball",
+     "tennis ball",
+     0.7646
+    ],
+    [
+     "ping-pong_ball",
+     "ping-pong ball",
+     0.175
+    ],
+    [
+     "ball",
+     "ball",
+     0.0543
+    ]
+   ],
+   "conf": 0.764582097530365,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "tennis ball/20261205_192057_5.jpg",
+   "label": "tennis ball",
+   "junk": false,
+   "top3": [
+    [
+     "tennis_ball",
+     "tennis ball",
+     0.5691
+    ],
+    [
+     "ping-pong_ball",
+     "ping-pong ball",
+     0.3593
+    ],
+    [
+     "ball",
+     "ball",
+     0.0616
+    ]
+   ],
+   "conf": 0.5691044330596924,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_190644_1.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.7249
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.1071
+    ],
+    [
+     "dumpster",
+     "dumpster",
+     0.0462
+    ]
+   ],
+   "conf": 0.7248795032501221,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_190644_2.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.7387
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.1144
+    ],
+    [
+     "dumpster",
+     "dumpster",
+     0.0773
+    ]
+   ],
+   "conf": 0.7387418746948242,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_190644_3.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.7679
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.1245
+    ],
+    [
+     "dumpster",
+     "dumpster",
+     0.0437
+    ]
+   ],
+   "conf": 0.7679080367088318,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_190644_4.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.7205
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.1375
+    ],
+    [
+     "dumpster",
+     "dumpster",
+     0.0642
+    ]
+   ],
+   "conf": 0.7205243706703186,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_190644_5.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.7944
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.0875
+    ],
+    [
+     "dumpster",
+     "dumpster",
+     0.0495
+    ]
+   ],
+   "conf": 0.7943783402442932,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_192758_1.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.4847
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.4283
+    ],
+    [
+     "garbage",
+     "garbage",
+     0.0443
+    ]
+   ],
+   "conf": 0.48471972346305847,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_192758_2.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.5813
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.3083
+    ],
+    [
+     "bread-bin",
+     "breadbox",
+     0.044
+    ]
+   ],
+   "conf": 0.5813298225402832,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_192758_3.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.4345
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.3564
+    ],
+    [
+     "cooler_(for_food)",
+     "ice chest",
+     0.0832
+    ]
+   ],
+   "conf": 0.43445074558258057,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_192758_4.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "trash_can",
+     "dustbin",
+     0.5283
+    ],
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.4108
+    ],
+    [
+     "garbage",
+     "garbage",
+     0.0183
+    ]
+   ],
+   "conf": 0.5282584428787231,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "trash can/20261205_192758_5.jpg",
+   "label": "trash can",
+   "junk": false,
+   "top3": [
+    [
+     "recycling_bin",
+     "recycling bin",
+     0.5819
+    ],
+    [
+     "trash_can",
+     "dustbin",
+     0.3494
+    ],
+    [
+     "garbage",
+     "garbage",
+     0.0245
+    ]
+   ],
+   "conf": 0.5818523168563843,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "wallet/20261205_190452_1.jpg",
+   "label": "wallet",
+   "junk": false,
+   "top3": [
+    [
+     "wallet",
+     "wallet",
+     0.994
+    ],
+    [
+     "pouch",
+     "pouch",
+     0.0016
+    ],
+    [
+     "handbag",
+     "purse",
+     0.0011
+    ]
+   ],
+   "conf": 0.9940382242202759,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "wallet/20261205_190452_2.jpg",
+   "label": "wallet",
+   "junk": false,
+   "top3": [
+    [
+     "wallet",
+     "wallet",
+     0.9947
+    ],
+    [
+     "pouch",
+     "pouch",
+     0.002
+    ],
+    [
+     "checkbook",
+     "checkbook",
+     0.0007
+    ]
+   ],
+   "conf": 0.9946733117103577,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "wallet/20261205_190452_3.jpg",
+   "label": "wallet",
+   "junk": false,
+   "top3": [
+    [
+     "wallet",
+     "wallet",
+     0.9952
+    ],
+    [
+     "pouch",
+     "pouch",
+     0.0013
+    ],
+    [
+     "checkbook",
+     "checkbook",
+     0.0011
+    ]
+   ],
+   "conf": 0.9951789379119873,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "wallet/20261205_190452_4.jpg",
+   "label": "wallet",
+   "junk": false,
+   "top3": [
+    [
+     "wallet",
+     "wallet",
+     0.9947
+    ],
+    [
+     "pouch",
+     "pouch",
+     0.0023
+    ],
+    [
+     "handbag",
+     "purse",
+     0.0007
+    ]
+   ],
+   "conf": 0.9947341680526733,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "wallet/20261205_190452_5.jpg",
+   "label": "wallet",
+   "junk": false,
+   "top3": [
+    [
+     "wallet",
+     "wallet",
+     0.9944
+    ],
+    [
+     "pouch",
+     "pouch",
+     0.0021
+    ],
+    [
+     "checkbook",
+     "checkbook",
+     0.0008
+    ]
+   ],
+   "conf": 0.9943874478340149,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "water bottle/20261205_185802_1.jpg",
+   "label": "water bottle",
+   "junk": false,
+   "top3": [
+    [
+     "thermos_bottle",
+     "thermos bottle",
+     0.5443
+    ],
+    [
+     "water_bottle",
+     "water bottle",
+     0.2325
+    ],
+    [
+     "thermos",
+     "thermos",
+     0.1993
+    ]
+   ],
+   "conf": 0.5442529320716858,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "water bottle/20261205_185802_2.jpg",
+   "label": "water bottle",
+   "junk": false,
+   "top3": [
+    [
+     "thermos_bottle",
+     "thermos bottle",
+     0.4725
+    ],
+    [
+     "water_bottle",
+     "water bottle",
+     0.288
+    ],
+    [
+     "thermos",
+     "thermos",
+     0.2125
+    ]
+   ],
+   "conf": 0.47254678606987,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "water bottle/20261205_185802_3.jpg",
+   "label": "water bottle",
+   "junk": false,
+   "top3": [
+    [
+     "water_bottle",
+     "water bottle",
+     0.4389
+    ],
+    [
+     "thermos_bottle",
+     "thermos bottle",
+     0.4142
+    ],
+    [
+     "thermos",
+     "thermos",
+     0.1236
+    ]
+   ],
+   "conf": 0.4388790726661682,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "water bottle/20261205_185802_4.jpg",
+   "label": "water bottle",
+   "junk": false,
+   "top3": [
+    [
+     "thermos_bottle",
+     "thermos bottle",
+     0.5018
+    ],
+    [
+     "water_bottle",
+     "water bottle",
+     0.2973
+    ],
+    [
+     "thermos",
+     "thermos",
+     0.18
+    ]
+   ],
+   "conf": 0.5017989277839661,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "water bottle/20261205_185802_5.jpg",
+   "label": "water bottle",
+   "junk": false,
+   "top3": [
+    [
+     "thermos_bottle",
+     "thermos bottle",
+     0.5431
+    ],
+    [
+     "thermos",
+     "thermos",
+     0.2188
+    ],
+    [
+     "water_bottle",
+     "water bottle",
+     0.2176
+    ]
+   ],
+   "conf": 0.5430932641029358,
+   "right": false,
+   "right_top3": true
+  },
+  {
+   "photo": "water fountain/20261205_192955_1.jpg",
+   "label": "water fountain",
+   "junk": false,
+   "top3": [
+    [
+     "drinking_fountain",
+     "drinking fountain",
+     0.8184
+    ],
+    [
+     "washbasin",
+     "washbowl",
+     0.0989
+    ],
+    [
+     "sink",
+     "sink",
+     0.0404
+    ]
+   ],
+   "conf": 0.8183627128601074,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "water fountain/20261205_192955_2.jpg",
+   "label": "water fountain",
+   "junk": false,
+   "top3": [
+    [
+     "drinking_fountain",
+     "drinking fountain",
+     0.8765
+    ],
+    [
+     "washbasin",
+     "washbowl",
+     0.0663
+    ],
+    [
+     "sink",
+     "sink",
+     0.0326
+    ]
+   ],
+   "conf": 0.8764662146568298,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "water fountain/20261205_192955_3.jpg",
+   "label": "water fountain",
+   "junk": false,
+   "top3": [
+    [
+     "drinking_fountain",
+     "drinking fountain",
+     0.8921
+    ],
+    [
+     "washbasin",
+     "washbowl",
+     0.0525
+    ],
+    [
+     "sink",
+     "sink",
+     0.0291
+    ]
+   ],
+   "conf": 0.8921008706092834,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "water fountain/20261205_192955_4.jpg",
+   "label": "water fountain",
+   "junk": false,
+   "top3": [
+    [
+     "drinking_fountain",
+     "drinking fountain",
+     0.9143
+    ],
+    [
+     "washbasin",
+     "washbowl",
+     0.0453
+    ],
+    [
+     "sink",
+     "sink",
+     0.0155
+    ]
+   ],
+   "conf": 0.9143059253692627,
+   "right": true,
+   "right_top3": true
+  },
+  {
+   "photo": "water fountain/20261205_192955_5.jpg",
+   "label": "water fountain",
+   "junk": false,
+   "top3": [
+    [
+     "drinking_fountain",
+     "drinking fountain",
+     0.9586
+    ],
+    [
+     "washbasin",
+     "washbowl",
+     0.0173
+    ],
+    [
+     "sink",
+     "sink",
+     0.0095
+    ]
+   ],
+   "conf": 0.9586127400398254,
+   "right": true,
+   "right_top3": true
+  }
+ ]
+}

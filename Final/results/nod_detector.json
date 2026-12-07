@@ -1,0 +1,38 @@
+{
+ "chosen": "rule",
+ "cross_validation": {
+  "rule": {
+   "recall": 0.95,
+   "caught": 19,
+   "nods": 20,
+   "false_per_min": 0.0,
+   "false": 0,
+   "minutes": 2.0,
+   "score": 0.95
+  },
+  "logistic": {
+   "recall": 1.0,
+   "caught": 20,
+   "nods": 20,
+   "false_per_min": 0.5,
+   "false": 1,
+   "minutes": 2.0,
+   "score": 0.75
+  }
+ },
+ "folds": 4,
+ "clips": {
+  "nod": 20,
+  "normal": 4,
+  "normal_minutes": 2.0
+ },
+ "false_cost": 0.5,
+ "trained": "2026-12-07 16:10:44",
+ "seconds": 4.6,
+ "detector": {
+  "kind": "rule",
+  "axis": 1,
+  "k": 1,
+  "a": 465.96
+ }
+}

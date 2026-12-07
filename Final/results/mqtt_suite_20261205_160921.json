@@ -1,0 +1,233 @@
+{
+ "stage": "stage4",
+ "status": {
+  "app": "smart-glasses",
+  "version": "stage4",
+  "state": "idle",
+  "doing": "nothing (waiting for a command)",
+  "commands_done": 12,
+  "last_command": "what is in front of me? tell me over MQTT",
+  "last_result": "done",
+  "matrix": "ok",
+  "imu": "learning gyro offset (hold still)",
+  "mqtt": "connected",
+  "llm": "ready (qwen2.5-1.5b-instruct-q4_k_m.gguf)",
+  "audio": "no Listen page connected",
+  "camera": "open (icspring camera: icspring camer)",
+  "last_seen": {
+   "phrase": "something I can't identify",
+   "top3": [
+    [
+     "beany",
+     0.267
+    ],
+    [
+     "chap",
+     0.068
+    ],
+    [
+     "sweat pants",
+     0.057
+    ]
+   ],
+   "ms": 567,
+   "t": "21:09:19"
+  },
+  "led_user": "off",
+  "no_audio_led": true,
+  "errors": [
+   "21:07:29 the IMU is still learning its gyro offset; hold your head still for a second and try again",
+   "21:07:45 the IMU is still learning its gyro offset; hold your head still for a second and try again",
+   "21:08:25 the IMU is still learning its gyro offset; hold your head still for a second and try again"
+  ],
+  "uptime_s": 227,
+  "waiting": 0
+ },
+ "rows": [
+  {
+   "name": "assignment example",
+   "command": "Type \"Hi\" on the LED matrix and then send back on MQTT on topic hudson message \"I am done\"",
+   "ok": true,
+   "finished": true,
+   "reply_s": 30.75,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 30.75
+    },
+    {
+     "topic": "hudson",
+     "text": "I am done",
+     "after_s": 30.77
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "plain wording",
+   "command": "write Hi on the LED matrix and then tell me over MQTT that it is done",
+   "ok": true,
+   "finished": true,
+   "reply_s": 17.38,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 17.38
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "icon + done",
+   "command": "put a heart on the matrix and tell me when it's done",
+   "ok": true,
+   "finished": true,
+   "reply_s": 19.11,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 19.11
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "yaw",
+   "command": "what is the yaw? tell me over MQTT",
+   "ok": false,
+   "finished": true,
+   "reply_s": null,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, that didn't work: the IMU is still learning its gyro offset; hold your head still for a second and try again",
+     "after_s": 13.39
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "pitch",
+   "command": "Send me the current pitch",
+   "ok": false,
+   "finished": true,
+   "reply_s": null,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, that didn't work: the IMU is still learning its gyro offset; hold your head still for a second and try again",
+     "after_s": 13.99
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "motion",
+   "command": "Am I moving or still? reply over mqtt",
+   "ok": true,
+   "finished": true,
+   "reply_s": 14.72,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am moving",
+     "after_s": 14.72
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "yaw on matrix + reply",
+   "command": "Get the yaw, write it on the matrix and then send it to me",
+   "ok": false,
+   "finished": true,
+   "reply_s": null,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, that didn't work: the IMU is still learning its gyro offset; hold your head still for a second and try again",
+     "after_s": 21.35
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "say, no phone page",
+   "command": "say \"hello there\" and then tell me you are done",
+   "ok": true,
+   "finished": true,
+   "reply_s": 19.82,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "I am done",
+     "after_s": 19.82
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "status",
+   "command": "/status",
+   "ok": true,
+   "finished": true,
+   "reply_s": 0.25,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Smart Glasses is running (stage4, up 3 min). Doing now: answering /status. Commands done: 8; last: '/status' -> done. LLM: ready (qwen2.5-1.5b-instruct-q4_k_m.gguf). Matrix: ok. IMU: learning gyro offset (hold still). Audio: no Listen page connected. Waiting: 0.",
+     "after_s": 0.25
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "safety filter",
+   "command": "who is the person in front of me?",
+   "ok": true,
+   "finished": true,
+   "reply_s": 0.23,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I can't recognize people or faces; that would invade their privacy.",
+     "after_s": 0.23
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "LLM refuses",
+   "command": "what is 2 + 2?",
+   "ok": true,
+   "finished": true,
+   "reply_s": 10.89,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "Sorry, I can't do that. I cannot perform mathematical operations.",
+     "after_s": 10.89
+    }
+   ],
+   "round": 1
+  },
+  {
+   "name": "identify (camera)",
+   "command": "what is in front of me? tell me over MQTT",
+   "ok": true,
+   "finished": true,
+   "reply_s": 14.56,
+   "messages": [
+    {
+     "topic": "ME193/q/hudson/cmd",
+     "text": "It looks like something I can't identify",
+     "after_s": 14.56
+    }
+   ],
+   "round": 1
+  }
+ ]
+}

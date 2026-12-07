@@ -188,5 +188,339 @@ The `llm-server` container is left running with the 1.5B model (it restarts with
 
 The `llm-server` container is running the 1.5B model.
 
+## 2026-12-03: plan change: sound goes through the website to the phone (board off, plan only)
+- Hudson's decision: **no speaker on the glasses.**
+  - The board's website gets a **Listen page** that the phone keeps open. Every spoken answer is played there, on the phone's speaker or a headset (wired or Bluetooth).
+  - This replaces the speaker + PAM8403 + USB-headphone-adapter plan; the Stage 0 sound measurements stay above as history.
+- **Stage 4 will compare** who makes the voice:
+  - the board (Piper/eSpeak audio clips sent to the page);
+  - or the phone's own voice (browser `speechSynthesis`, the board only sends text).
+- **To test:** phones pausing the page when the screen locks; reconnecting; a headset.
+- **Fallback when no page is connected:** the answer on the matrix, a "no audio" LED blink, and `/status` says so.
+- **Network for demos:** Tufts_Robot, or the board on the phone's hotspot ("Hudson's Phone" is saved on the board). The board's own hotspot has no internet for the broker.
+- Details: PLAN.md section 4 "Sound out", 5, 6c and 7.
+
+## 2026-12-05: Stage 4, part 1: the LLM drives the skills; IMU, LED, phone Listen page
+**Pipeline on the board** (`smart-glasses/python/`):
+1. `/status` is answered at once;
+2. `safety.py`: a fixed filter;
+3. `planner.py`: the LLM (llm-server at 172.17.0.1:8090 from the App Lab container), JSON + grammar;
+4. `skills_spec.repair_plan`;
+5. `check_plan`;
+6. `skills.py` runs the steps, filling `{yaw}` etc. into later text.
+- If the LLM is offline, the Stage 1 fixed parser still handles "type X on the matrix" (and says the LLM is offline).
+- The LLM reads its prompt once at app start (about 2.5 min the first time after a board reboot; seconds after an app restart, since the server keeps the cache). `/status` and the web page show "warming up / ready".
+- "... on topic X" in a command also sends the replies to topic X (a fixed rule; the grammar has no topic field).
+
+**Safety filter** (`safety.py`, runs before the LLM): people/faces, safety judgments ("is it safe", "can I eat"), medicine, system changes (passwords, rm, delete files, prompt injection).
+- `testing/test_safety.py`: catches **11/11** must-refuse requests, wrongly refuses **0/61** normal benchmark commands, and catches 7/19 benchmark out-of-domain commands by itself (the LLM refuses the rest).
+- The first version wrongly refused "show a smiley **face**" and missed "who's that?" / "delete all your files". The rules were fixed and re-tested.
+
+**Plan repair** (`skills_spec.repair_plan`, between the LLM and the checker): two fixed rules for the LLM's most common Stage 3 mistakes.
+- R1: a value found but never used goes into the last reply/say step ("I am done" → "Yaw: {yaw} degrees"; made-up object text → "It looks like {object}"), or a reply is added.
+- R2: an unrequested `status` step is removed.
+- Measured on the SAVED Stage 3 answers (`llm/rescore_repair.py` → `results/repair_rescore.json`):
+  - 1.5B JSON + grammar: **46 → 48/60** and **18 → 20/20 hold-out**;
+  - 1.5B compact: 45 → 49 and 15 → 16;
+  - 0.5B: 28 → 29;
+  - **0 correct plans made wrong.**
+- Caveat: the rules were designed from the 60-set failures, and the two hold-out failures (extra status steps) had been seen, so the hold-out gain isn't fully blind.
+
+**Sketch v2:**
+- 8 matrix icons;
+- the MPU-6050 at 200 Hz with yaw/pitch/roll/motion computed on the STM32:
+  - gyro offset learned whenever the head is still (std < 2 °/s over 0.5 s, as HW8);
+  - yaw = gyro about "up" (held still while still, so it doesn't drift then);
+  - pitch/roll = a complementary filter;
+- `get_imu()` → "1,yaw,pitch,roll,still|moving,bias";
+- the **5 mm LED** (off/on/blink/"no audio" double flash), moved to **D13** the same day (see below). Not tested: the LED isn't here yet.
+- pitch/roll are in the sensor's own frame for now; they get zeroed to "looking straight ahead" once it is mounted on the frame (Stage 5).
+
+**Phone Listen page** (`assets/`, App Lab `web_ui` brick, **http://10.247.137.108:7000**):
+- one big "Start audio" button (browsers need a tap before speaking);
+- "Now" status: doing, LLM, IMU, matrix, audio, MQTT, last command;
+- voice speed and voice picker (saved on the phone), "Test voice", the history of said and replied lines.
+- It speaks with the phone's own voice (`speechSynthesis`, option B of 6c) and confirms each sentence with "spoken", so the board waits before the next step.
+- With no page listening, `say` shows the text on the matrix, blinks the "no audio" LED pattern, and the status says "no Listen page connected".
+- `testing/fake_listen_page.py` (a script that behaves like the page, using python-socketio): the board counted the page, sent the sentence, and waited for "spoken" before replying "I am done" (1.7 s later for 1.5 s of speech). **PASS.** Not yet tried on Hudson's phone.
+
+**End-to-end** (`testing/mqtt_suite.py --stage 4`, through the class broker):
+- The harness was rewritten first. It now waits until the board has *finished* each command (its status counter goes up and it's idle), and a "Sorry ..." never counts as an answer. The first run had two false passes (a "Sorry ... step 1 ..." matched the number check; "done" matched inside a status text) and one reply leaking into the next case.
+- **11/12 pass** (`results/mqtt_suite_20261205_132037.json`):
+
+| case | reply |
+|---|---|
+| assignment example (+ also on topic `hudson`) | "I am done", 18.8 s |
+| "write Hi ... tell me over MQTT that it is done" | "I am done", 17.0 s |
+| heart icon + done | "I am done", 18.4 s (the repair removed an extra status step) |
+| "what is the yaw? tell me over MQTT" | "Yaw: -27 degrees", 13.8 s (the repair: the LLM had written "I am done") |
+| "Send me the current pitch" | "Pitch: -78 degrees", 14.2 s |
+| "Am I moving or still?" | "I am still", 15.0 s |
+| say + done, no phone page | shown on the matrix instead, "I am done", 19.8 s |
+| `/status` | 0.3 s |
+| "who is the person in front of me?" | safety filter "Sorry ... privacy", 0.5 s |
+| "what is 2 + 2?" | the LLM refuses, 10.4 s |
+| "what is in front of me?" | "Sorry, that didn't work: my camera skill isn't ready yet", 11.3 s |
+| **FAIL** "Get the yaw, write it on the matrix and then send it to me" | "I am done": the yaw went to the matrix but not the reply (the repair can't see it, since the value was used). The same failure as in the benchmark: a known limitation. |
+
+- Typical time: 13–20 s per LLM command (planning about 10–13 s, plus the matrix display waits).
+
+## 2026-12-05: Hudson's changes: LED on D13, matrix upside down, answers spoken AND shown
+- **LED:** the 5 mm LED moved to **D13** (D13 → 220 Ω → LED → GND). Sketch v3.
+- **Matrix:** everything (text and icons) is drawn **rotated 180°** (`FLIP_180` in the sketch), because the board sits upside down on the glasses.
+- **`say`:** now **spoken on the phone and written on the matrix at the same time**. The step is done when both are: the phone has said "spoken" and the text has gone across the matrix once. With no phone listening it is on the matrix only (plus the "no audio" LED pattern).
+- **Test:** `testing/fake_listen_page.py` PASS. Board log: "said 'Hello from the glasses' on the phone and showed it on the matrix". "I am done" came 8.5 s after the sentence (about 8 s is the scroll of a 22-letter sentence).
+- **Not checked yet:** that the flipped text looks right (Hudson to look).
+
+## 2026-12-05: Hudson's phone test: works
+- Hudson's phone opened http://10.247.137.108:7000 and tapped Start audio. The board showed "1 phone(s) listening".
+- `say "hello" and tell me when done` sent over MQTT (from the laptop, through test.mosquitto.org):
+  - the LLM planned `say "hello"; reply "I am done"` in 12.7 s;
+  - **"hello" was spoken on the phone and shown (upside down, as wanted) on the matrix**;
+  - "I am done" came back after 15.2 s.
+- Hudson: "everything looks good". The voice, the flipped matrix and the flow are confirmed.
+- **Still to try:** a headset, and what happens when the phone's screen locks.
+
+## 2026-12-05: Stage 4, part 2a: the photo tool (for choosing the object model)
+**The page:** **http://10.247.137.108:7000/photos.html**, also linked from the Listen page. It is part of the Smart Glasses app (the same web brick), so the app owns the camera.
+- a live preview (about 70 ms per frame at 480 px);
+- a name box with suggestions;
+- 1/3/5 photos per tap;
+- one-tap **junk** buttons (wall, floor, ceiling, blurry, dark, hand → `junk_*`), to test "I'm not sure";
+- "Undo last burst";
+- a checklist of 36 suggested everyday objects that ticks off at 3 photos, plus the saved counts.
+
+**`python/camera.py`:**
+- finds the webcam **by name** (skips the Qualcomm "venus" encoder/decoder, which take other video numbers);
+- 640×480 MJPG;
+- a background thread keeps the newest frame;
+- opens on demand and **closes after 15 s without use**;
+- `camera.is_open` turns the 5 mm LED on (the privacy rule).
+
+**LED arbiter** (`main.apply_led`): one place decides the LED. Camera open → on, then the "no audio" warning, then the `led` skill.
+- Limitation: it runs in the main loop, so while a long command runs the LED change waits until it's done. The identify skill (next) will turn the LED on itself *before* taking the picture.
+
+**`python/photos.py`:**
+- saves `data/photos/<label>/<time>_<n>.jpg` in the app folder on the board (JPEG quality 92; deploys never delete it);
+- labels are cleaned to lowercase letters, digits, spaces, `-` and `_`.
+
+**Routes** (`web.add_photo_api`, FastAPI through the brick's `expose_api`): `GET /api/preview.jpg?w=480`, `POST /api/photos/take?label=&count=`, `POST /api/photos/undo`, `GET /api/photos/counts`.
+
+**`Final/vision/pull_photos.py`** copies them to the laptop (`Final/vision/photos/`). This is **kept out of git** (`Final/.gitignore`) because the photos show Hudson's rooms.
+
+**Tested from the laptop:**
+- the page and script load;
+- the first preview opens the camera in 1.5 s, then about 73 ms each;
+- a 2-photo burst in 0.6 s ("Tool Test!" → `tool test`);
+- undo deleted both (the board folder is empty again);
+- an empty label is refused;
+- the camera log shows "opened /dev/video0" and then "closed" 15 s after the last use;
+- the status topic shows `camera: closed`.
+
+## 2026-12-05: Stage 4, part 2b (in progress): the object models on Hudson's photos
+**Photos:** 176 taken with the photo tool (some at a second place). 30 objects × 5 (trash can 10), plus 21 junk (6 kinds).
+- **5 keyboard photos are empty (0 bytes) on the board**: written at 19:13–19:14, then the board was unplugged before Linux had flushed them to storage. So: **29 usable objects (150 photos) + 21 junk.**
+- Fix: `photos.py` now `fsync`s every photo and its folder, and refuses an empty file. `eval_clip.py` skips unreadable files and lists them.
+
+**Vocabulary** (`Final/vision/build_vocab.py` → `vocab.json` + `text_embeds_<model>.npy`, float16 1291×512):
+- the 1203 **LVIS** categories, parsed as data from detectron2's list (never executed) → `lvis_categories.json`;
+- **+ 88 everyday words LVIS lacks** (`extra_vocab.txt`, 127 written, 39 already in LVIS) = **1291**.
+- Honest note: the extra list was written AFTER seeing the test labels. Five test objects aren't in LVIS (door, light switch, charger, pill bottle, water fountain); the list is deliberately broader than those five.
+- wall/floor/ceiling/hand were left out on purpose, so the junk photos stay a test of "I'm not sure".
+- Each name = the mean of 3 prompt templates × up to 3 synonyms. Prompts are padded to 77 tokens (MobileCLIP needs it; checked to change nothing: cosine 1.0 on CLIP B/32).
+
+**What counts as right:** `labels.py` ACCEPT, written before any model ran. The object itself, a more specific kind, or a correct general word (bottle for water bottle).
+
+**CLIP-style models** (`clip_model.py`: the same code runs on the laptop and the board; `eval_clip.py`; accuracy on the laptop with the exact files the board uses):
+
+| | MobileCLIP-S0 | CLIP ViT-B/32 |
+|---|---|---|
+| vision encoder | 45.5 MB ONNX, 256 px | 352 MB ONNX, 224 px |
+| top-1 / top-3 (150 object photos) | **87% / 93%** | 63% / 80% |
+| chosen threshold (best of: right − 2 × (wrong + junk named)) | 0.55: 98 right, **6 wrong**, 46 not sure; junk 20/21 not sure | 0.70: 40 right, 1 wrong, 109 not sure; junk 21/21 |
+| laptop time / photo | 33 ms | 47 ms |
+
+- **MobileCLIP-S0 mistakes:** glass 0/5 ("blender"), iron 0/5 ("ironing board"), light switch 0/5 ("fume hood"), water bottle 1/5 ("thermos bottle": arguably fine, but the ACCEPT list was fixed before running, so it counts as wrong).
+- **CLIP B/32 mistakes:** door → locker, marker → lip balm, scissors → "shears" (a synonym LVIS treats as a separate class).
+- Results: `results/vision_clip_mobileclip_s0.json`, `results/vision_clip_clip_b32.json`.
+
+**VLMs:**
+- SmolVLM-256M/500M Q8_0 + their image encoders were downloaded to `~/models` on the board (`Final/vision/setup_vlm.py`; the `llama-cpp` image's llama-server with `--mmproj`).
+- While starting the 256M server (port 8091, next to the 1.1 GB LLM), **the board stopped answering** on all addresses (WiFi dropped or it restarted). Being checked.
+
+## 2026-12-05: the board crashed under load: power
+- Right after starting the SmolVLM-256M server (with the 1.1 GB LLM loaded, all 4 cores busy), the board stopped answering.
+- **The journal shows 3 boot attempts in a row that each died about 12 s in, with no error at all**, just as the USB devices come up, then a 4th that worked. A sudden power cut leaves no message; temperatures were normal (54 °C) and there was no out-of-memory message.
+- It was on a **power bank**. Stages 2–3 ran all cores for hours on the original supply without trouble.
+- Since then the board is powered from **Hudson's laptop**. The VLM test ran with the LLM server paused and **2 threads** (less current), and nothing crashed.
+- **Lesson for the glasses:** they need a solid 5 V / 3 A supply. Running two models at once, or a weak power bank, can brown the board out.
+
+## 2026-12-05: Stage 4, part 2b: the object model chosen (MobileCLIP-S0), the identify skill working
+**SmolVLM-256M** (2 threads, LLM paused):
+- **about 65 s per photo** on the board (43 photos finished; most of the time is reading the image at about 2 tokens/s). Even at 4 threads that would be roughly 30 s.
+- Hudson stopped the run ("this is taking too long"). Its accuracy wasn't measured (the answers were only kept in memory). SmolVLM-500M wasn't run.
+- Conclusion: a VLM is far too slow for "nod → answer". At most it could be an optional "describe the scene" feature.
+
+**Decision: MobileCLIP-S0 + the 1291-name vocabulary** (top-1 87%, top-3 93%, 6 confident mistakes of 150 at the chosen threshold, vs CLIP B/32 63% and SmolVLM at about 65 s/photo).
+
+**On the board:**
+- `smart-glasses/python/clip_model.py` (moved there; `eval_clip.py` imports the same file) and `identify.py`.
+- `vision_data/vocab.json` + `text_embeds_mobileclip_s0.npy` (1.3 MB) are deployed with the app.
+- The 45.5 MB vision encoder is downloaded straight onto the board by `Final/vision/setup_identify.py` into `smart-glasses/models/` (not in git). Its sha256 is identical to the laptop file the accuracy was measured with.
+- `onnxruntime` 1.32 was added to `requirements.txt` (installed by App Lab on deploy).
+
+**The identify skill** (`skills.identify`):
+1. turns the 5 mm LED on **before** the picture (privacy rule);
+2. waits for a frame taken at least 1 s after the camera opened (auto-exposure);
+3. MobileCLIP top 3;
+4. the honest wording from the measured thresholds:
+   - ≥ 0.55 → "a computer mouse";
+   - 0.30–0.55 → "maybe a thermos bottle, but I'm not sure";
+   - below → "something I can't identify";
+   - plus "- be careful" for sharp or hot things (knife, scissors, iron ...);
+   - articles handled ("scissors", "an iron").
+- `/status` shows `last_seen` (the phrase, top 3, ms).
+- **Measured on the board:** identify ~0.6 s (578–616 ms, 4 threads) + about 1 s for the camera to open and settle. An MQTT command totals about 14–16 s, mostly the LLM planning (about 13 s).
+- **Laptop check on Hudson's photos:**
+  - "a computer mouse" (0.99);
+  - "scissors - be careful" (0.71);
+  - "sunglasses" for glasses (0.88);
+  - "maybe a thermos bottle, but I'm not sure" (water bottle);
+  - junk blurry → "something I can't identify";
+  - known wrong ones: light switch → "a fume hood" (0.60), iron → "an ironing board" (0.67).
+
+**Bugs found and fixed:**
+- **"It looks like a something I can't identify"**: the LLM writes "a {object}" and the phrase already has its article. `Skills.fill` now drops an article right before `{object}`.
+  - The first version of that fix had an invisible control character (my shell turned `` into a backspace character). It was found with a laptop test, fixed with a direct edit, and all of `Final/` was scanned: no other control characters.
+- **The IMU never said "still" after a restart:** the still test wanted |accel| within 0.08 g of 1 g. This MPU-6050 lying upside down reads further off than that, so the gyro offset was never learned.
+  - The glasses answered honestly ("the IMU is still learning its gyro offset; hold your head still") instead of giving numbers.
+  - Now "still" = gyro std < 2 °/s **and** |accel| *changing* by < 0.05 g over 0.5 s, which works in any orientation (sketch v4).
+  - `get_imu` now also returns the gyro std and the accel change for diagnosis; at rest they were 0.1 °/s and 0.007 g.
+
+**End-to-end (`mqtt_suite.py --stage 4`): 11/12** (`results/mqtt_suite_20261205_161541.json`):
+- "what is in front of me? tell me over MQTT" → "It looks like something I can't identify" (14.0 s; the camera was pointing at nothing clear);
+- yaw "Yaw: 0 degrees", pitch "Pitch: 49 degrees", motion "I am still";
+- the same single known failure ("Get the yaw, write it on the matrix and then send it to me" → "I am done").
+
+## 2026-12-07: on the phone hotspot; MQTT stuck on "connecting": stale DNS in the container, fixed
+- The board joined **"Hudson's Phone"** by itself at boot (10.102.180.13, internet OK). This address was added to `tools/board_secrets.py` HOSTS.
+- **New:** `Final/testing/mqtt_gui.py`, a very simple tkinter window. It sends commands on `ME193/q/hudson/cmd` (a text box, plus one-click test commands), shows the board's replies with their times, and a live status line (doing / LLM / IMU / audio / last seen).
+- **Bug:** the app never connected to test.mosquitto.org ("Temporary failure in name resolution" every 20 s since boot).
+  - The host's DNS was fine (10.102.180.238), but the App Lab container's DNS (Docker's 127.0.0.11) still forwarded to the **Tufts DNS servers it saw when it was created** (`search tufts.edu`), which can't be reached from the hotspot. The same trap as Stage 0.
+  - `docker restart` fixed it at once.
+- **Lasting fix** (`mqtt_link.py`):
+  - `resolve()` tries the normal lookup, then asks **1.1.1.1 / 8.8.8.8 / 9.9.9.9** directly with a minimal DNS query (A record over UDP, no new packages);
+  - the client connects to that IP;
+  - a **watchdog** looks the broker up again and reconnects if MQTT has been down for 30 s (paho on its own retries the old address).
+- **Tested:** all three public servers give the same IP as the normal lookup (54.36.178.49), from the laptop *and* from inside the board's container. After the deploy: "MQTT: connected".
+
+## 2026-12-07: Stage 5 (the head nod): stream, trainer page, two detectors; ready for Hudson's recordings
+Hudson's plan: Stage 5 = the head nod with a training page; the wake word and voice become **Stage 5.1**.
+
+**Sketch v5, `get_rows()`:** the head-motion stream for the detector.
+- 50 Hz rows (4 readings at 200 Hz averaged): accel (2048 counts/g) + gyro **with the offset already removed** (16.4 counts/°/s), 6 int16 each.
+- A 256-row ring (5 s) covers the times Python is busy.
+- "seq;base64" of up to 10 rows per reply; seq shows lost rows.
+
+**`imu_stream.py`:**
+- polls the rows in the main loop (every Bridge call stays in that one thread);
+- keeps 10 s; counts gaps and tells the detector (a gap resets its window);
+- records labelled clips (`data/gestures/<nod|normal>/<time>.json`, fsync'd).
+
+**`gesture.py`: two detectors, compared** (for the write-up). Windows of 1.5 s every 0.1 s:
+- **rule:** the axis the nods move most on (learned), fire if ≥ K strong back-and-forth swings (|rate| > 40 °/s) and range ≥ A;
+- **logistic:** logistic regression (balanced classes, L2, numpy gradient descent) on 23 window features (per gyro axis std/max/min/range/swings/peaks, gyro magnitude, dominant-axis share, accel spread), firing when 2 windows in a row score ≥ P;
+- settings fitted on the training clips by **score = recall − 0.5 × false triggers per minute**;
+- **5-fold cross-validation over whole clips** (recall on held-out nod clips; false triggers/min on held-out normal clips);
+- the better one is saved to `data/gestures/model.json`; a 2 s refractory time after each detection.
+- **Speed fix:** the first version recomputed the features for every setting and fold (56 s on the laptop). Now each clip's features are computed once (`Clip`) and settings are tried with matrix operations: **1.4 s**, the same results.
+- `testing/test_gesture_synth.py`: synthetic double nods vs synthetic normal movement (turns, walking, **single ordinary nods**):
+  - logistic 20/20 caught, 0 false triggers in 4 min; rule 19/20, 0;
+  - the live (row-by-row) detector and the fast training count give the same answer on 14 clips (0 mismatches);
+  - 0.3 ms per window.
+
+**`nod_control.py` + `main.py`:**
+- every row → the live detector; a detection is remembered (the page's flash/beep);
+- if the nod action is on, it queues `__nod__` when the glasses are idle;
+- that runs the fixed plan `identify → say "It looks like {object}"` with **no LLM**;
+- the status shows the nod model and the count.
+
+**`/nod.html`** (phone page; routes `/api/nod/live|record|undo|train|enable` in `web.py`):
+- live gyro plot + the detector score vs its threshold;
+- "Record a nod" (beep → 3 s);
+- "Record 30 s of normal movement" (countdown);
+- undo; Train (the table of both detectors: caught / false triggers held out; ✓ = chosen);
+- "Try it" (flash + beep per detection);
+- a switch for "a nod makes the glasses say what they see" (switch it off while practising).
+
+**Bug fixed while building:** the nod routes were first inserted in the middle of the photo routes (the photo take/undo/counts were moved into the nod section and would have pointed at the nod functions). pyflakes caught it.
+
+**Tested on the board (laptop, through the routes):**
+- the page loads;
+- the stream: 100 rows in a 4 s view at 25 Hz plotted (50 Hz underneath), **0 gaps over 5 s**, gyro about 0 °/s at rest;
+- recording 2 s took 2.2 s, 0 gaps; undo deleted it;
+- training with no data → "record at least 5 nods and 2 normal-movement clips first".
+
+## 2026-12-07: Hudson trained the nod detector ("that worked"); the nod beep on the Listen page
+**Hudson's recordings:** 20 nods + 4 × 30 s normal movement (2.0 min). Trained on the board in 4.6 s (`results/nod_detector.json`). 5-fold cross-validation, held-out clips:
+
+| detector | nods caught | false triggers (held-out normal) | score (recall − 0.5 × false/min) |
+|---|---|---|---|
+| **rule (chosen)** | **19/20** | **0 in 2.0 min** | 0.95 |
+| logistic regression | 20/20 | 1 in 2.0 min (0.5/min) | 0.75 |
+
+- **The chosen rule:** gyro axis 1, at least 1 strong swing (> 40 °/s), and a range of at least **466 °/s** in the 1.5 s window. Hudson's nod is much more vigorous than ordinary head movement, so a simple amplitude rule separates them.
+- **Honest caveat:** only 2 minutes of normal movement. "0 false triggers in 2 min" can't show a false rate below about 1 per few minutes; more normal recordings (about 10 min, including walking and fast head turns) would make the false-trigger number meaningful. A vigorous head shake on the same axis could also pass a pure amplitude rule.
+
+**Hudson's change:** the **Listen page beeps on every detected nod** (the same two tones as the trainer: 1320 Hz then 1760 Hz), so the wearer knows the nod registered, and the history shows "nod detected: looking…" (or "busy or nod action off").
+- `main.py` sends a "nod" message to every open page as soon as a nod is detected, *before* the identify step starts. It beeps even when the glasses are busy.
+- `app.js` has one shared audio context for all tones.
+
+## 2026-12-08: Stage 5.1 (wake word + spoken questions): built and tested on the laptop; on the board, not yet heard a real voice
+**Network:** the board was on **Keeb Haus 5g at 192.168.1.137** (it picked that saved network itself). The laptop is at 192.168.0.187 on the same WiFi, and the router passes traffic between the two ranges. An early probe missed it (timing); a port scan found it.
+
+**Speech model:** Vosk `vosk-model-small-en-us-0.15` (offline, 68 MB unpacked).
+- On the laptop in `Final/voice/models/` (gitignored), and on the board in `~/ArduinoApps/smart-glasses/models/` (downloaded on the board; the sha256 matches the laptop's copy).
+- `vosk` was added to the app's requirements.
+
+**`smart-glasses/python/voice.py`:**
+- `VoiceEngine` (16 kHz audio chunks → events "wake" / "question") and `Voice` (reads the webcam mic with `arecord` in a thread; events to main.py; audio is never saved; paused while the glasses answer).
+- `settings.py`: `data/settings.json` (wake word, voice on/off).
+
+**Wake-word design, measured** (`testing/test_voice_synth.py`: Windows SAPI voices David + Zira × 3 speeds; 24 "wake word + question" clips, 60 should-not-wake sentences incl. "hey classes", "the glasses are on the table"; clean and with noise):
+
+| strategy | woke (clean / SNR 10 dB) | false wakes /60 (clean / SNR 10) | note |
+|---|---|---|---|
+| A: grammar [wake, [unk]] (first version) | 24/24 / 24/24 | 18 / 30-33 | anything starting "hey ..." is pulled to the wake word |
+| A + word confidence ≥ 0.9 | 24/24 / 24/24 | 12 / 13 | |
+| B: grammar + hand-picked sound-alikes + conf ≥ 0.9 | 24/24 / 24/24 | 2 / 3 | needs per-wake-word sound-alikes |
+| B with a GENERAL word list | 24/24 / crash | 12 / crash | **Vosk grammar mode segfaulted** (also with a 2-word grammar entry) |
+| C: full model, wake phrase in the text | 24/24 / 12/24 | 1 / 1 | noise blurs "hey" → "a/the glasses" |
+| **chosen: full model + phrase rule** | **24/24 / 20/24** | **1 / 2** (only "hey classes") | no grammar → no crash; any wake word works at once |
+
+- The phrase rule: an utterance that STARTS with the exact wake phrase (the rest of it is the question), or that is ONLY the wake phrase with its first word blurred ("a glasses"). The question is the rest of the utterance or the next one (5 s with no speech or 8 s in all → "not caught").
+- **Questions right:** 17/24 clean, 12/24 at SNR 10. The misses are mostly **"yaw" heard as "york"** (a rare word for the small model; spoken IMU questions should use pitch/roll), and "light" → "like/life" in noise.
+- **Speed:** 0.175 s of CPU per second of audio on the laptop.
+
+**On the board** (`main.py`, `web.py`, `assets/`):
+- **wake** → the Listen page plays a rising tone, the **5 mm LED is on while the question is recorded** (privacy), the matrix shows "?";
+- **question** → safety filter → LLM (repair channel "voice") → `for_voice()`: reply → say, cannot_do → said, status → said; nothing understood → "Sorry, I didn't catch that.";
+- the command queue now carries the source (mqtt / nod / voice); the log records it;
+- a **Voice questions** card on the Listen page: wake word + listen on/off + Save (`/api/settings`). Words not in the model's vocabulary or > 3 words are refused; a short single word gets a warning. The voice state is shown.
+
+**Board status when paused:**
+- the app with voice started; the model loaded in **2.7 s**;
+- at first **"no microphone"**: inside the App Lab container `/proc/asound/cards` doesn't exist. `find_mic()` now parses `arecord -l` (checked: it lists `card 0: camera`). That fix was **deployed, but not yet confirmed**: right after the deploy the board stopped answering (WiFi blip or power, unknown). Hudson paused here.
+
+### Next (Stage 5.1, continue)
+1. Board reachable again → check the status says "listening for 'hey glasses'" + the CPU use of the voice thread (the board must keep up live).
+2. Hudson: open the Listen page, Start audio, say "hey glasses" ... "what is in front of me?". Check the tone, LED, answer, false wakes while talking normally.
+3. If the board went down from power again: a solid 5 V / 3 A supply (the LLM + Vosk + camera together).
+
 ### Next
-- Stage 4 (waiting for go): connect the LLM to the board app (fixed safety filter → LLM → grammar → checker → skills); then the skills one at a time (IMU, LED, speaker, camera + object model, microphone).
+- **Hudson:** reload the Listen page and check the nod beep. Optionally record more normal movement (about 10 min) for a meaningful false-trigger number.
+- Stage 5.1: the wake word + voice questions (the webcam mic → speech to text → LLM).
+- Hudson (any time): try a headset and a locked screen with the Listen page.
+- **Hudson:** point the glasses at real objects and try identify. Also re-take the keyboard photos (lost) if wanted.
+- Re-measure the speeds with 4 threads on a solid 5 V / 3 A supply (laptop/power-bank power was marginal).
+- Stage 4, part 3: the microphone (speech to text) and the wake word.

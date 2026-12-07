@@ -1,0 +1,10795 @@
+[
+{
+"key": "aerosol_can",
+"spoken": "spray can",
+"names": [
+"aerosol can",
+"spray can"
+],
+"source": "lvis"
+},
+{
+"key": "air_conditioner",
+"spoken": "air conditioner",
+"names": [
+"air conditioner"
+],
+"source": "lvis"
+},
+{
+"key": "airplane",
+"spoken": "airplane",
+"names": [
+"airplane",
+"aeroplane"
+],
+"source": "lvis"
+},
+{
+"key": "alarm_clock",
+"spoken": "alarm clock",
+"names": [
+"alarm clock"
+],
+"source": "lvis"
+},
+{
+"key": "alcohol",
+"spoken": "alcohol",
+"names": [
+"alcohol",
+"alcoholic beverage"
+],
+"source": "lvis"
+},
+{
+"key": "alligator",
+"spoken": "gator",
+"names": [
+"alligator",
+"gator"
+],
+"source": "lvis"
+},
+{
+"key": "almond",
+"spoken": "almond",
+"names": [
+"almond"
+],
+"source": "lvis"
+},
+{
+"key": "ambulance",
+"spoken": "ambulance",
+"names": [
+"ambulance"
+],
+"source": "lvis"
+},
+{
+"key": "amplifier",
+"spoken": "amplifier",
+"names": [
+"amplifier"
+],
+"source": "lvis"
+},
+{
+"key": "anklet",
+"spoken": "anklet",
+"names": [
+"anklet",
+"ankle bracelet"
+],
+"source": "lvis"
+},
+{
+"key": "antenna",
+"spoken": "aerial",
+"names": [
+"antenna",
+"aerial",
+"transmitting aerial"
+],
+"source": "lvis"
+},
+{
+"key": "apple",
+"spoken": "apple",
+"names": [
+"apple"
+],
+"source": "lvis"
+},
+{
+"key": "applesauce",
+"spoken": "applesauce",
+"names": [
+"applesauce"
+],
+"source": "lvis"
+},
+{
+"key": "apricot",
+"spoken": "apricot",
+"names": [
+"apricot"
+],
+"source": "lvis"
+},
+{
+"key": "apron",
+"spoken": "apron",
+"names": [
+"apron"
+],
+"source": "lvis"
+},
+{
+"key": "aquarium",
+"spoken": "aquarium",
+"names": [
+"aquarium",
+"fish tank"
+],
+"source": "lvis"
+},
+{
+"key": "arctic_(type_of_shoe)",
+"spoken": "galosh",
+"names": [
+"galosh",
+"golosh",
+"gumshoe"
+],
+"source": "lvis"
+},
+{
+"key": "armband",
+"spoken": "armband",
+"names": [
+"armband"
+],
+"source": "lvis"
+},
+{
+"key": "armchair",
+"spoken": "armchair",
+"names": [
+"armchair"
+],
+"source": "lvis"
+},
+{
+"key": "armoire",
+"spoken": "armoire",
+"names": [
+"armoire"
+],
+"source": "lvis"
+},
+{
+"key": "armor",
+"spoken": "armor",
+"names": [
+"armor",
+"armour"
+],
+"source": "lvis"
+},
+{
+"key": "artichoke",
+"spoken": "artichoke",
+"names": [
+"artichoke"
+],
+"source": "lvis"
+},
+{
+"key": "trash_can",
+"spoken": "dustbin",
+"names": [
+"trash can",
+"garbage can",
+"wastebin"
+],
+"source": "lvis"
+},
+{
+"key": "ashtray",
+"spoken": "ashtray",
+"names": [
+"ashtray"
+],
+"source": "lvis"
+},
+{
+"key": "asparagus",
+"spoken": "asparagus",
+"names": [
+"asparagus"
+],
+"source": "lvis"
+},
+{
+"key": "atomizer",
+"spoken": "spray",
+"names": [
+"atomizer",
+"atomiser",
+"spray"
+],
+"source": "lvis"
+},
+{
+"key": "avocado",
+"spoken": "avocado",
+"names": [
+"avocado"
+],
+"source": "lvis"
+},
+{
+"key": "award",
+"spoken": "award",
+"names": [
+"award",
+"accolade"
+],
+"source": "lvis"
+},
+{
+"key": "awning",
+"spoken": "awning",
+"names": [
+"awning"
+],
+"source": "lvis"
+},
+{
+"key": "ax",
+"spoken": "ax",
+"names": [
+"ax",
+"axe"
+],
+"source": "lvis"
+},
+{
+"key": "baboon",
+"spoken": "baboon",
+"names": [
+"baboon"
+],
+"source": "lvis"
+},
+{
+"key": "baby_buggy",
+"spoken": "pram",
+"names": [
+"baby buggy",
+"baby carriage",
+"perambulator"
+],
+"source": "lvis"
+},
+{
+"key": "basketball_backboard",
+"spoken": "basketball backboard",
+"names": [
+"basketball backboard"
+],
+"source": "lvis"
+},
+{
+"key": "backpack",
+"spoken": "backpack",
+"names": [
+"backpack",
+"knapsack",
+"packsack"
+],
+"source": "lvis"
+},
+{
+"key": "handbag",
+"spoken": "purse",
+"names": [
+"handbag",
+"purse",
+"pocketbook"
+],
+"source": "lvis"
+},
+{
+"key": "suitcase",
+"spoken": "baggage",
+"names": [
+"suitcase",
+"baggage",
+"luggage"
+],
+"source": "lvis"
+},
+{
+"key": "bagel",
+"spoken": "bagel",
+"names": [
+"bagel",
+"beigel"
+],
+"source": "lvis"
+},
+{
+"key": "bagpipe",
+"spoken": "bagpipe",
+"names": [
+"bagpipe"
+],
+"source": "lvis"
+},
+{
+"key": "baguet",
+"spoken": "baguet",
+"names": [
+"baguet",
+"baguette"
+],
+"source": "lvis"
+},
+{
+"key": "bait",
+"spoken": "bait",
+"names": [
+"bait",
+"lure"
+],
+"source": "lvis"
+},
+{
+"key": "ball",
+"spoken": "ball",
+"names": [
+"ball"
+],
+"source": "lvis"
+},
+{
+"key": "ballet_skirt",
+"spoken": "tutu",
+"names": [
+"ballet skirt",
+"tutu"
+],
+"source": "lvis"
+},
+{
+"key": "balloon",
+"spoken": "balloon",
+"names": [
+"balloon"
+],
+"source": "lvis"
+},
+{
+"key": "bamboo",
+"spoken": "bamboo",
+"names": [
+"bamboo"
+],
+"source": "lvis"
+},
+{
+"key": "banana",
+"spoken": "banana",
+"names": [
+"banana"
+],
+"source": "lvis"
+},
+{
+"key": "Band_Aid",
+"spoken": "Band Aid",
+"names": [
+"Band Aid"
+],
+"source": "lvis"
+},
+{
+"key": "bandage",
+"spoken": "bandage",
+"names": [
+"bandage"
+],
+"source": "lvis"
+},
+{
+"key": "bandanna",
+"spoken": "bandana",
+"names": [
+"bandanna",
+"bandana"
+],
+"source": "lvis"
+},
+{
+"key": "banjo",
+"spoken": "banjo",
+"names": [
+"banjo"
+],
+"source": "lvis"
+},
+{
+"key": "banner",
+"spoken": "banner",
+"names": [
+"banner",
+"streamer"
+],
+"source": "lvis"
+},
+{
+"key": "barbell",
+"spoken": "barbell",
+"names": [
+"barbell"
+],
+"source": "lvis"
+},
+{
+"key": "barge",
+"spoken": "barge",
+"names": [
+"barge"
+],
+"source": "lvis"
+},
+{
+"key": "barrel",
+"spoken": "cask",
+"names": [
+"barrel",
+"cask"
+],
+"source": "lvis"
+},
+{
+"key": "barrette",
+"spoken": "barrette",
+"names": [
+"barrette"
+],
+"source": "lvis"
+},
+{
+"key": "barrow",
+"spoken": "barrow",
+"names": [
+"barrow",
+"garden cart",
+"lawn cart"
+],
+"source": "lvis"
+},
+{
+"key": "baseball_base",
+"spoken": "baseball base",
+"names": [
+"baseball base"
+],
+"source": "lvis"
+},
+{
+"key": "baseball",
+"spoken": "baseball",
+"names": [
+"baseball"
+],
+"source": "lvis"
+},
+{
+"key": "baseball_bat",
+"spoken": "baseball bat",
+"names": [
+"baseball bat"
+],
+"source": "lvis"
+},
+{
+"key": "baseball_cap",
+"spoken": "golf cap",
+"names": [
+"baseball cap",
+"jockey cap",
+"golf cap"
+],
+"source": "lvis"
+},
+{
+"key": "baseball_glove",
+"spoken": "baseball mitt",
+"names": [
+"baseball glove",
+"baseball mitt"
+],
+"source": "lvis"
+},
+{
+"key": "basket",
+"spoken": "basket",
+"names": [
+"basket",
+"handbasket"
+],
+"source": "lvis"
+},
+{
+"key": "basketball",
+"spoken": "basketball",
+"names": [
+"basketball"
+],
+"source": "lvis"
+},
+{
+"key": "bass_horn",
+"spoken": "tuba",
+"names": [
+"bass horn",
+"sousaphone",
+"tuba"
+],
+"source": "lvis"
+},
+{
+"key": "bat_(animal)",
+"spoken": "bat",
+"names": [
+"bat"
+],
+"source": "lvis"
+},
+{
+"key": "bath_mat",
+"spoken": "bath mat",
+"names": [
+"bath mat"
+],
+"source": "lvis"
+},
+{
+"key": "bath_towel",
+"spoken": "bath towel",
+"names": [
+"bath towel"
+],
+"source": "lvis"
+},
+{
+"key": "bathrobe",
+"spoken": "bathrobe",
+"names": [
+"bathrobe"
+],
+"source": "lvis"
+},
+{
+"key": "bathtub",
+"spoken": "bathtub",
+"names": [
+"bathtub",
+"bathing tub"
+],
+"source": "lvis"
+},
+{
+"key": "batter_(food)",
+"spoken": "batter",
+"names": [
+"batter"
+],
+"source": "lvis"
+},
+{
+"key": "battery",
+"spoken": "battery",
+"names": [
+"battery"
+],
+"source": "lvis"
+},
+{
+"key": "beachball",
+"spoken": "beachball",
+"names": [
+"beachball"
+],
+"source": "lvis"
+},
+{
+"key": "bead",
+"spoken": "bead",
+"names": [
+"bead"
+],
+"source": "lvis"
+},
+{
+"key": "bean_curd",
+"spoken": "tofu",
+"names": [
+"bean curd",
+"tofu"
+],
+"source": "lvis"
+},
+{
+"key": "beanbag",
+"spoken": "beanbag",
+"names": [
+"beanbag"
+],
+"source": "lvis"
+},
+{
+"key": "beanie",
+"spoken": "beany",
+"names": [
+"beanie",
+"beany"
+],
+"source": "lvis"
+},
+{
+"key": "bear",
+"spoken": "bear",
+"names": [
+"bear"
+],
+"source": "lvis"
+},
+{
+"key": "bed",
+"spoken": "bed",
+"names": [
+"bed"
+],
+"source": "lvis"
+},
+{
+"key": "bedpan",
+"spoken": "bedpan",
+"names": [
+"bedpan"
+],
+"source": "lvis"
+},
+{
+"key": "bedspread",
+"spoken": "spread",
+"names": [
+"bedspread",
+"bedcover",
+"bed covering"
+],
+"source": "lvis"
+},
+{
+"key": "cow",
+"spoken": "cow",
+"names": [
+"cow"
+],
+"source": "lvis"
+},
+{
+"key": "beef_(food)",
+"spoken": "beef",
+"names": [
+"beef"
+],
+"source": "lvis"
+},
+{
+"key": "beeper",
+"spoken": "pager",
+"names": [
+"beeper",
+"pager"
+],
+"source": "lvis"
+},
+{
+"key": "beer_bottle",
+"spoken": "beer bottle",
+"names": [
+"beer bottle"
+],
+"source": "lvis"
+},
+{
+"key": "beer_can",
+"spoken": "beer can",
+"names": [
+"beer can"
+],
+"source": "lvis"
+},
+{
+"key": "beetle",
+"spoken": "beetle",
+"names": [
+"beetle"
+],
+"source": "lvis"
+},
+{
+"key": "bell",
+"spoken": "bell",
+"names": [
+"bell"
+],
+"source": "lvis"
+},
+{
+"key": "bell_pepper",
+"spoken": "capsicum",
+"names": [
+"bell pepper",
+"capsicum"
+],
+"source": "lvis"
+},
+{
+"key": "belt",
+"spoken": "belt",
+"names": [
+"belt"
+],
+"source": "lvis"
+},
+{
+"key": "belt_buckle",
+"spoken": "belt buckle",
+"names": [
+"belt buckle"
+],
+"source": "lvis"
+},
+{
+"key": "bench",
+"spoken": "bench",
+"names": [
+"bench"
+],
+"source": "lvis"
+},
+{
+"key": "beret",
+"spoken": "beret",
+"names": [
+"beret"
+],
+"source": "lvis"
+},
+{
+"key": "bib",
+"spoken": "bib",
+"names": [
+"bib"
+],
+"source": "lvis"
+},
+{
+"key": "Bible",
+"spoken": "Bible",
+"names": [
+"Bible"
+],
+"source": "lvis"
+},
+{
+"key": "bicycle",
+"spoken": "bicycle",
+"names": [
+"bicycle"
+],
+"source": "lvis"
+},
+{
+"key": "visor",
+"spoken": "visor",
+"names": [
+"visor",
+"vizor"
+],
+"source": "lvis"
+},
+{
+"key": "billboard",
+"spoken": "billboard",
+"names": [
+"billboard"
+],
+"source": "lvis"
+},
+{
+"key": "binder",
+"spoken": "binder",
+"names": [
+"binder",
+"ring-binder"
+],
+"source": "lvis"
+},
+{
+"key": "binoculars",
+"spoken": "binoculars",
+"names": [
+"binoculars",
+"field glasses",
+"opera glasses"
+],
+"source": "lvis"
+},
+{
+"key": "bird",
+"spoken": "bird",
+"names": [
+"bird"
+],
+"source": "lvis"
+},
+{
+"key": "birdfeeder",
+"spoken": "birdfeeder",
+"names": [
+"birdfeeder"
+],
+"source": "lvis"
+},
+{
+"key": "birdbath",
+"spoken": "birdbath",
+"names": [
+"birdbath"
+],
+"source": "lvis"
+},
+{
+"key": "birdcage",
+"spoken": "birdcage",
+"names": [
+"birdcage"
+],
+"source": "lvis"
+},
+{
+"key": "birdhouse",
+"spoken": "birdhouse",
+"names": [
+"birdhouse"
+],
+"source": "lvis"
+},
+{
+"key": "birthday_cake",
+"spoken": "birthday cake",
+"names": [
+"birthday cake"
+],
+"source": "lvis"
+},
+{
+"key": "birthday_card",
+"spoken": "birthday card",
+"names": [
+"birthday card"
+],
+"source": "lvis"
+},
+{
+"key": "pirate_flag",
+"spoken": "pirate flag",
+"names": [
+"pirate flag"
+],
+"source": "lvis"
+},
+{
+"key": "black_sheep",
+"spoken": "black sheep",
+"names": [
+"black sheep"
+],
+"source": "lvis"
+},
+{
+"key": "blackberry",
+"spoken": "blackberry",
+"names": [
+"blackberry"
+],
+"source": "lvis"
+},
+{
+"key": "blackboard",
+"spoken": "blackboard",
+"names": [
+"blackboard",
+"chalkboard"
+],
+"source": "lvis"
+},
+{
+"key": "blanket",
+"spoken": "blanket",
+"names": [
+"blanket"
+],
+"source": "lvis"
+},
+{
+"key": "blazer",
+"spoken": "blazer",
+"names": [
+"blazer",
+"sport jacket",
+"sport coat"
+],
+"source": "lvis"
+},
+{
+"key": "blender",
+"spoken": "blender",
+"names": [
+"blender",
+"liquidizer",
+"liquidiser"
+],
+"source": "lvis"
+},
+{
+"key": "blimp",
+"spoken": "blimp",
+"names": [
+"blimp"
+],
+"source": "lvis"
+},
+{
+"key": "blinker",
+"spoken": "blinker",
+"names": [
+"blinker",
+"flasher"
+],
+"source": "lvis"
+},
+{
+"key": "blouse",
+"spoken": "blouse",
+"names": [
+"blouse"
+],
+"source": "lvis"
+},
+{
+"key": "blueberry",
+"spoken": "blueberry",
+"names": [
+"blueberry"
+],
+"source": "lvis"
+},
+{
+"key": "gameboard",
+"spoken": "gameboard",
+"names": [
+"gameboard"
+],
+"source": "lvis"
+},
+{
+"key": "boat",
+"spoken": "boat",
+"names": [
+"boat"
+],
+"source": "lvis"
+},
+{
+"key": "bob",
+"spoken": "bob",
+"names": [
+"bob",
+"bobber",
+"bobfloat"
+],
+"source": "lvis"
+},
+{
+"key": "bobbin",
+"spoken": "reel",
+"names": [
+"bobbin",
+"spool",
+"reel"
+],
+"source": "lvis"
+},
+{
+"key": "bobby_pin",
+"spoken": "hairgrip",
+"names": [
+"bobby pin",
+"hairgrip"
+],
+"source": "lvis"
+},
+{
+"key": "boiled_egg",
+"spoken": "boiled egg",
+"names": [
+"boiled egg",
+"coddled egg"
+],
+"source": "lvis"
+},
+{
+"key": "bolo_tie",
+"spoken": "bolo",
+"names": [
+"bolo tie",
+"bolo",
+"bola tie"
+],
+"source": "lvis"
+},
+{
+"key": "deadbolt",
+"spoken": "deadbolt",
+"names": [
+"deadbolt"
+],
+"source": "lvis"
+},
+{
+"key": "bolt",
+"spoken": "bolt",
+"names": [
+"bolt"
+],
+"source": "lvis"
+},
+{
+"key": "bonnet",
+"spoken": "bonnet",
+"names": [
+"bonnet"
+],
+"source": "lvis"
+},
+{
+"key": "book",
+"spoken": "book",
+"names": [
+"book"
+],
+"source": "lvis"
+},
+{
+"key": "bookcase",
+"spoken": "bookcase",
+"names": [
+"bookcase"
+],
+"source": "lvis"
+},
+{
+"key": "booklet",
+"spoken": "booklet",
+"names": [
+"booklet",
+"brochure",
+"leaflet"
+],
+"source": "lvis"
+},
+{
+"key": "bookmark",
+"spoken": "bookmark",
+"names": [
+"bookmark",
+"bookmarker"
+],
+"source": "lvis"
+},
+{
+"key": "boom_microphone",
+"spoken": "boom microphone",
+"names": [
+"boom microphone",
+"microphone boom"
+],
+"source": "lvis"
+},
+{
+"key": "boot",
+"spoken": "boot",
+"names": [
+"boot"
+],
+"source": "lvis"
+},
+{
+"key": "bottle",
+"spoken": "bottle",
+"names": [
+"bottle"
+],
+"source": "lvis"
+},
+{
+"key": "bottle_opener",
+"spoken": "bottle opener",
+"names": [
+"bottle opener"
+],
+"source": "lvis"
+},
+{
+"key": "bouquet",
+"spoken": "bouquet",
+"names": [
+"bouquet"
+],
+"source": "lvis"
+},
+{
+"key": "bow_(weapon)",
+"spoken": "bow",
+"names": [
+"bow"
+],
+"source": "lvis"
+},
+{
+"key": "bow_(decorative_ribbons)",
+"spoken": "bow",
+"names": [
+"bow"
+],
+"source": "lvis"
+},
+{
+"key": "bow-tie",
+"spoken": "bowtie",
+"names": [
+"bow-tie",
+"bowtie"
+],
+"source": "lvis"
+},
+{
+"key": "bowl",
+"spoken": "bowl",
+"names": [
+"bowl"
+],
+"source": "lvis"
+},
+{
+"key": "pipe_bowl",
+"spoken": "pipe bowl",
+"names": [
+"pipe bowl"
+],
+"source": "lvis"
+},
+{
+"key": "bowler_hat",
+"spoken": "derby",
+"names": [
+"bowler hat",
+"bowler",
+"derby hat"
+],
+"source": "lvis"
+},
+{
+"key": "bowling_ball",
+"spoken": "bowling ball",
+"names": [
+"bowling ball"
+],
+"source": "lvis"
+},
+{
+"key": "box",
+"spoken": "box",
+"names": [
+"box"
+],
+"source": "lvis"
+},
+{
+"key": "boxing_glove",
+"spoken": "boxing glove",
+"names": [
+"boxing glove"
+],
+"source": "lvis"
+},
+{
+"key": "suspenders",
+"spoken": "suspenders",
+"names": [
+"suspenders"
+],
+"source": "lvis"
+},
+{
+"key": "bracelet",
+"spoken": "bangle",
+"names": [
+"bracelet",
+"bangle"
+],
+"source": "lvis"
+},
+{
+"key": "brass_plaque",
+"spoken": "brass plaque",
+"names": [
+"brass plaque"
+],
+"source": "lvis"
+},
+{
+"key": "brassiere",
+"spoken": "bra",
+"names": [
+"brassiere",
+"bra",
+"bandeau"
+],
+"source": "lvis"
+},
+{
+"key": "bread-bin",
+"spoken": "breadbox",
+"names": [
+"bread-bin",
+"breadbox"
+],
+"source": "lvis"
+},
+{
+"key": "bread",
+"spoken": "bread",
+"names": [
+"bread"
+],
+"source": "lvis"
+},
+{
+"key": "breechcloth",
+"spoken": "loincloth",
+"names": [
+"breechcloth",
+"breechclout",
+"loincloth"
+],
+"source": "lvis"
+},
+{
+"key": "bridal_gown",
+"spoken": "bridal gown",
+"names": [
+"bridal gown",
+"wedding gown",
+"wedding dress"
+],
+"source": "lvis"
+},
+{
+"key": "briefcase",
+"spoken": "briefcase",
+"names": [
+"briefcase"
+],
+"source": "lvis"
+},
+{
+"key": "broccoli",
+"spoken": "broccoli",
+"names": [
+"broccoli"
+],
+"source": "lvis"
+},
+{
+"key": "broach",
+"spoken": "broach",
+"names": [
+"broach"
+],
+"source": "lvis"
+},
+{
+"key": "broom",
+"spoken": "broom",
+"names": [
+"broom"
+],
+"source": "lvis"
+},
+{
+"key": "brownie",
+"spoken": "brownie",
+"names": [
+"brownie"
+],
+"source": "lvis"
+},
+{
+"key": "brussels_sprouts",
+"spoken": "brussels sprouts",
+"names": [
+"brussels sprouts"
+],
+"source": "lvis"
+},
+{
+"key": "bubble_gum",
+"spoken": "bubble gum",
+"names": [
+"bubble gum"
+],
+"source": "lvis"
+},
+{
+"key": "bucket",
+"spoken": "pail",
+"names": [
+"bucket",
+"pail"
+],
+"source": "lvis"
+},
+{
+"key": "horse_buggy",
+"spoken": "horse buggy",
+"names": [
+"horse buggy"
+],
+"source": "lvis"
+},
+{
+"key": "bull",
+"spoken": "horned cow",
+"names": [
+"horned cow"
+],
+"source": "lvis"
+},
+{
+"key": "bulldog",
+"spoken": "bulldog",
+"names": [
+"bulldog"
+],
+"source": "lvis"
+},
+{
+"key": "bulldozer",
+"spoken": "dozer",
+"names": [
+"bulldozer",
+"dozer"
+],
+"source": "lvis"
+},
+{
+"key": "bullet_train",
+"spoken": "bullet train",
+"names": [
+"bullet train"
+],
+"source": "lvis"
+},
+{
+"key": "bulletin_board",
+"spoken": "notice board",
+"names": [
+"bulletin board",
+"notice board"
+],
+"source": "lvis"
+},
+{
+"key": "bulletproof_vest",
+"spoken": "bulletproof vest",
+"names": [
+"bulletproof vest"
+],
+"source": "lvis"
+},
+{
+"key": "bullhorn",
+"spoken": "bullhorn",
+"names": [
+"bullhorn",
+"megaphone"
+],
+"source": "lvis"
+},
+{
+"key": "bun",
+"spoken": "bun",
+"names": [
+"bun",
+"roll"
+],
+"source": "lvis"
+},
+{
+"key": "bunk_bed",
+"spoken": "bunk bed",
+"names": [
+"bunk bed"
+],
+"source": "lvis"
+},
+{
+"key": "buoy",
+"spoken": "buoy",
+"names": [
+"buoy"
+],
+"source": "lvis"
+},
+{
+"key": "burrito",
+"spoken": "burrito",
+"names": [
+"burrito"
+],
+"source": "lvis"
+},
+{
+"key": "bus_(vehicle)",
+"spoken": "autobus",
+"names": [
+"autobus",
+"charabanc",
+"double-decker"
+],
+"source": "lvis"
+},
+{
+"key": "business_card",
+"spoken": "business card",
+"names": [
+"business card"
+],
+"source": "lvis"
+},
+{
+"key": "butter",
+"spoken": "butter",
+"names": [
+"butter"
+],
+"source": "lvis"
+},
+{
+"key": "butterfly",
+"spoken": "butterfly",
+"names": [
+"butterfly"
+],
+"source": "lvis"
+},
+{
+"key": "button",
+"spoken": "button",
+"names": [
+"button"
+],
+"source": "lvis"
+},
+{
+"key": "cab_(taxi)",
+"spoken": "taxi",
+"names": [
+"taxi",
+"taxicab"
+],
+"source": "lvis"
+},
+{
+"key": "cabana",
+"spoken": "cabana",
+"names": [
+"cabana"
+],
+"source": "lvis"
+},
+{
+"key": "cabin_car",
+"spoken": "caboose",
+"names": [
+"cabin car",
+"caboose"
+],
+"source": "lvis"
+},
+{
+"key": "cabinet",
+"spoken": "cabinet",
+"names": [
+"cabinet"
+],
+"source": "lvis"
+},
+{
+"key": "locker",
+"spoken": "locker",
+"names": [
+"locker",
+"storage locker"
+],
+"source": "lvis"
+},
+{
+"key": "cake",
+"spoken": "cake",
+"names": [
+"cake"
+],
+"source": "lvis"
+},
+{
+"key": "calculator",
+"spoken": "calculator",
+"names": [
+"calculator"
+],
+"source": "lvis"
+},
+{
+"key": "calendar",
+"spoken": "calendar",
+"names": [
+"calendar"
+],
+"source": "lvis"
+},
+{
+"key": "calf",
+"spoken": "calf",
+"names": [
+"calf"
+],
+"source": "lvis"
+},
+{
+"key": "camcorder",
+"spoken": "camcorder",
+"names": [
+"camcorder"
+],
+"source": "lvis"
+},
+{
+"key": "camel",
+"spoken": "camel",
+"names": [
+"camel"
+],
+"source": "lvis"
+},
+{
+"key": "camera",
+"spoken": "camera",
+"names": [
+"camera"
+],
+"source": "lvis"
+},
+{
+"key": "camera_lens",
+"spoken": "camera lens",
+"names": [
+"camera lens"
+],
+"source": "lvis"
+},
+{
+"key": "camper_(vehicle)",
+"spoken": "motor home",
+"names": [
+"camping bus",
+"motor home"
+],
+"source": "lvis"
+},
+{
+"key": "can",
+"spoken": "can",
+"names": [
+"can",
+"tin can"
+],
+"source": "lvis"
+},
+{
+"key": "can_opener",
+"spoken": "can opener",
+"names": [
+"can opener",
+"tin opener"
+],
+"source": "lvis"
+},
+{
+"key": "candle",
+"spoken": "candle",
+"names": [
+"candle",
+"candlestick"
+],
+"source": "lvis"
+},
+{
+"key": "candle_holder",
+"spoken": "candle holder",
+"names": [
+"candle holder"
+],
+"source": "lvis"
+},
+{
+"key": "candy_bar",
+"spoken": "candy bar",
+"names": [
+"candy bar"
+],
+"source": "lvis"
+},
+{
+"key": "candy_cane",
+"spoken": "candy cane",
+"names": [
+"candy cane"
+],
+"source": "lvis"
+},
+{
+"key": "walking_cane",
+"spoken": "walking cane",
+"names": [
+"walking cane"
+],
+"source": "lvis"
+},
+{
+"key": "canister",
+"spoken": "canister",
+"names": [
+"canister",
+"cannister"
+],
+"source": "lvis"
+},
+{
+"key": "canoe",
+"spoken": "canoe",
+"names": [
+"canoe"
+],
+"source": "lvis"
+},
+{
+"key": "cantaloup",
+"spoken": "cantaloup",
+"names": [
+"cantaloup",
+"cantaloupe"
+],
+"source": "lvis"
+},
+{
+"key": "canteen",
+"spoken": "canteen",
+"names": [
+"canteen"
+],
+"source": "lvis"
+},
+{
+"key": "cap_(headwear)",
+"spoken": "cap",
+"names": [
+"cap"
+],
+"source": "lvis"
+},
+{
+"key": "bottle_cap",
+"spoken": "bottle cap",
+"names": [
+"bottle cap"
+],
+"source": "lvis"
+},
+{
+"key": "cape",
+"spoken": "cape",
+"names": [
+"cape"
+],
+"source": "lvis"
+},
+{
+"key": "cappuccino",
+"spoken": "cappuccino",
+"names": [
+"cappuccino",
+"coffee cappuccino"
+],
+"source": "lvis"
+},
+{
+"key": "car_(automobile)",
+"spoken": "automobile",
+"names": [
+"automobile"
+],
+"source": "lvis"
+},
+{
+"key": "railcar_(part_of_a_train)",
+"spoken": "railcar",
+"names": [
+"railcar"
+],
+"source": "lvis"
+},
+{
+"key": "elevator_car",
+"spoken": "elevator car",
+"names": [
+"elevator car"
+],
+"source": "lvis"
+},
+{
+"key": "car_battery",
+"spoken": "car battery",
+"names": [
+"car battery",
+"automobile battery"
+],
+"source": "lvis"
+},
+{
+"key": "identity_card",
+"spoken": "identity card",
+"names": [
+"identity card"
+],
+"source": "lvis"
+},
+{
+"key": "card",
+"spoken": "card",
+"names": [
+"card"
+],
+"source": "lvis"
+},
+{
+"key": "cardigan",
+"spoken": "cardigan",
+"names": [
+"cardigan"
+],
+"source": "lvis"
+},
+{
+"key": "cargo_ship",
+"spoken": "cargo ship",
+"names": [
+"cargo ship",
+"cargo vessel"
+],
+"source": "lvis"
+},
+{
+"key": "carnation",
+"spoken": "carnation",
+"names": [
+"carnation"
+],
+"source": "lvis"
+},
+{
+"key": "horse_carriage",
+"spoken": "horse carriage",
+"names": [
+"horse carriage"
+],
+"source": "lvis"
+},
+{
+"key": "carrot",
+"spoken": "carrot",
+"names": [
+"carrot"
+],
+"source": "lvis"
+},
+{
+"key": "tote_bag",
+"spoken": "tote bag",
+"names": [
+"tote bag"
+],
+"source": "lvis"
+},
+{
+"key": "cart",
+"spoken": "cart",
+"names": [
+"cart"
+],
+"source": "lvis"
+},
+{
+"key": "carton",
+"spoken": "carton",
+"names": [
+"carton"
+],
+"source": "lvis"
+},
+{
+"key": "cash_register",
+"spoken": "cash register",
+"names": [
+"cash register"
+],
+"source": "lvis"
+},
+{
+"key": "casserole",
+"spoken": "casserole",
+"names": [
+"casserole"
+],
+"source": "lvis"
+},
+{
+"key": "cassette",
+"spoken": "cassette",
+"names": [
+"cassette"
+],
+"source": "lvis"
+},
+{
+"key": "cast",
+"spoken": "cast",
+"names": [
+"cast",
+"plaster cast",
+"plaster bandage"
+],
+"source": "lvis"
+},
+{
+"key": "cat",
+"spoken": "cat",
+"names": [
+"cat"
+],
+"source": "lvis"
+},
+{
+"key": "cauliflower",
+"spoken": "cauliflower",
+"names": [
+"cauliflower"
+],
+"source": "lvis"
+},
+{
+"key": "cayenne_(spice)",
+"spoken": "cayenne",
+"names": [
+"cayenne"
+],
+"source": "lvis"
+},
+{
+"key": "CD_player",
+"spoken": "CD player",
+"names": [
+"CD player"
+],
+"source": "lvis"
+},
+{
+"key": "celery",
+"spoken": "celery",
+"names": [
+"celery"
+],
+"source": "lvis"
+},
+{
+"key": "cellular_telephone",
+"spoken": "cellphone",
+"names": [
+"cellular telephone",
+"cellular phone",
+"cellphone"
+],
+"source": "lvis"
+},
+{
+"key": "chain_mail",
+"spoken": "ring mail",
+"names": [
+"chain mail",
+"ring mail",
+"chain armor"
+],
+"source": "lvis"
+},
+{
+"key": "chair",
+"spoken": "chair",
+"names": [
+"chair"
+],
+"source": "lvis"
+},
+{
+"key": "chaise_longue",
+"spoken": "chaise",
+"names": [
+"chaise longue",
+"chaise",
+"daybed"
+],
+"source": "lvis"
+},
+{
+"key": "chalice",
+"spoken": "chalice",
+"names": [
+"chalice"
+],
+"source": "lvis"
+},
+{
+"key": "chandelier",
+"spoken": "chandelier",
+"names": [
+"chandelier"
+],
+"source": "lvis"
+},
+{
+"key": "chap",
+"spoken": "chap",
+"names": [
+"chap"
+],
+"source": "lvis"
+},
+{
+"key": "checkbook",
+"spoken": "checkbook",
+"names": [
+"checkbook",
+"chequebook"
+],
+"source": "lvis"
+},
+{
+"key": "checkerboard",
+"spoken": "checkerboard",
+"names": [
+"checkerboard"
+],
+"source": "lvis"
+},
+{
+"key": "cherry",
+"spoken": "cherry",
+"names": [
+"cherry"
+],
+"source": "lvis"
+},
+{
+"key": "chessboard",
+"spoken": "chessboard",
+"names": [
+"chessboard"
+],
+"source": "lvis"
+},
+{
+"key": "chicken_(animal)",
+"spoken": "chicken",
+"names": [
+"chicken"
+],
+"source": "lvis"
+},
+{
+"key": "chickpea",
+"spoken": "chickpea",
+"names": [
+"chickpea",
+"garbanzo"
+],
+"source": "lvis"
+},
+{
+"key": "chili_(vegetable)",
+"spoken": "chili",
+"names": [
+"chili"
+],
+"source": "lvis"
+},
+{
+"key": "chime",
+"spoken": "gong",
+"names": [
+"chime",
+"gong"
+],
+"source": "lvis"
+},
+{
+"key": "chinaware",
+"spoken": "chinaware",
+"names": [
+"chinaware"
+],
+"source": "lvis"
+},
+{
+"key": "crisp_(potato_chip)",
+"spoken": "potato chip",
+"names": [
+"potato chip"
+],
+"source": "lvis"
+},
+{
+"key": "poker_chip",
+"spoken": "poker chip",
+"names": [
+"poker chip"
+],
+"source": "lvis"
+},
+{
+"key": "chocolate_bar",
+"spoken": "chocolate bar",
+"names": [
+"chocolate bar"
+],
+"source": "lvis"
+},
+{
+"key": "chocolate_cake",
+"spoken": "chocolate cake",
+"names": [
+"chocolate cake"
+],
+"source": "lvis"
+},
+{
+"key": "chocolate_milk",
+"spoken": "chocolate milk",
+"names": [
+"chocolate milk"
+],
+"source": "lvis"
+},
+{
+"key": "chocolate_mousse",
+"spoken": "chocolate mousse",
+"names": [
+"chocolate mousse"
+],
+"source": "lvis"
+},
+{
+"key": "choker",
+"spoken": "choker",
+"names": [
+"choker",
+"collar",
+"neckband"
+],
+"source": "lvis"
+},
+{
+"key": "chopping_board",
+"spoken": "cutting board",
+"names": [
+"chopping board",
+"cutting board",
+"chopping block"
+],
+"source": "lvis"
+},
+{
+"key": "chopstick",
+"spoken": "chopstick",
+"names": [
+"chopstick"
+],
+"source": "lvis"
+},
+{
+"key": "Christmas_tree",
+"spoken": "Christmas tree",
+"names": [
+"Christmas tree"
+],
+"source": "lvis"
+},
+{
+"key": "slide",
+"spoken": "slide",
+"names": [
+"slide"
+],
+"source": "lvis"
+},
+{
+"key": "cider",
+"spoken": "cider",
+"names": [
+"cider",
+"cyder"
+],
+"source": "lvis"
+},
+{
+"key": "cigar_box",
+"spoken": "cigar box",
+"names": [
+"cigar box"
+],
+"source": "lvis"
+},
+{
+"key": "cigarette",
+"spoken": "cigarette",
+"names": [
+"cigarette"
+],
+"source": "lvis"
+},
+{
+"key": "cigarette_case",
+"spoken": "cigarette case",
+"names": [
+"cigarette case",
+"cigarette pack"
+],
+"source": "lvis"
+},
+{
+"key": "cistern",
+"spoken": "cistern",
+"names": [
+"cistern",
+"water tank"
+],
+"source": "lvis"
+},
+{
+"key": "clarinet",
+"spoken": "clarinet",
+"names": [
+"clarinet"
+],
+"source": "lvis"
+},
+{
+"key": "clasp",
+"spoken": "clasp",
+"names": [
+"clasp"
+],
+"source": "lvis"
+},
+{
+"key": "cleansing_agent",
+"spoken": "cleaner",
+"names": [
+"cleansing agent",
+"cleanser",
+"cleaner"
+],
+"source": "lvis"
+},
+{
+"key": "cleat_(for_securing_rope)",
+"spoken": "cleat",
+"names": [
+"cleat"
+],
+"source": "lvis"
+},
+{
+"key": "clementine",
+"spoken": "clementine",
+"names": [
+"clementine"
+],
+"source": "lvis"
+},
+{
+"key": "clip",
+"spoken": "clip",
+"names": [
+"clip"
+],
+"source": "lvis"
+},
+{
+"key": "clipboard",
+"spoken": "clipboard",
+"names": [
+"clipboard"
+],
+"source": "lvis"
+},
+{
+"key": "clippers_(for_plants)",
+"spoken": "clippers",
+"names": [
+"clippers"
+],
+"source": "lvis"
+},
+{
+"key": "cloak",
+"spoken": "cloak",
+"names": [
+"cloak"
+],
+"source": "lvis"
+},
+{
+"key": "clock",
+"spoken": "clock",
+"names": [
+"clock",
+"timepiece",
+"timekeeper"
+],
+"source": "lvis"
+},
+{
+"key": "clock_tower",
+"spoken": "clock tower",
+"names": [
+"clock tower"
+],
+"source": "lvis"
+},
+{
+"key": "clothes_hamper",
+"spoken": "clothes hamper",
+"names": [
+"clothes hamper",
+"laundry basket",
+"clothes basket"
+],
+"source": "lvis"
+},
+{
+"key": "clothespin",
+"spoken": "clothespin",
+"names": [
+"clothespin",
+"clothes peg"
+],
+"source": "lvis"
+},
+{
+"key": "clutch_bag",
+"spoken": "clutch bag",
+"names": [
+"clutch bag"
+],
+"source": "lvis"
+},
+{
+"key": "coaster",
+"spoken": "coaster",
+"names": [
+"coaster"
+],
+"source": "lvis"
+},
+{
+"key": "coat",
+"spoken": "coat",
+"names": [
+"coat"
+],
+"source": "lvis"
+},
+{
+"key": "coat_hanger",
+"spoken": "coat hanger",
+"names": [
+"coat hanger",
+"clothes hanger",
+"dress hanger"
+],
+"source": "lvis"
+},
+{
+"key": "coatrack",
+"spoken": "hatrack",
+"names": [
+"coatrack",
+"hatrack"
+],
+"source": "lvis"
+},
+{
+"key": "cock",
+"spoken": "cock",
+"names": [
+"cock",
+"rooster"
+],
+"source": "lvis"
+},
+{
+"key": "cockroach",
+"spoken": "cockroach",
+"names": [
+"cockroach"
+],
+"source": "lvis"
+},
+{
+"key": "cocoa_(beverage)",
+"spoken": "drinking chocolate",
+"names": [
+"drinking chocolate"
+],
+"source": "lvis"
+},
+{
+"key": "coconut",
+"spoken": "coconut",
+"names": [
+"coconut",
+"cocoanut"
+],
+"source": "lvis"
+},
+{
+"key": "coffee_maker",
+"spoken": "coffee maker",
+"names": [
+"coffee maker",
+"coffee machine"
+],
+"source": "lvis"
+},
+{
+"key": "coffee_table",
+"spoken": "coffee table",
+"names": [
+"coffee table",
+"cocktail table"
+],
+"source": "lvis"
+},
+{
+"key": "coffeepot",
+"spoken": "coffeepot",
+"names": [
+"coffeepot"
+],
+"source": "lvis"
+},
+{
+"key": "coil",
+"spoken": "coil",
+"names": [
+"coil"
+],
+"source": "lvis"
+},
+{
+"key": "coin",
+"spoken": "coin",
+"names": [
+"coin"
+],
+"source": "lvis"
+},
+{
+"key": "colander",
+"spoken": "colander",
+"names": [
+"colander",
+"cullender"
+],
+"source": "lvis"
+},
+{
+"key": "coleslaw",
+"spoken": "slaw",
+"names": [
+"coleslaw",
+"slaw"
+],
+"source": "lvis"
+},
+{
+"key": "coloring_material",
+"spoken": "coloring material",
+"names": [
+"coloring material",
+"colouring material"
+],
+"source": "lvis"
+},
+{
+"key": "combination_lock",
+"spoken": "combination lock",
+"names": [
+"combination lock"
+],
+"source": "lvis"
+},
+{
+"key": "pacifier",
+"spoken": "pacifier",
+"names": [
+"pacifier",
+"teething ring"
+],
+"source": "lvis"
+},
+{
+"key": "comic_book",
+"spoken": "comic book",
+"names": [
+"comic book"
+],
+"source": "lvis"
+},
+{
+"key": "compass",
+"spoken": "compass",
+"names": [
+"compass"
+],
+"source": "lvis"
+},
+{
+"key": "computer_keyboard",
+"spoken": "computer keyboard",
+"names": [
+"computer keyboard"
+],
+"source": "lvis"
+},
+{
+"key": "condiment",
+"spoken": "condiment",
+"names": [
+"condiment"
+],
+"source": "lvis"
+},
+{
+"key": "cone",
+"spoken": "cone",
+"names": [
+"cone",
+"traffic cone"
+],
+"source": "lvis"
+},
+{
+"key": "control",
+"spoken": "control",
+"names": [
+"control",
+"controller"
+],
+"source": "lvis"
+},
+{
+"key": "convertible_(automobile)",
+"spoken": "convertible",
+"names": [
+"convertible"
+],
+"source": "lvis"
+},
+{
+"key": "sofa_bed",
+"spoken": "sofa bed",
+"names": [
+"sofa bed"
+],
+"source": "lvis"
+},
+{
+"key": "cooker",
+"spoken": "cooker",
+"names": [
+"cooker"
+],
+"source": "lvis"
+},
+{
+"key": "cookie",
+"spoken": "cooky",
+"names": [
+"cookie",
+"cooky"
+],
+"source": "lvis"
+},
+{
+"key": "cooking_utensil",
+"spoken": "cooking utensil",
+"names": [
+"cooking utensil"
+],
+"source": "lvis"
+},
+{
+"key": "cooler_(for_food)",
+"spoken": "ice chest",
+"names": [
+"ice chest"
+],
+"source": "lvis"
+},
+{
+"key": "cork_(bottle_plug)",
+"spoken": "bottle cork",
+"names": [
+"bottle cork"
+],
+"source": "lvis"
+},
+{
+"key": "corkboard",
+"spoken": "corkboard",
+"names": [
+"corkboard"
+],
+"source": "lvis"
+},
+{
+"key": "corkscrew",
+"spoken": "corkscrew",
+"names": [
+"corkscrew",
+"bottle screw"
+],
+"source": "lvis"
+},
+{
+"key": "edible_corn",
+"spoken": "corn",
+"names": [
+"edible corn",
+"corn",
+"maize"
+],
+"source": "lvis"
+},
+{
+"key": "cornbread",
+"spoken": "cornbread",
+"names": [
+"cornbread"
+],
+"source": "lvis"
+},
+{
+"key": "cornet",
+"spoken": "horn",
+"names": [
+"cornet",
+"horn",
+"trumpet"
+],
+"source": "lvis"
+},
+{
+"key": "cornice",
+"spoken": "pelmet",
+"names": [
+"cornice",
+"valance",
+"valance board"
+],
+"source": "lvis"
+},
+{
+"key": "cornmeal",
+"spoken": "cornmeal",
+"names": [
+"cornmeal"
+],
+"source": "lvis"
+},
+{
+"key": "corset",
+"spoken": "corset",
+"names": [
+"corset",
+"girdle"
+],
+"source": "lvis"
+},
+{
+"key": "costume",
+"spoken": "costume",
+"names": [
+"costume"
+],
+"source": "lvis"
+},
+{
+"key": "cougar",
+"spoken": "puma",
+"names": [
+"cougar",
+"puma",
+"catamount"
+],
+"source": "lvis"
+},
+{
+"key": "coverall",
+"spoken": "coverall",
+"names": [
+"coverall"
+],
+"source": "lvis"
+},
+{
+"key": "cowbell",
+"spoken": "cowbell",
+"names": [
+"cowbell"
+],
+"source": "lvis"
+},
+{
+"key": "cowboy_hat",
+"spoken": "cowboy hat",
+"names": [
+"cowboy hat",
+"ten-gallon hat"
+],
+"source": "lvis"
+},
+{
+"key": "crab_(animal)",
+"spoken": "crab",
+"names": [
+"crab"
+],
+"source": "lvis"
+},
+{
+"key": "crabmeat",
+"spoken": "crabmeat",
+"names": [
+"crabmeat"
+],
+"source": "lvis"
+},
+{
+"key": "cracker",
+"spoken": "cracker",
+"names": [
+"cracker"
+],
+"source": "lvis"
+},
+{
+"key": "crape",
+"spoken": "crape",
+"names": [
+"crape",
+"crepe",
+"French pancake"
+],
+"source": "lvis"
+},
+{
+"key": "crate",
+"spoken": "crate",
+"names": [
+"crate"
+],
+"source": "lvis"
+},
+{
+"key": "crayon",
+"spoken": "crayon",
+"names": [
+"crayon",
+"wax crayon"
+],
+"source": "lvis"
+},
+{
+"key": "cream_pitcher",
+"spoken": "cream pitcher",
+"names": [
+"cream pitcher"
+],
+"source": "lvis"
+},
+{
+"key": "crescent_roll",
+"spoken": "croissant",
+"names": [
+"crescent roll",
+"croissant"
+],
+"source": "lvis"
+},
+{
+"key": "crib",
+"spoken": "cot",
+"names": [
+"crib",
+"cot"
+],
+"source": "lvis"
+},
+{
+"key": "crock_pot",
+"spoken": "crock pot",
+"names": [
+"crock pot",
+"earthenware jar"
+],
+"source": "lvis"
+},
+{
+"key": "crossbar",
+"spoken": "crossbar",
+"names": [
+"crossbar"
+],
+"source": "lvis"
+},
+{
+"key": "crouton",
+"spoken": "crouton",
+"names": [
+"crouton"
+],
+"source": "lvis"
+},
+{
+"key": "crow",
+"spoken": "crow",
+"names": [
+"crow"
+],
+"source": "lvis"
+},
+{
+"key": "crowbar",
+"spoken": "crowbar",
+"names": [
+"crowbar",
+"wrecking bar",
+"pry bar"
+],
+"source": "lvis"
+},
+{
+"key": "crown",
+"spoken": "crown",
+"names": [
+"crown"
+],
+"source": "lvis"
+},
+{
+"key": "crucifix",
+"spoken": "crucifix",
+"names": [
+"crucifix"
+],
+"source": "lvis"
+},
+{
+"key": "cruise_ship",
+"spoken": "cruise ship",
+"names": [
+"cruise ship",
+"cruise liner"
+],
+"source": "lvis"
+},
+{
+"key": "police_cruiser",
+"spoken": "squad car",
+"names": [
+"police cruiser",
+"patrol car",
+"police car"
+],
+"source": "lvis"
+},
+{
+"key": "crumb",
+"spoken": "crumb",
+"names": [
+"crumb"
+],
+"source": "lvis"
+},
+{
+"key": "crutch",
+"spoken": "crutch",
+"names": [
+"crutch"
+],
+"source": "lvis"
+},
+{
+"key": "cub_(animal)",
+"spoken": "cub",
+"names": [
+"cub"
+],
+"source": "lvis"
+},
+{
+"key": "cube",
+"spoken": "cube",
+"names": [
+"cube",
+"square block"
+],
+"source": "lvis"
+},
+{
+"key": "cucumber",
+"spoken": "cuke",
+"names": [
+"cucumber",
+"cuke"
+],
+"source": "lvis"
+},
+{
+"key": "cufflink",
+"spoken": "cufflink",
+"names": [
+"cufflink"
+],
+"source": "lvis"
+},
+{
+"key": "cup",
+"spoken": "cup",
+"names": [
+"cup"
+],
+"source": "lvis"
+},
+{
+"key": "trophy_cup",
+"spoken": "trophy cup",
+"names": [
+"trophy cup"
+],
+"source": "lvis"
+},
+{
+"key": "cupboard",
+"spoken": "closet",
+"names": [
+"cupboard",
+"closet"
+],
+"source": "lvis"
+},
+{
+"key": "cupcake",
+"spoken": "cupcake",
+"names": [
+"cupcake"
+],
+"source": "lvis"
+},
+{
+"key": "hair_curler",
+"spoken": "hair curler",
+"names": [
+"hair curler",
+"hair roller",
+"hair crimper"
+],
+"source": "lvis"
+},
+{
+"key": "curling_iron",
+"spoken": "curling iron",
+"names": [
+"curling iron"
+],
+"source": "lvis"
+},
+{
+"key": "curtain",
+"spoken": "curtain",
+"names": [
+"curtain",
+"drapery"
+],
+"source": "lvis"
+},
+{
+"key": "cushion",
+"spoken": "cushion",
+"names": [
+"cushion"
+],
+"source": "lvis"
+},
+{
+"key": "cylinder",
+"spoken": "cylinder",
+"names": [
+"cylinder"
+],
+"source": "lvis"
+},
+{
+"key": "cymbal",
+"spoken": "cymbal",
+"names": [
+"cymbal"
+],
+"source": "lvis"
+},
+{
+"key": "dagger",
+"spoken": "dagger",
+"names": [
+"dagger"
+],
+"source": "lvis"
+},
+{
+"key": "dalmatian",
+"spoken": "dalmatian",
+"names": [
+"dalmatian"
+],
+"source": "lvis"
+},
+{
+"key": "dartboard",
+"spoken": "dartboard",
+"names": [
+"dartboard"
+],
+"source": "lvis"
+},
+{
+"key": "date_(fruit)",
+"spoken": "date",
+"names": [
+"date"
+],
+"source": "lvis"
+},
+{
+"key": "deck_chair",
+"spoken": "deck chair",
+"names": [
+"deck chair",
+"beach chair"
+],
+"source": "lvis"
+},
+{
+"key": "deer",
+"spoken": "deer",
+"names": [
+"deer",
+"cervid"
+],
+"source": "lvis"
+},
+{
+"key": "dental_floss",
+"spoken": "floss",
+"names": [
+"dental floss",
+"floss"
+],
+"source": "lvis"
+},
+{
+"key": "desk",
+"spoken": "desk",
+"names": [
+"desk"
+],
+"source": "lvis"
+},
+{
+"key": "detergent",
+"spoken": "detergent",
+"names": [
+"detergent"
+],
+"source": "lvis"
+},
+{
+"key": "diaper",
+"spoken": "diaper",
+"names": [
+"diaper"
+],
+"source": "lvis"
+},
+{
+"key": "diary",
+"spoken": "diary",
+"names": [
+"diary",
+"journal"
+],
+"source": "lvis"
+},
+{
+"key": "die",
+"spoken": "die",
+"names": [
+"die",
+"dice"
+],
+"source": "lvis"
+},
+{
+"key": "dinghy",
+"spoken": "dory",
+"names": [
+"dinghy",
+"dory",
+"rowboat"
+],
+"source": "lvis"
+},
+{
+"key": "dining_table",
+"spoken": "dining table",
+"names": [
+"dining table"
+],
+"source": "lvis"
+},
+{
+"key": "tux",
+"spoken": "tux",
+"names": [
+"tux",
+"tuxedo"
+],
+"source": "lvis"
+},
+{
+"key": "dish",
+"spoken": "dish",
+"names": [
+"dish"
+],
+"source": "lvis"
+},
+{
+"key": "dish_antenna",
+"spoken": "dish antenna",
+"names": [
+"dish antenna"
+],
+"source": "lvis"
+},
+{
+"key": "dishrag",
+"spoken": "dishrag",
+"names": [
+"dishrag",
+"dishcloth"
+],
+"source": "lvis"
+},
+{
+"key": "dishtowel",
+"spoken": "dishtowel",
+"names": [
+"dishtowel",
+"tea towel"
+],
+"source": "lvis"
+},
+{
+"key": "dishwasher",
+"spoken": "dishwasher",
+"names": [
+"dishwasher",
+"dishwashing machine"
+],
+"source": "lvis"
+},
+{
+"key": "dishwasher_detergent",
+"spoken": "dishsoap",
+"names": [
+"dishwasher detergent",
+"dishwashing detergent",
+"dishwashing liquid"
+],
+"source": "lvis"
+},
+{
+"key": "dispenser",
+"spoken": "dispenser",
+"names": [
+"dispenser"
+],
+"source": "lvis"
+},
+{
+"key": "diving_board",
+"spoken": "diving board",
+"names": [
+"diving board"
+],
+"source": "lvis"
+},
+{
+"key": "Dixie_cup",
+"spoken": "Dixie cup",
+"names": [
+"Dixie cup",
+"paper cup"
+],
+"source": "lvis"
+},
+{
+"key": "dog",
+"spoken": "dog",
+"names": [
+"dog"
+],
+"source": "lvis"
+},
+{
+"key": "dog_collar",
+"spoken": "dog collar",
+"names": [
+"dog collar"
+],
+"source": "lvis"
+},
+{
+"key": "doll",
+"spoken": "doll",
+"names": [
+"doll"
+],
+"source": "lvis"
+},
+{
+"key": "dollar",
+"spoken": "dollar",
+"names": [
+"dollar",
+"dollar bill",
+"one dollar bill"
+],
+"source": "lvis"
+},
+{
+"key": "dollhouse",
+"spoken": "dollhouse",
+"names": [
+"dollhouse",
+"doll's house"
+],
+"source": "lvis"
+},
+{
+"key": "dolphin",
+"spoken": "dolphin",
+"names": [
+"dolphin"
+],
+"source": "lvis"
+},
+{
+"key": "domestic_ass",
+"spoken": "donkey",
+"names": [
+"domestic ass",
+"donkey"
+],
+"source": "lvis"
+},
+{
+"key": "doorknob",
+"spoken": "doorknob",
+"names": [
+"doorknob",
+"doorhandle"
+],
+"source": "lvis"
+},
+{
+"key": "doormat",
+"spoken": "doormat",
+"names": [
+"doormat",
+"welcome mat"
+],
+"source": "lvis"
+},
+{
+"key": "doughnut",
+"spoken": "donut",
+"names": [
+"doughnut",
+"donut"
+],
+"source": "lvis"
+},
+{
+"key": "dove",
+"spoken": "dove",
+"names": [
+"dove"
+],
+"source": "lvis"
+},
+{
+"key": "dragonfly",
+"spoken": "dragonfly",
+"names": [
+"dragonfly"
+],
+"source": "lvis"
+},
+{
+"key": "drawer",
+"spoken": "drawer",
+"names": [
+"drawer"
+],
+"source": "lvis"
+},
+{
+"key": "underdrawers",
+"spoken": "boxers",
+"names": [
+"underdrawers",
+"boxers",
+"boxershorts"
+],
+"source": "lvis"
+},
+{
+"key": "dress",
+"spoken": "dress",
+"names": [
+"dress",
+"frock"
+],
+"source": "lvis"
+},
+{
+"key": "dress_hat",
+"spoken": "top hat",
+"names": [
+"dress hat",
+"high hat",
+"opera hat"
+],
+"source": "lvis"
+},
+{
+"key": "dress_suit",
+"spoken": "dress suit",
+"names": [
+"dress suit"
+],
+"source": "lvis"
+},
+{
+"key": "dresser",
+"spoken": "dresser",
+"names": [
+"dresser"
+],
+"source": "lvis"
+},
+{
+"key": "drill",
+"spoken": "drill",
+"names": [
+"drill"
+],
+"source": "lvis"
+},
+{
+"key": "drone",
+"spoken": "drone",
+"names": [
+"drone"
+],
+"source": "lvis"
+},
+{
+"key": "dropper",
+"spoken": "dropper",
+"names": [
+"dropper",
+"eye dropper"
+],
+"source": "lvis"
+},
+{
+"key": "drum_(musical_instrument)",
+"spoken": "drum",
+"names": [
+"drum"
+],
+"source": "lvis"
+},
+{
+"key": "drumstick",
+"spoken": "drumstick",
+"names": [
+"drumstick"
+],
+"source": "lvis"
+},
+{
+"key": "duck",
+"spoken": "duck",
+"names": [
+"duck"
+],
+"source": "lvis"
+},
+{
+"key": "duckling",
+"spoken": "duckling",
+"names": [
+"duckling"
+],
+"source": "lvis"
+},
+{
+"key": "duct_tape",
+"spoken": "duct tape",
+"names": [
+"duct tape"
+],
+"source": "lvis"
+},
+{
+"key": "duffel_bag",
+"spoken": "duffel",
+"names": [
+"duffel bag",
+"duffle bag",
+"duffel"
+],
+"source": "lvis"
+},
+{
+"key": "dumbbell",
+"spoken": "dumbbell",
+"names": [
+"dumbbell"
+],
+"source": "lvis"
+},
+{
+"key": "dumpster",
+"spoken": "dumpster",
+"names": [
+"dumpster"
+],
+"source": "lvis"
+},
+{
+"key": "dustpan",
+"spoken": "dustpan",
+"names": [
+"dustpan"
+],
+"source": "lvis"
+},
+{
+"key": "eagle",
+"spoken": "eagle",
+"names": [
+"eagle"
+],
+"source": "lvis"
+},
+{
+"key": "earphone",
+"spoken": "earphone",
+"names": [
+"earphone",
+"earpiece",
+"headphone"
+],
+"source": "lvis"
+},
+{
+"key": "earplug",
+"spoken": "earplug",
+"names": [
+"earplug"
+],
+"source": "lvis"
+},
+{
+"key": "earring",
+"spoken": "earring",
+"names": [
+"earring"
+],
+"source": "lvis"
+},
+{
+"key": "easel",
+"spoken": "easel",
+"names": [
+"easel"
+],
+"source": "lvis"
+},
+{
+"key": "eclair",
+"spoken": "eclair",
+"names": [
+"eclair"
+],
+"source": "lvis"
+},
+{
+"key": "eel",
+"spoken": "eel",
+"names": [
+"eel"
+],
+"source": "lvis"
+},
+{
+"key": "egg",
+"spoken": "egg",
+"names": [
+"egg",
+"eggs"
+],
+"source": "lvis"
+},
+{
+"key": "egg_roll",
+"spoken": "egg roll",
+"names": [
+"egg roll",
+"spring roll"
+],
+"source": "lvis"
+},
+{
+"key": "egg_yolk",
+"spoken": "egg yolk",
+"names": [
+"egg yolk"
+],
+"source": "lvis"
+},
+{
+"key": "eggbeater",
+"spoken": "eggwhisk",
+"names": [
+"eggbeater",
+"eggwhisk"
+],
+"source": "lvis"
+},
+{
+"key": "eggplant",
+"spoken": "eggplant",
+"names": [
+"eggplant",
+"aubergine"
+],
+"source": "lvis"
+},
+{
+"key": "electric_chair",
+"spoken": "electric chair",
+"names": [
+"electric chair"
+],
+"source": "lvis"
+},
+{
+"key": "refrigerator",
+"spoken": "refrigerator",
+"names": [
+"refrigerator"
+],
+"source": "lvis"
+},
+{
+"key": "elephant",
+"spoken": "elephant",
+"names": [
+"elephant"
+],
+"source": "lvis"
+},
+{
+"key": "elk",
+"spoken": "elk",
+"names": [
+"elk",
+"moose"
+],
+"source": "lvis"
+},
+{
+"key": "envelope",
+"spoken": "envelope",
+"names": [
+"envelope"
+],
+"source": "lvis"
+},
+{
+"key": "eraser",
+"spoken": "eraser",
+"names": [
+"eraser"
+],
+"source": "lvis"
+},
+{
+"key": "escargot",
+"spoken": "escargot",
+"names": [
+"escargot"
+],
+"source": "lvis"
+},
+{
+"key": "eyepatch",
+"spoken": "eyepatch",
+"names": [
+"eyepatch"
+],
+"source": "lvis"
+},
+{
+"key": "falcon",
+"spoken": "falcon",
+"names": [
+"falcon"
+],
+"source": "lvis"
+},
+{
+"key": "fan",
+"spoken": "fan",
+"names": [
+"fan"
+],
+"source": "lvis"
+},
+{
+"key": "faucet",
+"spoken": "tap",
+"names": [
+"faucet",
+"spigot",
+"tap"
+],
+"source": "lvis"
+},
+{
+"key": "fedora",
+"spoken": "fedora",
+"names": [
+"fedora"
+],
+"source": "lvis"
+},
+{
+"key": "ferret",
+"spoken": "ferret",
+"names": [
+"ferret"
+],
+"source": "lvis"
+},
+{
+"key": "Ferris_wheel",
+"spoken": "Ferris wheel",
+"names": [
+"Ferris wheel"
+],
+"source": "lvis"
+},
+{
+"key": "ferry",
+"spoken": "ferry",
+"names": [
+"ferry",
+"ferryboat"
+],
+"source": "lvis"
+},
+{
+"key": "fig_(fruit)",
+"spoken": "fig",
+"names": [
+"fig"
+],
+"source": "lvis"
+},
+{
+"key": "fighter_jet",
+"spoken": "fighter jet",
+"names": [
+"fighter jet",
+"fighter aircraft",
+"attack aircraft"
+],
+"source": "lvis"
+},
+{
+"key": "figurine",
+"spoken": "figurine",
+"names": [
+"figurine"
+],
+"source": "lvis"
+},
+{
+"key": "file_cabinet",
+"spoken": "file cabinet",
+"names": [
+"file cabinet",
+"filing cabinet"
+],
+"source": "lvis"
+},
+{
+"key": "file_(tool)",
+"spoken": "file",
+"names": [
+"file"
+],
+"source": "lvis"
+},
+{
+"key": "fire_alarm",
+"spoken": "fire alarm",
+"names": [
+"fire alarm",
+"smoke alarm"
+],
+"source": "lvis"
+},
+{
+"key": "fire_engine",
+"spoken": "fire truck",
+"names": [
+"fire engine",
+"fire truck"
+],
+"source": "lvis"
+},
+{
+"key": "fire_extinguisher",
+"spoken": "extinguisher",
+"names": [
+"fire extinguisher",
+"extinguisher"
+],
+"source": "lvis"
+},
+{
+"key": "fire_hose",
+"spoken": "fire hose",
+"names": [
+"fire hose"
+],
+"source": "lvis"
+},
+{
+"key": "fireplace",
+"spoken": "fireplace",
+"names": [
+"fireplace"
+],
+"source": "lvis"
+},
+{
+"key": "fireplug",
+"spoken": "hydrant",
+"names": [
+"fireplug",
+"fire hydrant",
+"hydrant"
+],
+"source": "lvis"
+},
+{
+"key": "first-aid_kit",
+"spoken": "first-aid kit",
+"names": [
+"first-aid kit"
+],
+"source": "lvis"
+},
+{
+"key": "fish",
+"spoken": "fish",
+"names": [
+"fish"
+],
+"source": "lvis"
+},
+{
+"key": "fish_(food)",
+"spoken": "fish",
+"names": [
+"fish"
+],
+"source": "lvis"
+},
+{
+"key": "fishbowl",
+"spoken": "fishbowl",
+"names": [
+"fishbowl",
+"goldfish bowl"
+],
+"source": "lvis"
+},
+{
+"key": "fishing_rod",
+"spoken": "fishing rod",
+"names": [
+"fishing rod",
+"fishing pole"
+],
+"source": "lvis"
+},
+{
+"key": "flag",
+"spoken": "flag",
+"names": [
+"flag"
+],
+"source": "lvis"
+},
+{
+"key": "flagpole",
+"spoken": "flagpole",
+"names": [
+"flagpole",
+"flagstaff"
+],
+"source": "lvis"
+},
+{
+"key": "flamingo",
+"spoken": "flamingo",
+"names": [
+"flamingo"
+],
+"source": "lvis"
+},
+{
+"key": "flannel",
+"spoken": "flannel",
+"names": [
+"flannel"
+],
+"source": "lvis"
+},
+{
+"key": "flap",
+"spoken": "flap",
+"names": [
+"flap"
+],
+"source": "lvis"
+},
+{
+"key": "flash",
+"spoken": "flash",
+"names": [
+"flash",
+"flashbulb"
+],
+"source": "lvis"
+},
+{
+"key": "flashlight",
+"spoken": "torch",
+"names": [
+"flashlight",
+"torch"
+],
+"source": "lvis"
+},
+{
+"key": "fleece",
+"spoken": "fleece",
+"names": [
+"fleece"
+],
+"source": "lvis"
+},
+{
+"key": "flip-flop_(sandal)",
+"spoken": "flip-flop",
+"names": [
+"flip-flop"
+],
+"source": "lvis"
+},
+{
+"key": "flipper_(footwear)",
+"spoken": "flipper",
+"names": [
+"flipper"
+],
+"source": "lvis"
+},
+{
+"key": "flower_arrangement",
+"spoken": "flower arrangement",
+"names": [
+"flower arrangement",
+"floral arrangement"
+],
+"source": "lvis"
+},
+{
+"key": "flute_glass",
+"spoken": "flute glass",
+"names": [
+"flute glass",
+"champagne flute"
+],
+"source": "lvis"
+},
+{
+"key": "foal",
+"spoken": "foal",
+"names": [
+"foal"
+],
+"source": "lvis"
+},
+{
+"key": "folding_chair",
+"spoken": "folding chair",
+"names": [
+"folding chair"
+],
+"source": "lvis"
+},
+{
+"key": "food_processor",
+"spoken": "food processor",
+"names": [
+"food processor"
+],
+"source": "lvis"
+},
+{
+"key": "football_(American)",
+"spoken": "football",
+"names": [
+"football"
+],
+"source": "lvis"
+},
+{
+"key": "football_helmet",
+"spoken": "football helmet",
+"names": [
+"football helmet"
+],
+"source": "lvis"
+},
+{
+"key": "footstool",
+"spoken": "footrest",
+"names": [
+"footstool",
+"footrest"
+],
+"source": "lvis"
+},
+{
+"key": "fork",
+"spoken": "fork",
+"names": [
+"fork"
+],
+"source": "lvis"
+},
+{
+"key": "forklift",
+"spoken": "forklift",
+"names": [
+"forklift"
+],
+"source": "lvis"
+},
+{
+"key": "freight_car",
+"spoken": "freight car",
+"names": [
+"freight car"
+],
+"source": "lvis"
+},
+{
+"key": "French_toast",
+"spoken": "French toast",
+"names": [
+"French toast"
+],
+"source": "lvis"
+},
+{
+"key": "freshener",
+"spoken": "freshener",
+"names": [
+"freshener",
+"air freshener"
+],
+"source": "lvis"
+},
+{
+"key": "frisbee",
+"spoken": "frisbee",
+"names": [
+"frisbee"
+],
+"source": "lvis"
+},
+{
+"key": "frog",
+"spoken": "frog",
+"names": [
+"frog",
+"toad",
+"toad frog"
+],
+"source": "lvis"
+},
+{
+"key": "fruit_juice",
+"spoken": "fruit juice",
+"names": [
+"fruit juice"
+],
+"source": "lvis"
+},
+{
+"key": "frying_pan",
+"spoken": "frypan",
+"names": [
+"frying pan",
+"frypan",
+"skillet"
+],
+"source": "lvis"
+},
+{
+"key": "fudge",
+"spoken": "fudge",
+"names": [
+"fudge"
+],
+"source": "lvis"
+},
+{
+"key": "funnel",
+"spoken": "funnel",
+"names": [
+"funnel"
+],
+"source": "lvis"
+},
+{
+"key": "futon",
+"spoken": "futon",
+"names": [
+"futon"
+],
+"source": "lvis"
+},
+{
+"key": "gag",
+"spoken": "gag",
+"names": [
+"gag",
+"muzzle"
+],
+"source": "lvis"
+},
+{
+"key": "garbage",
+"spoken": "garbage",
+"names": [
+"garbage"
+],
+"source": "lvis"
+},
+{
+"key": "garbage_truck",
+"spoken": "garbage truck",
+"names": [
+"garbage truck"
+],
+"source": "lvis"
+},
+{
+"key": "garden_hose",
+"spoken": "garden hose",
+"names": [
+"garden hose"
+],
+"source": "lvis"
+},
+{
+"key": "gargle",
+"spoken": "gargle",
+"names": [
+"gargle",
+"mouthwash"
+],
+"source": "lvis"
+},
+{
+"key": "gargoyle",
+"spoken": "gargoyle",
+"names": [
+"gargoyle"
+],
+"source": "lvis"
+},
+{
+"key": "garlic",
+"spoken": "ail",
+"names": [
+"garlic",
+"ail"
+],
+"source": "lvis"
+},
+{
+"key": "gasmask",
+"spoken": "gasmask",
+"names": [
+"gasmask",
+"respirator",
+"gas helmet"
+],
+"source": "lvis"
+},
+{
+"key": "gazelle",
+"spoken": "gazelle",
+"names": [
+"gazelle"
+],
+"source": "lvis"
+},
+{
+"key": "gelatin",
+"spoken": "jelly",
+"names": [
+"gelatin",
+"jelly"
+],
+"source": "lvis"
+},
+{
+"key": "gemstone",
+"spoken": "gemstone",
+"names": [
+"gemstone"
+],
+"source": "lvis"
+},
+{
+"key": "generator",
+"spoken": "generator",
+"names": [
+"generator"
+],
+"source": "lvis"
+},
+{
+"key": "giant_panda",
+"spoken": "panda",
+"names": [
+"giant panda",
+"panda",
+"panda bear"
+],
+"source": "lvis"
+},
+{
+"key": "gift_wrap",
+"spoken": "gift wrap",
+"names": [
+"gift wrap"
+],
+"source": "lvis"
+},
+{
+"key": "ginger",
+"spoken": "ginger",
+"names": [
+"ginger",
+"gingerroot"
+],
+"source": "lvis"
+},
+{
+"key": "giraffe",
+"spoken": "giraffe",
+"names": [
+"giraffe"
+],
+"source": "lvis"
+},
+{
+"key": "cincture",
+"spoken": "sash",
+"names": [
+"cincture",
+"sash",
+"waistband"
+],
+"source": "lvis"
+},
+{
+"key": "glass_(drink_container)",
+"spoken": "drinking glass",
+"names": [
+"drinking glass"
+],
+"source": "lvis"
+},
+{
+"key": "globe",
+"spoken": "globe",
+"names": [
+"globe"
+],
+"source": "lvis"
+},
+{
+"key": "glove",
+"spoken": "glove",
+"names": [
+"glove"
+],
+"source": "lvis"
+},
+{
+"key": "goat",
+"spoken": "goat",
+"names": [
+"goat"
+],
+"source": "lvis"
+},
+{
+"key": "goggles",
+"spoken": "goggles",
+"names": [
+"goggles"
+],
+"source": "lvis"
+},
+{
+"key": "goldfish",
+"spoken": "goldfish",
+"names": [
+"goldfish"
+],
+"source": "lvis"
+},
+{
+"key": "golf_club",
+"spoken": "golf-club",
+"names": [
+"golf club",
+"golf-club"
+],
+"source": "lvis"
+},
+{
+"key": "golfcart",
+"spoken": "golfcart",
+"names": [
+"golfcart"
+],
+"source": "lvis"
+},
+{
+"key": "gondola_(boat)",
+"spoken": "gondola",
+"names": [
+"gondola"
+],
+"source": "lvis"
+},
+{
+"key": "goose",
+"spoken": "goose",
+"names": [
+"goose"
+],
+"source": "lvis"
+},
+{
+"key": "gorilla",
+"spoken": "gorilla",
+"names": [
+"gorilla"
+],
+"source": "lvis"
+},
+{
+"key": "gourd",
+"spoken": "gourd",
+"names": [
+"gourd"
+],
+"source": "lvis"
+},
+{
+"key": "grape",
+"spoken": "grape",
+"names": [
+"grape"
+],
+"source": "lvis"
+},
+{
+"key": "grater",
+"spoken": "grater",
+"names": [
+"grater"
+],
+"source": "lvis"
+},
+{
+"key": "gravestone",
+"spoken": "headstone",
+"names": [
+"gravestone",
+"headstone",
+"tombstone"
+],
+"source": "lvis"
+},
+{
+"key": "gravy_boat",
+"spoken": "gravy boat",
+"names": [
+"gravy boat",
+"gravy holder"
+],
+"source": "lvis"
+},
+{
+"key": "green_bean",
+"spoken": "green bean",
+"names": [
+"green bean"
+],
+"source": "lvis"
+},
+{
+"key": "green_onion",
+"spoken": "scallion",
+"names": [
+"green onion",
+"spring onion",
+"scallion"
+],
+"source": "lvis"
+},
+{
+"key": "griddle",
+"spoken": "griddle",
+"names": [
+"griddle"
+],
+"source": "lvis"
+},
+{
+"key": "grill",
+"spoken": "grill",
+"names": [
+"grill",
+"grille",
+"grillwork"
+],
+"source": "lvis"
+},
+{
+"key": "grits",
+"spoken": "grits",
+"names": [
+"grits",
+"hominy grits"
+],
+"source": "lvis"
+},
+{
+"key": "grizzly",
+"spoken": "grizzly",
+"names": [
+"grizzly",
+"grizzly bear"
+],
+"source": "lvis"
+},
+{
+"key": "grocery_bag",
+"spoken": "grocery bag",
+"names": [
+"grocery bag"
+],
+"source": "lvis"
+},
+{
+"key": "guitar",
+"spoken": "guitar",
+"names": [
+"guitar"
+],
+"source": "lvis"
+},
+{
+"key": "gull",
+"spoken": "gull",
+"names": [
+"gull",
+"seagull"
+],
+"source": "lvis"
+},
+{
+"key": "gun",
+"spoken": "gun",
+"names": [
+"gun"
+],
+"source": "lvis"
+},
+{
+"key": "hairbrush",
+"spoken": "hairbrush",
+"names": [
+"hairbrush"
+],
+"source": "lvis"
+},
+{
+"key": "hairnet",
+"spoken": "hairnet",
+"names": [
+"hairnet"
+],
+"source": "lvis"
+},
+{
+"key": "hairpin",
+"spoken": "hairpin",
+"names": [
+"hairpin"
+],
+"source": "lvis"
+},
+{
+"key": "halter_top",
+"spoken": "halter top",
+"names": [
+"halter top"
+],
+"source": "lvis"
+},
+{
+"key": "ham",
+"spoken": "ham",
+"names": [
+"ham",
+"jambon",
+"gammon"
+],
+"source": "lvis"
+},
+{
+"key": "hamburger",
+"spoken": "burger",
+"names": [
+"hamburger",
+"beefburger",
+"burger"
+],
+"source": "lvis"
+},
+{
+"key": "hammer",
+"spoken": "hammer",
+"names": [
+"hammer"
+],
+"source": "lvis"
+},
+{
+"key": "hammock",
+"spoken": "hammock",
+"names": [
+"hammock"
+],
+"source": "lvis"
+},
+{
+"key": "hamper",
+"spoken": "hamper",
+"names": [
+"hamper"
+],
+"source": "lvis"
+},
+{
+"key": "hamster",
+"spoken": "hamster",
+"names": [
+"hamster"
+],
+"source": "lvis"
+},
+{
+"key": "hair_dryer",
+"spoken": "hair dryer",
+"names": [
+"hair dryer"
+],
+"source": "lvis"
+},
+{
+"key": "hand_glass",
+"spoken": "hand glass",
+"names": [
+"hand glass",
+"hand mirror"
+],
+"source": "lvis"
+},
+{
+"key": "hand_towel",
+"spoken": "hand towel",
+"names": [
+"hand towel",
+"face towel"
+],
+"source": "lvis"
+},
+{
+"key": "handcart",
+"spoken": "handcart",
+"names": [
+"handcart",
+"pushcart",
+"hand truck"
+],
+"source": "lvis"
+},
+{
+"key": "handcuff",
+"spoken": "handcuff",
+"names": [
+"handcuff"
+],
+"source": "lvis"
+},
+{
+"key": "handkerchief",
+"spoken": "handkerchief",
+"names": [
+"handkerchief"
+],
+"source": "lvis"
+},
+{
+"key": "handle",
+"spoken": "grip",
+"names": [
+"handle",
+"grip",
+"handgrip"
+],
+"source": "lvis"
+},
+{
+"key": "handsaw",
+"spoken": "handsaw",
+"names": [
+"handsaw",
+"carpenter's saw"
+],
+"source": "lvis"
+},
+{
+"key": "hardback_book",
+"spoken": "hardback book",
+"names": [
+"hardback book",
+"hardcover book"
+],
+"source": "lvis"
+},
+{
+"key": "harmonium",
+"spoken": "harmonium",
+"names": [
+"harmonium"
+],
+"source": "lvis"
+},
+{
+"key": "hat",
+"spoken": "hat",
+"names": [
+"hat"
+],
+"source": "lvis"
+},
+{
+"key": "hatbox",
+"spoken": "hatbox",
+"names": [
+"hatbox"
+],
+"source": "lvis"
+},
+{
+"key": "veil",
+"spoken": "veil",
+"names": [
+"veil"
+],
+"source": "lvis"
+},
+{
+"key": "headband",
+"spoken": "headband",
+"names": [
+"headband"
+],
+"source": "lvis"
+},
+{
+"key": "headboard",
+"spoken": "headboard",
+"names": [
+"headboard"
+],
+"source": "lvis"
+},
+{
+"key": "headlight",
+"spoken": "headlamp",
+"names": [
+"headlight",
+"headlamp"
+],
+"source": "lvis"
+},
+{
+"key": "headscarf",
+"spoken": "headscarf",
+"names": [
+"headscarf"
+],
+"source": "lvis"
+},
+{
+"key": "headset",
+"spoken": "headset",
+"names": [
+"headset"
+],
+"source": "lvis"
+},
+{
+"key": "headstall_(for_horses)",
+"spoken": "headstall",
+"names": [
+"headstall"
+],
+"source": "lvis"
+},
+{
+"key": "heart",
+"spoken": "heart",
+"names": [
+"heart"
+],
+"source": "lvis"
+},
+{
+"key": "heater",
+"spoken": "heater",
+"names": [
+"heater",
+"warmer"
+],
+"source": "lvis"
+},
+{
+"key": "helicopter",
+"spoken": "helicopter",
+"names": [
+"helicopter"
+],
+"source": "lvis"
+},
+{
+"key": "helmet",
+"spoken": "helmet",
+"names": [
+"helmet"
+],
+"source": "lvis"
+},
+{
+"key": "heron",
+"spoken": "heron",
+"names": [
+"heron"
+],
+"source": "lvis"
+},
+{
+"key": "highchair",
+"spoken": "highchair",
+"names": [
+"highchair",
+"feeding chair"
+],
+"source": "lvis"
+},
+{
+"key": "hinge",
+"spoken": "hinge",
+"names": [
+"hinge"
+],
+"source": "lvis"
+},
+{
+"key": "hippopotamus",
+"spoken": "hippopotamus",
+"names": [
+"hippopotamus"
+],
+"source": "lvis"
+},
+{
+"key": "hockey_stick",
+"spoken": "hockey stick",
+"names": [
+"hockey stick"
+],
+"source": "lvis"
+},
+{
+"key": "hog",
+"spoken": "hog",
+"names": [
+"hog",
+"pig"
+],
+"source": "lvis"
+},
+{
+"key": "home_plate_(baseball)",
+"spoken": "home plate",
+"names": [
+"home plate"
+],
+"source": "lvis"
+},
+{
+"key": "honey",
+"spoken": "honey",
+"names": [
+"honey"
+],
+"source": "lvis"
+},
+{
+"key": "fume_hood",
+"spoken": "fume hood",
+"names": [
+"fume hood",
+"exhaust hood"
+],
+"source": "lvis"
+},
+{
+"key": "hook",
+"spoken": "hook",
+"names": [
+"hook"
+],
+"source": "lvis"
+},
+{
+"key": "hookah",
+"spoken": "hookah",
+"names": [
+"hookah",
+"narghile",
+"nargileh"
+],
+"source": "lvis"
+},
+{
+"key": "hornet",
+"spoken": "hornet",
+"names": [
+"hornet"
+],
+"source": "lvis"
+},
+{
+"key": "horse",
+"spoken": "horse",
+"names": [
+"horse"
+],
+"source": "lvis"
+},
+{
+"key": "hose",
+"spoken": "hose",
+"names": [
+"hose",
+"hosepipe"
+],
+"source": "lvis"
+},
+{
+"key": "hot-air_balloon",
+"spoken": "hot-air balloon",
+"names": [
+"hot-air balloon"
+],
+"source": "lvis"
+},
+{
+"key": "hotplate",
+"spoken": "hotplate",
+"names": [
+"hotplate"
+],
+"source": "lvis"
+},
+{
+"key": "hot_sauce",
+"spoken": "hot sauce",
+"names": [
+"hot sauce"
+],
+"source": "lvis"
+},
+{
+"key": "hourglass",
+"spoken": "hourglass",
+"names": [
+"hourglass"
+],
+"source": "lvis"
+},
+{
+"key": "houseboat",
+"spoken": "houseboat",
+"names": [
+"houseboat"
+],
+"source": "lvis"
+},
+{
+"key": "hummingbird",
+"spoken": "hummingbird",
+"names": [
+"hummingbird"
+],
+"source": "lvis"
+},
+{
+"key": "hummus",
+"spoken": "humus",
+"names": [
+"hummus",
+"humus",
+"hommos"
+],
+"source": "lvis"
+},
+{
+"key": "polar_bear",
+"spoken": "polar bear",
+"names": [
+"polar bear"
+],
+"source": "lvis"
+},
+{
+"key": "icecream",
+"spoken": "icecream",
+"names": [
+"icecream"
+],
+"source": "lvis"
+},
+{
+"key": "popsicle",
+"spoken": "popsicle",
+"names": [
+"popsicle"
+],
+"source": "lvis"
+},
+{
+"key": "ice_maker",
+"spoken": "ice maker",
+"names": [
+"ice maker"
+],
+"source": "lvis"
+},
+{
+"key": "ice_pack",
+"spoken": "ice bag",
+"names": [
+"ice pack",
+"ice bag"
+],
+"source": "lvis"
+},
+{
+"key": "ice_skate",
+"spoken": "ice skate",
+"names": [
+"ice skate"
+],
+"source": "lvis"
+},
+{
+"key": "igniter",
+"spoken": "igniter",
+"names": [
+"igniter",
+"ignitor",
+"lighter"
+],
+"source": "lvis"
+},
+{
+"key": "inhaler",
+"spoken": "inhaler",
+"names": [
+"inhaler",
+"inhalator"
+],
+"source": "lvis"
+},
+{
+"key": "iPod",
+"spoken": "iPod",
+"names": [
+"iPod"
+],
+"source": "lvis"
+},
+{
+"key": "iron_(for_clothing)",
+"spoken": "iron",
+"names": [
+"iron"
+],
+"source": "lvis"
+},
+{
+"key": "ironing_board",
+"spoken": "ironing board",
+"names": [
+"ironing board"
+],
+"source": "lvis"
+},
+{
+"key": "jacket",
+"spoken": "jacket",
+"names": [
+"jacket"
+],
+"source": "lvis"
+},
+{
+"key": "jam",
+"spoken": "jam",
+"names": [
+"jam"
+],
+"source": "lvis"
+},
+{
+"key": "jar",
+"spoken": "jar",
+"names": [
+"jar"
+],
+"source": "lvis"
+},
+{
+"key": "jean",
+"spoken": "jean",
+"names": [
+"jean",
+"blue jean",
+"denim"
+],
+"source": "lvis"
+},
+{
+"key": "jeep",
+"spoken": "jeep",
+"names": [
+"jeep",
+"landrover"
+],
+"source": "lvis"
+},
+{
+"key": "jelly_bean",
+"spoken": "jelly egg",
+"names": [
+"jelly bean",
+"jelly egg"
+],
+"source": "lvis"
+},
+{
+"key": "jersey",
+"spoken": "jersey",
+"names": [
+"jersey",
+"T-shirt",
+"tee shirt"
+],
+"source": "lvis"
+},
+{
+"key": "jet_plane",
+"spoken": "jet plane",
+"names": [
+"jet plane",
+"jet-propelled plane"
+],
+"source": "lvis"
+},
+{
+"key": "jewel",
+"spoken": "gem",
+"names": [
+"jewel",
+"gem",
+"precious stone"
+],
+"source": "lvis"
+},
+{
+"key": "jewelry",
+"spoken": "jewelry",
+"names": [
+"jewelry",
+"jewellery"
+],
+"source": "lvis"
+},
+{
+"key": "joystick",
+"spoken": "joystick",
+"names": [
+"joystick"
+],
+"source": "lvis"
+},
+{
+"key": "jumpsuit",
+"spoken": "jumpsuit",
+"names": [
+"jumpsuit"
+],
+"source": "lvis"
+},
+{
+"key": "kayak",
+"spoken": "kayak",
+"names": [
+"kayak"
+],
+"source": "lvis"
+},
+{
+"key": "keg",
+"spoken": "keg",
+"names": [
+"keg"
+],
+"source": "lvis"
+},
+{
+"key": "kennel",
+"spoken": "kennel",
+"names": [
+"kennel",
+"doghouse"
+],
+"source": "lvis"
+},
+{
+"key": "kettle",
+"spoken": "kettle",
+"names": [
+"kettle",
+"boiler"
+],
+"source": "lvis"
+},
+{
+"key": "key",
+"spoken": "key",
+"names": [
+"key"
+],
+"source": "lvis"
+},
+{
+"key": "keycard",
+"spoken": "keycard",
+"names": [
+"keycard"
+],
+"source": "lvis"
+},
+{
+"key": "kilt",
+"spoken": "kilt",
+"names": [
+"kilt"
+],
+"source": "lvis"
+},
+{
+"key": "kimono",
+"spoken": "kimono",
+"names": [
+"kimono"
+],
+"source": "lvis"
+},
+{
+"key": "kitchen_sink",
+"spoken": "kitchen sink",
+"names": [
+"kitchen sink"
+],
+"source": "lvis"
+},
+{
+"key": "kitchen_table",
+"spoken": "kitchen table",
+"names": [
+"kitchen table"
+],
+"source": "lvis"
+},
+{
+"key": "kite",
+"spoken": "kite",
+"names": [
+"kite"
+],
+"source": "lvis"
+},
+{
+"key": "kitten",
+"spoken": "kitty",
+"names": [
+"kitten",
+"kitty"
+],
+"source": "lvis"
+},
+{
+"key": "kiwi_fruit",
+"spoken": "kiwi fruit",
+"names": [
+"kiwi fruit"
+],
+"source": "lvis"
+},
+{
+"key": "knee_pad",
+"spoken": "knee pad",
+"names": [
+"knee pad"
+],
+"source": "lvis"
+},
+{
+"key": "knife",
+"spoken": "knife",
+"names": [
+"knife"
+],
+"source": "lvis"
+},
+{
+"key": "knitting_needle",
+"spoken": "knitting needle",
+"names": [
+"knitting needle"
+],
+"source": "lvis"
+},
+{
+"key": "knob",
+"spoken": "knob",
+"names": [
+"knob"
+],
+"source": "lvis"
+},
+{
+"key": "knocker_(on_a_door)",
+"spoken": "doorknocker",
+"names": [
+"doorknocker"
+],
+"source": "lvis"
+},
+{
+"key": "koala",
+"spoken": "koala",
+"names": [
+"koala",
+"koala bear"
+],
+"source": "lvis"
+},
+{
+"key": "lab_coat",
+"spoken": "lab coat",
+"names": [
+"lab coat",
+"laboratory coat"
+],
+"source": "lvis"
+},
+{
+"key": "ladder",
+"spoken": "ladder",
+"names": [
+"ladder"
+],
+"source": "lvis"
+},
+{
+"key": "ladle",
+"spoken": "ladle",
+"names": [
+"ladle"
+],
+"source": "lvis"
+},
+{
+"key": "ladybug",
+"spoken": "ladybug",
+"names": [
+"ladybug",
+"ladybeetle",
+"ladybird beetle"
+],
+"source": "lvis"
+},
+{
+"key": "lamb_(animal)",
+"spoken": "lamb",
+"names": [
+"lamb"
+],
+"source": "lvis"
+},
+{
+"key": "lamb-chop",
+"spoken": "lambchop",
+"names": [
+"lamb-chop",
+"lambchop"
+],
+"source": "lvis"
+},
+{
+"key": "lamp",
+"spoken": "lamp",
+"names": [
+"lamp"
+],
+"source": "lvis"
+},
+{
+"key": "lamppost",
+"spoken": "lamppost",
+"names": [
+"lamppost"
+],
+"source": "lvis"
+},
+{
+"key": "lampshade",
+"spoken": "lampshade",
+"names": [
+"lampshade"
+],
+"source": "lvis"
+},
+{
+"key": "lantern",
+"spoken": "lantern",
+"names": [
+"lantern"
+],
+"source": "lvis"
+},
+{
+"key": "lanyard",
+"spoken": "lanyard",
+"names": [
+"lanyard",
+"laniard"
+],
+"source": "lvis"
+},
+{
+"key": "laptop_computer",
+"spoken": "laptop computer",
+"names": [
+"laptop computer",
+"notebook computer"
+],
+"source": "lvis"
+},
+{
+"key": "lasagna",
+"spoken": "lasagna",
+"names": [
+"lasagna",
+"lasagne"
+],
+"source": "lvis"
+},
+{
+"key": "latch",
+"spoken": "latch",
+"names": [
+"latch"
+],
+"source": "lvis"
+},
+{
+"key": "lawn_mower",
+"spoken": "lawn mower",
+"names": [
+"lawn mower"
+],
+"source": "lvis"
+},
+{
+"key": "leather",
+"spoken": "leather",
+"names": [
+"leather"
+],
+"source": "lvis"
+},
+{
+"key": "legging_(clothing)",
+"spoken": "leg covering",
+"names": [
+"leg covering"
+],
+"source": "lvis"
+},
+{
+"key": "Lego",
+"spoken": "Lego",
+"names": [
+"Lego",
+"Lego set"
+],
+"source": "lvis"
+},
+{
+"key": "legume",
+"spoken": "legume",
+"names": [
+"legume"
+],
+"source": "lvis"
+},
+{
+"key": "lemon",
+"spoken": "lemon",
+"names": [
+"lemon"
+],
+"source": "lvis"
+},
+{
+"key": "lemonade",
+"spoken": "lemonade",
+"names": [
+"lemonade"
+],
+"source": "lvis"
+},
+{
+"key": "lettuce",
+"spoken": "lettuce",
+"names": [
+"lettuce"
+],
+"source": "lvis"
+},
+{
+"key": "license_plate",
+"spoken": "numberplate",
+"names": [
+"license plate",
+"numberplate"
+],
+"source": "lvis"
+},
+{
+"key": "life_buoy",
+"spoken": "lifesaver",
+"names": [
+"life buoy",
+"lifesaver",
+"life belt"
+],
+"source": "lvis"
+},
+{
+"key": "life_jacket",
+"spoken": "life vest",
+"names": [
+"life jacket",
+"life vest"
+],
+"source": "lvis"
+},
+{
+"key": "lightbulb",
+"spoken": "lightbulb",
+"names": [
+"lightbulb"
+],
+"source": "lvis"
+},
+{
+"key": "lightning_rod",
+"spoken": "lightning rod",
+"names": [
+"lightning rod",
+"lightning conductor"
+],
+"source": "lvis"
+},
+{
+"key": "lime",
+"spoken": "lime",
+"names": [
+"lime"
+],
+"source": "lvis"
+},
+{
+"key": "limousine",
+"spoken": "limousine",
+"names": [
+"limousine"
+],
+"source": "lvis"
+},
+{
+"key": "lion",
+"spoken": "lion",
+"names": [
+"lion"
+],
+"source": "lvis"
+},
+{
+"key": "lip_balm",
+"spoken": "lip balm",
+"names": [
+"lip balm"
+],
+"source": "lvis"
+},
+{
+"key": "liquor",
+"spoken": "liquor",
+"names": [
+"liquor",
+"spirits",
+"hard liquor"
+],
+"source": "lvis"
+},
+{
+"key": "lizard",
+"spoken": "lizard",
+"names": [
+"lizard"
+],
+"source": "lvis"
+},
+{
+"key": "log",
+"spoken": "log",
+"names": [
+"log"
+],
+"source": "lvis"
+},
+{
+"key": "lollipop",
+"spoken": "lollipop",
+"names": [
+"lollipop"
+],
+"source": "lvis"
+},
+{
+"key": "speaker_(stero_equipment)",
+"spoken": "speaker",
+"names": [
+"speaker"
+],
+"source": "lvis"
+},
+{
+"key": "loveseat",
+"spoken": "loveseat",
+"names": [
+"loveseat"
+],
+"source": "lvis"
+},
+{
+"key": "machine_gun",
+"spoken": "machine gun",
+"names": [
+"machine gun"
+],
+"source": "lvis"
+},
+{
+"key": "magazine",
+"spoken": "magazine",
+"names": [
+"magazine"
+],
+"source": "lvis"
+},
+{
+"key": "magnet",
+"spoken": "magnet",
+"names": [
+"magnet"
+],
+"source": "lvis"
+},
+{
+"key": "mail_slot",
+"spoken": "mail slot",
+"names": [
+"mail slot"
+],
+"source": "lvis"
+},
+{
+"key": "mailbox_(at_home)",
+"spoken": "mailbox",
+"names": [
+"mailbox"
+],
+"source": "lvis"
+},
+{
+"key": "mallard",
+"spoken": "mallard",
+"names": [
+"mallard"
+],
+"source": "lvis"
+},
+{
+"key": "mallet",
+"spoken": "mallet",
+"names": [
+"mallet"
+],
+"source": "lvis"
+},
+{
+"key": "mammoth",
+"spoken": "mammoth",
+"names": [
+"mammoth"
+],
+"source": "lvis"
+},
+{
+"key": "manatee",
+"spoken": "manatee",
+"names": [
+"manatee"
+],
+"source": "lvis"
+},
+{
+"key": "mandarin_orange",
+"spoken": "mandarin orange",
+"names": [
+"mandarin orange"
+],
+"source": "lvis"
+},
+{
+"key": "manger",
+"spoken": "manger",
+"names": [
+"manger",
+"trough"
+],
+"source": "lvis"
+},
+{
+"key": "manhole",
+"spoken": "manhole",
+"names": [
+"manhole"
+],
+"source": "lvis"
+},
+{
+"key": "map",
+"spoken": "map",
+"names": [
+"map"
+],
+"source": "lvis"
+},
+{
+"key": "marker",
+"spoken": "marker",
+"names": [
+"marker"
+],
+"source": "lvis"
+},
+{
+"key": "martini",
+"spoken": "martini",
+"names": [
+"martini"
+],
+"source": "lvis"
+},
+{
+"key": "mascot",
+"spoken": "mascot",
+"names": [
+"mascot"
+],
+"source": "lvis"
+},
+{
+"key": "mashed_potato",
+"spoken": "mashed potato",
+"names": [
+"mashed potato"
+],
+"source": "lvis"
+},
+{
+"key": "masher",
+"spoken": "masher",
+"names": [
+"masher"
+],
+"source": "lvis"
+},
+{
+"key": "mask",
+"spoken": "mask",
+"names": [
+"mask",
+"facemask"
+],
+"source": "lvis"
+},
+{
+"key": "mast",
+"spoken": "mast",
+"names": [
+"mast"
+],
+"source": "lvis"
+},
+{
+"key": "mat_(gym_equipment)",
+"spoken": "gym mat",
+"names": [
+"gym mat"
+],
+"source": "lvis"
+},
+{
+"key": "matchbox",
+"spoken": "matchbox",
+"names": [
+"matchbox"
+],
+"source": "lvis"
+},
+{
+"key": "mattress",
+"spoken": "mattress",
+"names": [
+"mattress"
+],
+"source": "lvis"
+},
+{
+"key": "measuring_cup",
+"spoken": "measuring cup",
+"names": [
+"measuring cup"
+],
+"source": "lvis"
+},
+{
+"key": "measuring_stick",
+"spoken": "measuring rod",
+"names": [
+"measuring stick",
+"measuring rod"
+],
+"source": "lvis"
+},
+{
+"key": "meatball",
+"spoken": "meatball",
+"names": [
+"meatball"
+],
+"source": "lvis"
+},
+{
+"key": "medicine",
+"spoken": "medicine",
+"names": [
+"medicine"
+],
+"source": "lvis"
+},
+{
+"key": "melon",
+"spoken": "melon",
+"names": [
+"melon"
+],
+"source": "lvis"
+},
+{
+"key": "microphone",
+"spoken": "microphone",
+"names": [
+"microphone"
+],
+"source": "lvis"
+},
+{
+"key": "microscope",
+"spoken": "microscope",
+"names": [
+"microscope"
+],
+"source": "lvis"
+},
+{
+"key": "microwave_oven",
+"spoken": "microwave oven",
+"names": [
+"microwave oven"
+],
+"source": "lvis"
+},
+{
+"key": "milestone",
+"spoken": "milepost",
+"names": [
+"milestone",
+"milepost"
+],
+"source": "lvis"
+},
+{
+"key": "milk",
+"spoken": "milk",
+"names": [
+"milk"
+],
+"source": "lvis"
+},
+{
+"key": "milk_can",
+"spoken": "milk can",
+"names": [
+"milk can"
+],
+"source": "lvis"
+},
+{
+"key": "milkshake",
+"spoken": "milkshake",
+"names": [
+"milkshake"
+],
+"source": "lvis"
+},
+{
+"key": "minivan",
+"spoken": "minivan",
+"names": [
+"minivan"
+],
+"source": "lvis"
+},
+{
+"key": "mint_candy",
+"spoken": "mint candy",
+"names": [
+"mint candy"
+],
+"source": "lvis"
+},
+{
+"key": "mirror",
+"spoken": "mirror",
+"names": [
+"mirror"
+],
+"source": "lvis"
+},
+{
+"key": "mitten",
+"spoken": "mitten",
+"names": [
+"mitten"
+],
+"source": "lvis"
+},
+{
+"key": "mixer_(kitchen_tool)",
+"spoken": "stand mixer",
+"names": [
+"stand mixer"
+],
+"source": "lvis"
+},
+{
+"key": "money",
+"spoken": "money",
+"names": [
+"money"
+],
+"source": "lvis"
+},
+{
+"key": "monitor_(computer_equipment) computer_monitor",
+"spoken": "monitor",
+"names": [
+"monitor"
+],
+"source": "lvis"
+},
+{
+"key": "monkey",
+"spoken": "monkey",
+"names": [
+"monkey"
+],
+"source": "lvis"
+},
+{
+"key": "motor",
+"spoken": "motor",
+"names": [
+"motor"
+],
+"source": "lvis"
+},
+{
+"key": "motor_scooter",
+"spoken": "scooter",
+"names": [
+"motor scooter",
+"scooter"
+],
+"source": "lvis"
+},
+{
+"key": "motor_vehicle",
+"spoken": "motor vehicle",
+"names": [
+"motor vehicle",
+"automotive vehicle"
+],
+"source": "lvis"
+},
+{
+"key": "motorcycle",
+"spoken": "motorcycle",
+"names": [
+"motorcycle"
+],
+"source": "lvis"
+},
+{
+"key": "mound_(baseball)",
+"spoken": "pitcher's mound",
+"names": [
+"pitcher's mound"
+],
+"source": "lvis"
+},
+{
+"key": "mouse_(computer_equipment)",
+"spoken": "computer mouse",
+"names": [
+"computer mouse"
+],
+"source": "lvis"
+},
+{
+"key": "mousepad",
+"spoken": "mousepad",
+"names": [
+"mousepad"
+],
+"source": "lvis"
+},
+{
+"key": "muffin",
+"spoken": "muffin",
+"names": [
+"muffin"
+],
+"source": "lvis"
+},
+{
+"key": "mug",
+"spoken": "mug",
+"names": [
+"mug"
+],
+"source": "lvis"
+},
+{
+"key": "mushroom",
+"spoken": "mushroom",
+"names": [
+"mushroom"
+],
+"source": "lvis"
+},
+{
+"key": "music_stool",
+"spoken": "music stool",
+"names": [
+"music stool",
+"piano stool"
+],
+"source": "lvis"
+},
+{
+"key": "musical_instrument",
+"spoken": "musical instrument",
+"names": [
+"musical instrument"
+],
+"source": "lvis"
+},
+{
+"key": "nailfile",
+"spoken": "nailfile",
+"names": [
+"nailfile"
+],
+"source": "lvis"
+},
+{
+"key": "napkin",
+"spoken": "napkin",
+"names": [
+"napkin",
+"table napkin",
+"serviette"
+],
+"source": "lvis"
+},
+{
+"key": "neckerchief",
+"spoken": "neckerchief",
+"names": [
+"neckerchief"
+],
+"source": "lvis"
+},
+{
+"key": "necklace",
+"spoken": "necklace",
+"names": [
+"necklace"
+],
+"source": "lvis"
+},
+{
+"key": "necktie",
+"spoken": "necktie",
+"names": [
+"necktie"
+],
+"source": "lvis"
+},
+{
+"key": "needle",
+"spoken": "needle",
+"names": [
+"needle"
+],
+"source": "lvis"
+},
+{
+"key": "nest",
+"spoken": "nest",
+"names": [
+"nest"
+],
+"source": "lvis"
+},
+{
+"key": "newspaper",
+"spoken": "newspaper",
+"names": [
+"newspaper"
+],
+"source": "lvis"
+},
+{
+"key": "newsstand",
+"spoken": "newsstand",
+"names": [
+"newsstand"
+],
+"source": "lvis"
+},
+{
+"key": "nightshirt",
+"spoken": "nightwear",
+"names": [
+"nightshirt",
+"nightwear",
+"sleepwear"
+],
+"source": "lvis"
+},
+{
+"key": "nosebag_(for_animals)",
+"spoken": "feedbag",
+"names": [
+"feedbag"
+],
+"source": "lvis"
+},
+{
+"key": "noseband_(for_animals)",
+"spoken": "noseband",
+"names": [
+"noseband"
+],
+"source": "lvis"
+},
+{
+"key": "notebook",
+"spoken": "notebook",
+"names": [
+"notebook"
+],
+"source": "lvis"
+},
+{
+"key": "notepad",
+"spoken": "notepad",
+"names": [
+"notepad"
+],
+"source": "lvis"
+},
+{
+"key": "nut",
+"spoken": "nut",
+"names": [
+"nut"
+],
+"source": "lvis"
+},
+{
+"key": "nutcracker",
+"spoken": "nutcracker",
+"names": [
+"nutcracker"
+],
+"source": "lvis"
+},
+{
+"key": "oar",
+"spoken": "oar",
+"names": [
+"oar"
+],
+"source": "lvis"
+},
+{
+"key": "octopus_(food)",
+"spoken": "octopus",
+"names": [
+"octopus"
+],
+"source": "lvis"
+},
+{
+"key": "octopus_(animal)",
+"spoken": "octopus",
+"names": [
+"octopus"
+],
+"source": "lvis"
+},
+{
+"key": "oil_lamp",
+"spoken": "oil lamp",
+"names": [
+"oil lamp",
+"kerosene lamp",
+"kerosine lamp"
+],
+"source": "lvis"
+},
+{
+"key": "olive_oil",
+"spoken": "olive oil",
+"names": [
+"olive oil"
+],
+"source": "lvis"
+},
+{
+"key": "omelet",
+"spoken": "omelet",
+"names": [
+"omelet",
+"omelette"
+],
+"source": "lvis"
+},
+{
+"key": "onion",
+"spoken": "onion",
+"names": [
+"onion"
+],
+"source": "lvis"
+},
+{
+"key": "orange_(fruit)",
+"spoken": "orange",
+"names": [
+"orange"
+],
+"source": "lvis"
+},
+{
+"key": "orange_juice",
+"spoken": "orange juice",
+"names": [
+"orange juice"
+],
+"source": "lvis"
+},
+{
+"key": "ostrich",
+"spoken": "ostrich",
+"names": [
+"ostrich"
+],
+"source": "lvis"
+},
+{
+"key": "ottoman",
+"spoken": "pouf",
+"names": [
+"ottoman",
+"pouf",
+"pouffe"
+],
+"source": "lvis"
+},
+{
+"key": "oven",
+"spoken": "oven",
+"names": [
+"oven"
+],
+"source": "lvis"
+},
+{
+"key": "overalls_(clothing)",
+"spoken": "overalls",
+"names": [
+"overalls"
+],
+"source": "lvis"
+},
+{
+"key": "owl",
+"spoken": "owl",
+"names": [
+"owl"
+],
+"source": "lvis"
+},
+{
+"key": "packet",
+"spoken": "packet",
+"names": [
+"packet"
+],
+"source": "lvis"
+},
+{
+"key": "inkpad",
+"spoken": "inkpad",
+"names": [
+"inkpad",
+"inking pad",
+"stamp pad"
+],
+"source": "lvis"
+},
+{
+"key": "pad",
+"spoken": "pad",
+"names": [
+"pad"
+],
+"source": "lvis"
+},
+{
+"key": "paddle",
+"spoken": "paddle",
+"names": [
+"paddle",
+"boat paddle"
+],
+"source": "lvis"
+},
+{
+"key": "padlock",
+"spoken": "padlock",
+"names": [
+"padlock"
+],
+"source": "lvis"
+},
+{
+"key": "paintbrush",
+"spoken": "paintbrush",
+"names": [
+"paintbrush"
+],
+"source": "lvis"
+},
+{
+"key": "painting",
+"spoken": "painting",
+"names": [
+"painting"
+],
+"source": "lvis"
+},
+{
+"key": "pajamas",
+"spoken": "pajamas",
+"names": [
+"pajamas",
+"pyjamas"
+],
+"source": "lvis"
+},
+{
+"key": "palette",
+"spoken": "pallet",
+"names": [
+"palette",
+"pallet"
+],
+"source": "lvis"
+},
+{
+"key": "pan_(for_cooking)",
+"spoken": "cooking pan",
+"names": [
+"cooking pan"
+],
+"source": "lvis"
+},
+{
+"key": "pan_(metal_container)",
+"spoken": "pan",
+"names": [
+"pan"
+],
+"source": "lvis"
+},
+{
+"key": "pancake",
+"spoken": "pancake",
+"names": [
+"pancake"
+],
+"source": "lvis"
+},
+{
+"key": "pantyhose",
+"spoken": "pantyhose",
+"names": [
+"pantyhose"
+],
+"source": "lvis"
+},
+{
+"key": "papaya",
+"spoken": "papaya",
+"names": [
+"papaya"
+],
+"source": "lvis"
+},
+{
+"key": "paper_plate",
+"spoken": "paper plate",
+"names": [
+"paper plate"
+],
+"source": "lvis"
+},
+{
+"key": "paper_towel",
+"spoken": "paper towel",
+"names": [
+"paper towel"
+],
+"source": "lvis"
+},
+{
+"key": "paperback_book",
+"spoken": "softback book",
+"names": [
+"paperback book",
+"paper-back book",
+"softback book"
+],
+"source": "lvis"
+},
+{
+"key": "paperweight",
+"spoken": "paperweight",
+"names": [
+"paperweight"
+],
+"source": "lvis"
+},
+{
+"key": "parachute",
+"spoken": "parachute",
+"names": [
+"parachute"
+],
+"source": "lvis"
+},
+{
+"key": "parakeet",
+"spoken": "parakeet",
+"names": [
+"parakeet",
+"parrakeet",
+"parroket"
+],
+"source": "lvis"
+},
+{
+"key": "parasail_(sports)",
+"spoken": "parasail",
+"names": [
+"parasail"
+],
+"source": "lvis"
+},
+{
+"key": "parasol",
+"spoken": "parasol",
+"names": [
+"parasol",
+"sunshade"
+],
+"source": "lvis"
+},
+{
+"key": "parchment",
+"spoken": "parchment",
+"names": [
+"parchment"
+],
+"source": "lvis"
+},
+{
+"key": "parka",
+"spoken": "parka",
+"names": [
+"parka",
+"anorak"
+],
+"source": "lvis"
+},
+{
+"key": "parking_meter",
+"spoken": "parking meter",
+"names": [
+"parking meter"
+],
+"source": "lvis"
+},
+{
+"key": "parrot",
+"spoken": "parrot",
+"names": [
+"parrot"
+],
+"source": "lvis"
+},
+{
+"key": "passenger_car_(part_of_a_train)",
+"spoken": "passenger car",
+"names": [
+"passenger car"
+],
+"source": "lvis"
+},
+{
+"key": "passenger_ship",
+"spoken": "passenger ship",
+"names": [
+"passenger ship"
+],
+"source": "lvis"
+},
+{
+"key": "passport",
+"spoken": "passport",
+"names": [
+"passport"
+],
+"source": "lvis"
+},
+{
+"key": "pastry",
+"spoken": "pastry",
+"names": [
+"pastry"
+],
+"source": "lvis"
+},
+{
+"key": "patty_(food)",
+"spoken": "patty",
+"names": [
+"patty"
+],
+"source": "lvis"
+},
+{
+"key": "pea_(food)",
+"spoken": "pea",
+"names": [
+"pea"
+],
+"source": "lvis"
+},
+{
+"key": "peach",
+"spoken": "peach",
+"names": [
+"peach"
+],
+"source": "lvis"
+},
+{
+"key": "peanut_butter",
+"spoken": "peanut butter",
+"names": [
+"peanut butter"
+],
+"source": "lvis"
+},
+{
+"key": "pear",
+"spoken": "pear",
+"names": [
+"pear"
+],
+"source": "lvis"
+},
+{
+"key": "peeler_(tool_for_fruit_and_vegetables)",
+"spoken": "peeler",
+"names": [
+"peeler"
+],
+"source": "lvis"
+},
+{
+"key": "wooden_leg",
+"spoken": "pegleg",
+"names": [
+"wooden leg",
+"pegleg"
+],
+"source": "lvis"
+},
+{
+"key": "pegboard",
+"spoken": "pegboard",
+"names": [
+"pegboard"
+],
+"source": "lvis"
+},
+{
+"key": "pelican",
+"spoken": "pelican",
+"names": [
+"pelican"
+],
+"source": "lvis"
+},
+{
+"key": "pen",
+"spoken": "pen",
+"names": [
+"pen"
+],
+"source": "lvis"
+},
+{
+"key": "pencil",
+"spoken": "pencil",
+"names": [
+"pencil"
+],
+"source": "lvis"
+},
+{
+"key": "pencil_box",
+"spoken": "pencil box",
+"names": [
+"pencil box",
+"pencil case"
+],
+"source": "lvis"
+},
+{
+"key": "pencil_sharpener",
+"spoken": "pencil sharpener",
+"names": [
+"pencil sharpener"
+],
+"source": "lvis"
+},
+{
+"key": "pendulum",
+"spoken": "pendulum",
+"names": [
+"pendulum"
+],
+"source": "lvis"
+},
+{
+"key": "penguin",
+"spoken": "penguin",
+"names": [
+"penguin"
+],
+"source": "lvis"
+},
+{
+"key": "pennant",
+"spoken": "pennant",
+"names": [
+"pennant"
+],
+"source": "lvis"
+},
+{
+"key": "penny_(coin)",
+"spoken": "penny",
+"names": [
+"penny"
+],
+"source": "lvis"
+},
+{
+"key": "pepper",
+"spoken": "pepper",
+"names": [
+"pepper",
+"peppercorn"
+],
+"source": "lvis"
+},
+{
+"key": "pepper_mill",
+"spoken": "pepper mill",
+"names": [
+"pepper mill",
+"pepper grinder"
+],
+"source": "lvis"
+},
+{
+"key": "perfume",
+"spoken": "perfume",
+"names": [
+"perfume"
+],
+"source": "lvis"
+},
+{
+"key": "persimmon",
+"spoken": "persimmon",
+"names": [
+"persimmon"
+],
+"source": "lvis"
+},
+{
+"key": "person",
+"spoken": "boy",
+"names": [
+"person",
+"baby",
+"child"
+],
+"source": "lvis"
+},
+{
+"key": "pet",
+"spoken": "pet",
+"names": [
+"pet"
+],
+"source": "lvis"
+},
+{
+"key": "pew_(church_bench)",
+"spoken": "church bench",
+"names": [
+"church bench"
+],
+"source": "lvis"
+},
+{
+"key": "phonebook",
+"spoken": "phonebook",
+"names": [
+"phonebook",
+"telephone book",
+"telephone directory"
+],
+"source": "lvis"
+},
+{
+"key": "phonograph_record",
+"spoken": "phonograph record",
+"names": [
+"phonograph record",
+"phonograph recording"
+],
+"source": "lvis"
+},
+{
+"key": "piano",
+"spoken": "piano",
+"names": [
+"piano"
+],
+"source": "lvis"
+},
+{
+"key": "pickle",
+"spoken": "pickle",
+"names": [
+"pickle"
+],
+"source": "lvis"
+},
+{
+"key": "pickup_truck",
+"spoken": "pickup truck",
+"names": [
+"pickup truck"
+],
+"source": "lvis"
+},
+{
+"key": "pie",
+"spoken": "pie",
+"names": [
+"pie"
+],
+"source": "lvis"
+},
+{
+"key": "pigeon",
+"spoken": "pigeon",
+"names": [
+"pigeon"
+],
+"source": "lvis"
+},
+{
+"key": "piggy_bank",
+"spoken": "piggy bank",
+"names": [
+"piggy bank",
+"penny bank"
+],
+"source": "lvis"
+},
+{
+"key": "pillow",
+"spoken": "pillow",
+"names": [
+"pillow"
+],
+"source": "lvis"
+},
+{
+"key": "pin_(non_jewelry)",
+"spoken": "pin",
+"names": [
+"pin"
+],
+"source": "lvis"
+},
+{
+"key": "pineapple",
+"spoken": "pineapple",
+"names": [
+"pineapple"
+],
+"source": "lvis"
+},
+{
+"key": "pinecone",
+"spoken": "pinecone",
+"names": [
+"pinecone"
+],
+"source": "lvis"
+},
+{
+"key": "ping-pong_ball",
+"spoken": "ping-pong ball",
+"names": [
+"ping-pong ball"
+],
+"source": "lvis"
+},
+{
+"key": "pinwheel",
+"spoken": "pinwheel",
+"names": [
+"pinwheel"
+],
+"source": "lvis"
+},
+{
+"key": "tobacco_pipe",
+"spoken": "tobacco pipe",
+"names": [
+"tobacco pipe"
+],
+"source": "lvis"
+},
+{
+"key": "pipe",
+"spoken": "pipe",
+"names": [
+"pipe",
+"piping"
+],
+"source": "lvis"
+},
+{
+"key": "pistol",
+"spoken": "pistol",
+"names": [
+"pistol",
+"handgun"
+],
+"source": "lvis"
+},
+{
+"key": "pita_(bread)",
+"spoken": "pocket bread",
+"names": [
+"pocket bread"
+],
+"source": "lvis"
+},
+{
+"key": "pitcher_(vessel_for_liquid)",
+"spoken": "ewer",
+"names": [
+"ewer"
+],
+"source": "lvis"
+},
+{
+"key": "pitchfork",
+"spoken": "pitchfork",
+"names": [
+"pitchfork"
+],
+"source": "lvis"
+},
+{
+"key": "pizza",
+"spoken": "pizza",
+"names": [
+"pizza"
+],
+"source": "lvis"
+},
+{
+"key": "place_mat",
+"spoken": "place mat",
+"names": [
+"place mat"
+],
+"source": "lvis"
+},
+{
+"key": "plate",
+"spoken": "plate",
+"names": [
+"plate"
+],
+"source": "lvis"
+},
+{
+"key": "platter",
+"spoken": "platter",
+"names": [
+"platter"
+],
+"source": "lvis"
+},
+{
+"key": "playpen",
+"spoken": "playpen",
+"names": [
+"playpen"
+],
+"source": "lvis"
+},
+{
+"key": "pliers",
+"spoken": "pliers",
+"names": [
+"pliers",
+"plyers"
+],
+"source": "lvis"
+},
+{
+"key": "plow_(farm_equipment)",
+"spoken": "plow",
+"names": [
+"plow"
+],
+"source": "lvis"
+},
+{
+"key": "plume",
+"spoken": "plume",
+"names": [
+"plume"
+],
+"source": "lvis"
+},
+{
+"key": "pocket_watch",
+"spoken": "pocket watch",
+"names": [
+"pocket watch"
+],
+"source": "lvis"
+},
+{
+"key": "pocketknife",
+"spoken": "pocketknife",
+"names": [
+"pocketknife"
+],
+"source": "lvis"
+},
+{
+"key": "poker_(fire_stirring_tool)",
+"spoken": "fire hook",
+"names": [
+"stove poker",
+"fire hook"
+],
+"source": "lvis"
+},
+{
+"key": "pole",
+"spoken": "pole",
+"names": [
+"pole",
+"post"
+],
+"source": "lvis"
+},
+{
+"key": "polo_shirt",
+"spoken": "polo shirt",
+"names": [
+"polo shirt",
+"sport shirt"
+],
+"source": "lvis"
+},
+{
+"key": "poncho",
+"spoken": "poncho",
+"names": [
+"poncho"
+],
+"source": "lvis"
+},
+{
+"key": "pony",
+"spoken": "pony",
+"names": [
+"pony"
+],
+"source": "lvis"
+},
+{
+"key": "pool_table",
+"spoken": "pool table",
+"names": [
+"pool table",
+"billiard table",
+"snooker table"
+],
+"source": "lvis"
+},
+{
+"key": "pop_(soda)",
+"spoken": "tonic",
+"names": [
+"tonic",
+"soft drink"
+],
+"source": "lvis"
+},
+{
+"key": "postbox_(public)",
+"spoken": "postbox",
+"names": [
+"postbox"
+],
+"source": "lvis"
+},
+{
+"key": "postcard",
+"spoken": "postcard",
+"names": [
+"postcard",
+"postal card",
+"mailing-card"
+],
+"source": "lvis"
+},
+{
+"key": "poster",
+"spoken": "poster",
+"names": [
+"poster",
+"placard"
+],
+"source": "lvis"
+},
+{
+"key": "pot",
+"spoken": "pot",
+"names": [
+"pot"
+],
+"source": "lvis"
+},
+{
+"key": "flowerpot",
+"spoken": "flowerpot",
+"names": [
+"flowerpot"
+],
+"source": "lvis"
+},
+{
+"key": "potato",
+"spoken": "potato",
+"names": [
+"potato"
+],
+"source": "lvis"
+},
+{
+"key": "potholder",
+"spoken": "potholder",
+"names": [
+"potholder"
+],
+"source": "lvis"
+},
+{
+"key": "pottery",
+"spoken": "pottery",
+"names": [
+"pottery",
+"clayware"
+],
+"source": "lvis"
+},
+{
+"key": "pouch",
+"spoken": "pouch",
+"names": [
+"pouch"
+],
+"source": "lvis"
+},
+{
+"key": "power_shovel",
+"spoken": "digger",
+"names": [
+"power shovel",
+"excavator",
+"digger"
+],
+"source": "lvis"
+},
+{
+"key": "prawn",
+"spoken": "prawn",
+"names": [
+"prawn",
+"shrimp"
+],
+"source": "lvis"
+},
+{
+"key": "pretzel",
+"spoken": "pretzel",
+"names": [
+"pretzel"
+],
+"source": "lvis"
+},
+{
+"key": "printer",
+"spoken": "printer",
+"names": [
+"printer",
+"printing machine"
+],
+"source": "lvis"
+},
+{
+"key": "projectile_(weapon)",
+"spoken": "missile",
+"names": [
+"missile"
+],
+"source": "lvis"
+},
+{
+"key": "projector",
+"spoken": "projector",
+"names": [
+"projector"
+],
+"source": "lvis"
+},
+{
+"key": "propeller",
+"spoken": "propeller",
+"names": [
+"propeller",
+"propellor"
+],
+"source": "lvis"
+},
+{
+"key": "prune",
+"spoken": "prune",
+"names": [
+"prune"
+],
+"source": "lvis"
+},
+{
+"key": "pudding",
+"spoken": "pudding",
+"names": [
+"pudding"
+],
+"source": "lvis"
+},
+{
+"key": "puffer_(fish)",
+"spoken": "blowfish",
+"names": [
+"pufferfish",
+"blowfish",
+"globefish"
+],
+"source": "lvis"
+},
+{
+"key": "puffin",
+"spoken": "puffin",
+"names": [
+"puffin"
+],
+"source": "lvis"
+},
+{
+"key": "pug-dog",
+"spoken": "pug-dog",
+"names": [
+"pug-dog"
+],
+"source": "lvis"
+},
+{
+"key": "pumpkin",
+"spoken": "pumpkin",
+"names": [
+"pumpkin"
+],
+"source": "lvis"
+},
+{
+"key": "puncher",
+"spoken": "puncher",
+"names": [
+"puncher"
+],
+"source": "lvis"
+},
+{
+"key": "puppet",
+"spoken": "puppet",
+"names": [
+"puppet",
+"marionette"
+],
+"source": "lvis"
+},
+{
+"key": "puppy",
+"spoken": "puppy",
+"names": [
+"puppy"
+],
+"source": "lvis"
+},
+{
+"key": "quesadilla",
+"spoken": "quesadilla",
+"names": [
+"quesadilla"
+],
+"source": "lvis"
+},
+{
+"key": "quiche",
+"spoken": "quiche",
+"names": [
+"quiche"
+],
+"source": "lvis"
+},
+{
+"key": "quilt",
+"spoken": "quilt",
+"names": [
+"quilt",
+"comforter"
+],
+"source": "lvis"
+},
+{
+"key": "rabbit",
+"spoken": "rabbit",
+"names": [
+"rabbit"
+],
+"source": "lvis"
+},
+{
+"key": "race_car",
+"spoken": "race car",
+"names": [
+"race car",
+"racing car"
+],
+"source": "lvis"
+},
+{
+"key": "racket",
+"spoken": "racket",
+"names": [
+"racket",
+"racquet"
+],
+"source": "lvis"
+},
+{
+"key": "radar",
+"spoken": "radar",
+"names": [
+"radar"
+],
+"source": "lvis"
+},
+{
+"key": "radiator",
+"spoken": "radiator",
+"names": [
+"radiator"
+],
+"source": "lvis"
+},
+{
+"key": "radio_receiver",
+"spoken": "radio",
+"names": [
+"radio receiver",
+"radio set",
+"radio"
+],
+"source": "lvis"
+},
+{
+"key": "radish",
+"spoken": "radish",
+"names": [
+"radish",
+"daikon"
+],
+"source": "lvis"
+},
+{
+"key": "raft",
+"spoken": "raft",
+"names": [
+"raft"
+],
+"source": "lvis"
+},
+{
+"key": "rag_doll",
+"spoken": "rag doll",
+"names": [
+"rag doll"
+],
+"source": "lvis"
+},
+{
+"key": "raincoat",
+"spoken": "raincoat",
+"names": [
+"raincoat",
+"waterproof jacket"
+],
+"source": "lvis"
+},
+{
+"key": "ram_(animal)",
+"spoken": "ram",
+"names": [
+"ram"
+],
+"source": "lvis"
+},
+{
+"key": "raspberry",
+"spoken": "raspberry",
+"names": [
+"raspberry"
+],
+"source": "lvis"
+},
+{
+"key": "rat",
+"spoken": "rat",
+"names": [
+"rat"
+],
+"source": "lvis"
+},
+{
+"key": "razorblade",
+"spoken": "razorblade",
+"names": [
+"razorblade"
+],
+"source": "lvis"
+},
+{
+"key": "reamer_(juicer)",
+"spoken": "juicer",
+"names": [
+"juicer",
+"juice reamer"
+],
+"source": "lvis"
+},
+{
+"key": "rearview_mirror",
+"spoken": "rearview mirror",
+"names": [
+"rearview mirror"
+],
+"source": "lvis"
+},
+{
+"key": "receipt",
+"spoken": "receipt",
+"names": [
+"receipt"
+],
+"source": "lvis"
+},
+{
+"key": "recliner",
+"spoken": "recliner",
+"names": [
+"recliner",
+"reclining chair"
+],
+"source": "lvis"
+},
+{
+"key": "record_player",
+"spoken": "turntable",
+"names": [
+"record player",
+"turntable"
+],
+"source": "lvis"
+},
+{
+"key": "reflector",
+"spoken": "reflector",
+"names": [
+"reflector"
+],
+"source": "lvis"
+},
+{
+"key": "remote_control",
+"spoken": "remote control",
+"names": [
+"remote control"
+],
+"source": "lvis"
+},
+{
+"key": "rhinoceros",
+"spoken": "rhinoceros",
+"names": [
+"rhinoceros"
+],
+"source": "lvis"
+},
+{
+"key": "rib_(food)",
+"spoken": "rib",
+"names": [
+"rib"
+],
+"source": "lvis"
+},
+{
+"key": "rifle",
+"spoken": "rifle",
+"names": [
+"rifle"
+],
+"source": "lvis"
+},
+{
+"key": "ring",
+"spoken": "ring",
+"names": [
+"ring"
+],
+"source": "lvis"
+},
+{
+"key": "river_boat",
+"spoken": "river boat",
+"names": [
+"river boat"
+],
+"source": "lvis"
+},
+{
+"key": "road_map",
+"spoken": "road map",
+"names": [
+"road map"
+],
+"source": "lvis"
+},
+{
+"key": "robe",
+"spoken": "robe",
+"names": [
+"robe"
+],
+"source": "lvis"
+},
+{
+"key": "rocking_chair",
+"spoken": "rocking chair",
+"names": [
+"rocking chair"
+],
+"source": "lvis"
+},
+{
+"key": "rodent",
+"spoken": "rodent",
+"names": [
+"rodent"
+],
+"source": "lvis"
+},
+{
+"key": "roller_skate",
+"spoken": "roller skate",
+"names": [
+"roller skate"
+],
+"source": "lvis"
+},
+{
+"key": "Rollerblade",
+"spoken": "Rollerblade",
+"names": [
+"Rollerblade"
+],
+"source": "lvis"
+},
+{
+"key": "rolling_pin",
+"spoken": "rolling pin",
+"names": [
+"rolling pin"
+],
+"source": "lvis"
+},
+{
+"key": "root_beer",
+"spoken": "root beer",
+"names": [
+"root beer"
+],
+"source": "lvis"
+},
+{
+"key": "router_(computer_equipment)",
+"spoken": "router",
+"names": [
+"router"
+],
+"source": "lvis"
+},
+{
+"key": "rubber_band",
+"spoken": "rubber band",
+"names": [
+"rubber band",
+"elastic band"
+],
+"source": "lvis"
+},
+{
+"key": "runner_(carpet)",
+"spoken": "runner",
+"names": [
+"runner"
+],
+"source": "lvis"
+},
+{
+"key": "plastic_bag",
+"spoken": "paper bag",
+"names": [
+"plastic bag",
+"paper bag"
+],
+"source": "lvis"
+},
+{
+"key": "saddle_(on_an_animal)",
+"spoken": "saddle",
+"names": [
+"saddle"
+],
+"source": "lvis"
+},
+{
+"key": "saddle_blanket",
+"spoken": "saddlecloth",
+"names": [
+"saddle blanket",
+"saddlecloth",
+"horse blanket"
+],
+"source": "lvis"
+},
+{
+"key": "saddlebag",
+"spoken": "saddlebag",
+"names": [
+"saddlebag"
+],
+"source": "lvis"
+},
+{
+"key": "safety_pin",
+"spoken": "safety pin",
+"names": [
+"safety pin"
+],
+"source": "lvis"
+},
+{
+"key": "sail",
+"spoken": "sail",
+"names": [
+"sail"
+],
+"source": "lvis"
+},
+{
+"key": "salad",
+"spoken": "salad",
+"names": [
+"salad"
+],
+"source": "lvis"
+},
+{
+"key": "salad_plate",
+"spoken": "salad bowl",
+"names": [
+"salad plate",
+"salad bowl"
+],
+"source": "lvis"
+},
+{
+"key": "salami",
+"spoken": "salami",
+"names": [
+"salami"
+],
+"source": "lvis"
+},
+{
+"key": "salmon_(fish)",
+"spoken": "salmon",
+"names": [
+"salmon"
+],
+"source": "lvis"
+},
+{
+"key": "salmon_(food)",
+"spoken": "salmon",
+"names": [
+"salmon"
+],
+"source": "lvis"
+},
+{
+"key": "salsa",
+"spoken": "salsa",
+"names": [
+"salsa"
+],
+"source": "lvis"
+},
+{
+"key": "saltshaker",
+"spoken": "saltshaker",
+"names": [
+"saltshaker"
+],
+"source": "lvis"
+},
+{
+"key": "sandal_(type_of_shoe)",
+"spoken": "sandal",
+"names": [
+"sandal"
+],
+"source": "lvis"
+},
+{
+"key": "sandwich",
+"spoken": "sandwich",
+"names": [
+"sandwich"
+],
+"source": "lvis"
+},
+{
+"key": "satchel",
+"spoken": "satchel",
+"names": [
+"satchel"
+],
+"source": "lvis"
+},
+{
+"key": "saucepan",
+"spoken": "saucepan",
+"names": [
+"saucepan"
+],
+"source": "lvis"
+},
+{
+"key": "saucer",
+"spoken": "saucer",
+"names": [
+"saucer"
+],
+"source": "lvis"
+},
+{
+"key": "sausage",
+"spoken": "sausage",
+"names": [
+"sausage"
+],
+"source": "lvis"
+},
+{
+"key": "sawhorse",
+"spoken": "sawbuck",
+"names": [
+"sawhorse",
+"sawbuck"
+],
+"source": "lvis"
+},
+{
+"key": "saxophone",
+"spoken": "saxophone",
+"names": [
+"saxophone"
+],
+"source": "lvis"
+},
+{
+"key": "scale_(measuring_instrument)",
+"spoken": "scale",
+"names": [
+"scale"
+],
+"source": "lvis"
+},
+{
+"key": "scarecrow",
+"spoken": "strawman",
+"names": [
+"scarecrow",
+"strawman"
+],
+"source": "lvis"
+},
+{
+"key": "scarf",
+"spoken": "scarf",
+"names": [
+"scarf"
+],
+"source": "lvis"
+},
+{
+"key": "school_bus",
+"spoken": "school bus",
+"names": [
+"school bus"
+],
+"source": "lvis"
+},
+{
+"key": "scissors",
+"spoken": "scissors",
+"names": [
+"scissors"
+],
+"source": "lvis"
+},
+{
+"key": "scoreboard",
+"spoken": "scoreboard",
+"names": [
+"scoreboard"
+],
+"source": "lvis"
+},
+{
+"key": "scraper",
+"spoken": "scraper",
+"names": [
+"scraper"
+],
+"source": "lvis"
+},
+{
+"key": "screwdriver",
+"spoken": "screwdriver",
+"names": [
+"screwdriver"
+],
+"source": "lvis"
+},
+{
+"key": "scrubbing_brush",
+"spoken": "scrubbing brush",
+"names": [
+"scrubbing brush"
+],
+"source": "lvis"
+},
+{
+"key": "sculpture",
+"spoken": "sculpture",
+"names": [
+"sculpture"
+],
+"source": "lvis"
+},
+{
+"key": "seabird",
+"spoken": "seabird",
+"names": [
+"seabird",
+"seafowl"
+],
+"source": "lvis"
+},
+{
+"key": "seahorse",
+"spoken": "seahorse",
+"names": [
+"seahorse"
+],
+"source": "lvis"
+},
+{
+"key": "seaplane",
+"spoken": "seaplane",
+"names": [
+"seaplane",
+"hydroplane"
+],
+"source": "lvis"
+},
+{
+"key": "seashell",
+"spoken": "seashell",
+"names": [
+"seashell"
+],
+"source": "lvis"
+},
+{
+"key": "sewing_machine",
+"spoken": "sewing machine",
+"names": [
+"sewing machine"
+],
+"source": "lvis"
+},
+{
+"key": "shaker",
+"spoken": "shaker",
+"names": [
+"shaker"
+],
+"source": "lvis"
+},
+{
+"key": "shampoo",
+"spoken": "shampoo",
+"names": [
+"shampoo"
+],
+"source": "lvis"
+},
+{
+"key": "shark",
+"spoken": "shark",
+"names": [
+"shark"
+],
+"source": "lvis"
+},
+{
+"key": "sharpener",
+"spoken": "sharpener",
+"names": [
+"sharpener"
+],
+"source": "lvis"
+},
+{
+"key": "Sharpie",
+"spoken": "Sharpie",
+"names": [
+"Sharpie"
+],
+"source": "lvis"
+},
+{
+"key": "shaver_(electric)",
+"spoken": "electric razor",
+"names": [
+"electric shaver",
+"electric razor"
+],
+"source": "lvis"
+},
+{
+"key": "shaving_cream",
+"spoken": "shaving soap",
+"names": [
+"shaving cream",
+"shaving soap"
+],
+"source": "lvis"
+},
+{
+"key": "shawl",
+"spoken": "shawl",
+"names": [
+"shawl"
+],
+"source": "lvis"
+},
+{
+"key": "shears",
+"spoken": "shears",
+"names": [
+"shears"
+],
+"source": "lvis"
+},
+{
+"key": "sheep",
+"spoken": "sheep",
+"names": [
+"sheep"
+],
+"source": "lvis"
+},
+{
+"key": "shepherd_dog",
+"spoken": "sheepdog",
+"names": [
+"shepherd dog",
+"sheepdog"
+],
+"source": "lvis"
+},
+{
+"key": "sherbert",
+"spoken": "sherbet",
+"names": [
+"sherbert",
+"sherbet"
+],
+"source": "lvis"
+},
+{
+"key": "shield",
+"spoken": "shield",
+"names": [
+"shield"
+],
+"source": "lvis"
+},
+{
+"key": "shirt",
+"spoken": "shirt",
+"names": [
+"shirt"
+],
+"source": "lvis"
+},
+{
+"key": "shoe",
+"spoken": "shoe",
+"names": [
+"shoe",
+"tennis shoe"
+],
+"source": "lvis"
+},
+{
+"key": "shopping_bag",
+"spoken": "shopping bag",
+"names": [
+"shopping bag"
+],
+"source": "lvis"
+},
+{
+"key": "shopping_cart",
+"spoken": "shopping cart",
+"names": [
+"shopping cart"
+],
+"source": "lvis"
+},
+{
+"key": "short_pants",
+"spoken": "short pants",
+"names": [
+"short pants"
+],
+"source": "lvis"
+},
+{
+"key": "shot_glass",
+"spoken": "shot glass",
+"names": [
+"shot glass"
+],
+"source": "lvis"
+},
+{
+"key": "shoulder_bag",
+"spoken": "shoulder bag",
+"names": [
+"shoulder bag"
+],
+"source": "lvis"
+},
+{
+"key": "shovel",
+"spoken": "shovel",
+"names": [
+"shovel"
+],
+"source": "lvis"
+},
+{
+"key": "shower_head",
+"spoken": "shower head",
+"names": [
+"shower head"
+],
+"source": "lvis"
+},
+{
+"key": "shower_cap",
+"spoken": "shower cap",
+"names": [
+"shower cap"
+],
+"source": "lvis"
+},
+{
+"key": "shower_curtain",
+"spoken": "shower curtain",
+"names": [
+"shower curtain"
+],
+"source": "lvis"
+},
+{
+"key": "shredder_(for_paper)",
+"spoken": "shredder",
+"names": [
+"shredder"
+],
+"source": "lvis"
+},
+{
+"key": "signboard",
+"spoken": "signboard",
+"names": [
+"signboard"
+],
+"source": "lvis"
+},
+{
+"key": "silo",
+"spoken": "silo",
+"names": [
+"silo"
+],
+"source": "lvis"
+},
+{
+"key": "sink",
+"spoken": "sink",
+"names": [
+"sink"
+],
+"source": "lvis"
+},
+{
+"key": "skateboard",
+"spoken": "skateboard",
+"names": [
+"skateboard"
+],
+"source": "lvis"
+},
+{
+"key": "skewer",
+"spoken": "skewer",
+"names": [
+"skewer"
+],
+"source": "lvis"
+},
+{
+"key": "ski",
+"spoken": "ski",
+"names": [
+"ski"
+],
+"source": "lvis"
+},
+{
+"key": "ski_boot",
+"spoken": "ski boot",
+"names": [
+"ski boot"
+],
+"source": "lvis"
+},
+{
+"key": "ski_parka",
+"spoken": "ski parka",
+"names": [
+"ski parka",
+"ski jacket"
+],
+"source": "lvis"
+},
+{
+"key": "ski_pole",
+"spoken": "ski pole",
+"names": [
+"ski pole"
+],
+"source": "lvis"
+},
+{
+"key": "skirt",
+"spoken": "skirt",
+"names": [
+"skirt"
+],
+"source": "lvis"
+},
+{
+"key": "skullcap",
+"spoken": "skullcap",
+"names": [
+"skullcap"
+],
+"source": "lvis"
+},
+{
+"key": "sled",
+"spoken": "sled",
+"names": [
+"sled",
+"sledge",
+"sleigh"
+],
+"source": "lvis"
+},
+{
+"key": "sleeping_bag",
+"spoken": "sleeping bag",
+"names": [
+"sleeping bag"
+],
+"source": "lvis"
+},
+{
+"key": "sling_(bandage)",
+"spoken": "triangular bandage",
+"names": [
+"triangular bandage"
+],
+"source": "lvis"
+},
+{
+"key": "slipper_(footwear)",
+"spoken": "slipper",
+"names": [
+"slipper"
+],
+"source": "lvis"
+},
+{
+"key": "smoothie",
+"spoken": "smoothie",
+"names": [
+"smoothie"
+],
+"source": "lvis"
+},
+{
+"key": "snake",
+"spoken": "snake",
+"names": [
+"snake",
+"serpent"
+],
+"source": "lvis"
+},
+{
+"key": "snowboard",
+"spoken": "snowboard",
+"names": [
+"snowboard"
+],
+"source": "lvis"
+},
+{
+"key": "snowman",
+"spoken": "snowman",
+"names": [
+"snowman"
+],
+"source": "lvis"
+},
+{
+"key": "snowmobile",
+"spoken": "snowmobile",
+"names": [
+"snowmobile"
+],
+"source": "lvis"
+},
+{
+"key": "soap",
+"spoken": "soap",
+"names": [
+"soap"
+],
+"source": "lvis"
+},
+{
+"key": "soccer_ball",
+"spoken": "soccer ball",
+"names": [
+"soccer ball"
+],
+"source": "lvis"
+},
+{
+"key": "sock",
+"spoken": "sock",
+"names": [
+"sock"
+],
+"source": "lvis"
+},
+{
+"key": "sofa",
+"spoken": "sofa",
+"names": [
+"sofa",
+"couch",
+"lounge"
+],
+"source": "lvis"
+},
+{
+"key": "softball",
+"spoken": "softball",
+"names": [
+"softball"
+],
+"source": "lvis"
+},
+{
+"key": "solar_array",
+"spoken": "solar array",
+"names": [
+"solar array",
+"solar battery",
+"solar panel"
+],
+"source": "lvis"
+},
+{
+"key": "sombrero",
+"spoken": "sombrero",
+"names": [
+"sombrero"
+],
+"source": "lvis"
+},
+{
+"key": "soup",
+"spoken": "soup",
+"names": [
+"soup"
+],
+"source": "lvis"
+},
+{
+"key": "soup_bowl",
+"spoken": "soup bowl",
+"names": [
+"soup bowl"
+],
+"source": "lvis"
+},
+{
+"key": "soupspoon",
+"spoken": "soupspoon",
+"names": [
+"soupspoon"
+],
+"source": "lvis"
+},
+{
+"key": "sour_cream",
+"spoken": "sour cream",
+"names": [
+"sour cream",
+"soured cream"
+],
+"source": "lvis"
+},
+{
+"key": "soya_milk",
+"spoken": "soymilk",
+"names": [
+"soya milk",
+"soybean milk",
+"soymilk"
+],
+"source": "lvis"
+},
+{
+"key": "space_shuttle",
+"spoken": "space shuttle",
+"names": [
+"space shuttle"
+],
+"source": "lvis"
+},
+{
+"key": "sparkler_(fireworks)",
+"spoken": "sparkler",
+"names": [
+"sparkler"
+],
+"source": "lvis"
+},
+{
+"key": "spatula",
+"spoken": "spatula",
+"names": [
+"spatula"
+],
+"source": "lvis"
+},
+{
+"key": "spear",
+"spoken": "spear",
+"names": [
+"spear",
+"lance"
+],
+"source": "lvis"
+},
+{
+"key": "spectacles",
+"spoken": "specs",
+"names": [
+"spectacles",
+"specs",
+"eyeglasses"
+],
+"source": "lvis"
+},
+{
+"key": "spice_rack",
+"spoken": "spice rack",
+"names": [
+"spice rack"
+],
+"source": "lvis"
+},
+{
+"key": "spider",
+"spoken": "spider",
+"names": [
+"spider"
+],
+"source": "lvis"
+},
+{
+"key": "crawfish",
+"spoken": "crawfish",
+"names": [
+"crawfish",
+"crayfish"
+],
+"source": "lvis"
+},
+{
+"key": "sponge",
+"spoken": "sponge",
+"names": [
+"sponge"
+],
+"source": "lvis"
+},
+{
+"key": "spoon",
+"spoken": "spoon",
+"names": [
+"spoon"
+],
+"source": "lvis"
+},
+{
+"key": "sportswear",
+"spoken": "sportswear",
+"names": [
+"sportswear",
+"athletic wear",
+"activewear"
+],
+"source": "lvis"
+},
+{
+"key": "spotlight",
+"spoken": "spotlight",
+"names": [
+"spotlight"
+],
+"source": "lvis"
+},
+{
+"key": "squid_(food)",
+"spoken": "calamari",
+"names": [
+"calamari",
+"calamary"
+],
+"source": "lvis"
+},
+{
+"key": "squirrel",
+"spoken": "squirrel",
+"names": [
+"squirrel"
+],
+"source": "lvis"
+},
+{
+"key": "stagecoach",
+"spoken": "stagecoach",
+"names": [
+"stagecoach"
+],
+"source": "lvis"
+},
+{
+"key": "stapler_(stapling_machine)",
+"spoken": "stapler",
+"names": [
+"stapler"
+],
+"source": "lvis"
+},
+{
+"key": "starfish",
+"spoken": "starfish",
+"names": [
+"starfish",
+"sea star"
+],
+"source": "lvis"
+},
+{
+"key": "statue_(sculpture)",
+"spoken": "statue",
+"names": [
+"statue"
+],
+"source": "lvis"
+},
+{
+"key": "steak_(food)",
+"spoken": "steak",
+"names": [
+"steak"
+],
+"source": "lvis"
+},
+{
+"key": "steak_knife",
+"spoken": "steak knife",
+"names": [
+"steak knife"
+],
+"source": "lvis"
+},
+{
+"key": "steering_wheel",
+"spoken": "steering wheel",
+"names": [
+"steering wheel"
+],
+"source": "lvis"
+},
+{
+"key": "stepladder",
+"spoken": "stepladder",
+"names": [
+"stepladder"
+],
+"source": "lvis"
+},
+{
+"key": "step_stool",
+"spoken": "step stool",
+"names": [
+"step stool"
+],
+"source": "lvis"
+},
+{
+"key": "stereo_(sound_system)",
+"spoken": "stereo",
+"names": [
+"stereo"
+],
+"source": "lvis"
+},
+{
+"key": "stew",
+"spoken": "stew",
+"names": [
+"stew"
+],
+"source": "lvis"
+},
+{
+"key": "stirrer",
+"spoken": "stirrer",
+"names": [
+"stirrer"
+],
+"source": "lvis"
+},
+{
+"key": "stirrup",
+"spoken": "stirrup",
+"names": [
+"stirrup"
+],
+"source": "lvis"
+},
+{
+"key": "stool",
+"spoken": "stool",
+"names": [
+"stool"
+],
+"source": "lvis"
+},
+{
+"key": "stop_sign",
+"spoken": "stop sign",
+"names": [
+"stop sign"
+],
+"source": "lvis"
+},
+{
+"key": "brake_light",
+"spoken": "brake light",
+"names": [
+"brake light"
+],
+"source": "lvis"
+},
+{
+"key": "stove",
+"spoken": "stove",
+"names": [
+"stove",
+"kitchen stove",
+"kitchen range"
+],
+"source": "lvis"
+},
+{
+"key": "strainer",
+"spoken": "strainer",
+"names": [
+"strainer"
+],
+"source": "lvis"
+},
+{
+"key": "strap",
+"spoken": "strap",
+"names": [
+"strap"
+],
+"source": "lvis"
+},
+{
+"key": "straw_(for_drinking)",
+"spoken": "drinking straw",
+"names": [
+"drinking straw"
+],
+"source": "lvis"
+},
+{
+"key": "strawberry",
+"spoken": "strawberry",
+"names": [
+"strawberry"
+],
+"source": "lvis"
+},
+{
+"key": "street_sign",
+"spoken": "street sign",
+"names": [
+"street sign"
+],
+"source": "lvis"
+},
+{
+"key": "streetlight",
+"spoken": "streetlight",
+"names": [
+"streetlight",
+"street lamp"
+],
+"source": "lvis"
+},
+{
+"key": "string_cheese",
+"spoken": "string cheese",
+"names": [
+"string cheese"
+],
+"source": "lvis"
+},
+{
+"key": "stylus",
+"spoken": "stylus",
+"names": [
+"stylus"
+],
+"source": "lvis"
+},
+{
+"key": "subwoofer",
+"spoken": "subwoofer",
+"names": [
+"subwoofer"
+],
+"source": "lvis"
+},
+{
+"key": "sugar_bowl",
+"spoken": "sugar bowl",
+"names": [
+"sugar bowl"
+],
+"source": "lvis"
+},
+{
+"key": "sugarcane_(plant)",
+"spoken": "sugarcane",
+"names": [
+"sugarcane"
+],
+"source": "lvis"
+},
+{
+"key": "suit_(clothing)",
+"spoken": "suit",
+"names": [
+"suit"
+],
+"source": "lvis"
+},
+{
+"key": "sunflower",
+"spoken": "sunflower",
+"names": [
+"sunflower"
+],
+"source": "lvis"
+},
+{
+"key": "sunglasses",
+"spoken": "sunglasses",
+"names": [
+"sunglasses"
+],
+"source": "lvis"
+},
+{
+"key": "sunhat",
+"spoken": "sunhat",
+"names": [
+"sunhat"
+],
+"source": "lvis"
+},
+{
+"key": "surfboard",
+"spoken": "surfboard",
+"names": [
+"surfboard"
+],
+"source": "lvis"
+},
+{
+"key": "sushi",
+"spoken": "sushi",
+"names": [
+"sushi"
+],
+"source": "lvis"
+},
+{
+"key": "mop",
+"spoken": "mop",
+"names": [
+"mop"
+],
+"source": "lvis"
+},
+{
+"key": "sweat_pants",
+"spoken": "sweat pants",
+"names": [
+"sweat pants"
+],
+"source": "lvis"
+},
+{
+"key": "sweatband",
+"spoken": "sweatband",
+"names": [
+"sweatband"
+],
+"source": "lvis"
+},
+{
+"key": "sweater",
+"spoken": "sweater",
+"names": [
+"sweater"
+],
+"source": "lvis"
+},
+{
+"key": "sweatshirt",
+"spoken": "sweatshirt",
+"names": [
+"sweatshirt"
+],
+"source": "lvis"
+},
+{
+"key": "sweet_potato",
+"spoken": "sweet potato",
+"names": [
+"sweet potato"
+],
+"source": "lvis"
+},
+{
+"key": "swimsuit",
+"spoken": "swimsuit",
+"names": [
+"swimsuit",
+"swimwear",
+"bathing suit"
+],
+"source": "lvis"
+},
+{
+"key": "sword",
+"spoken": "sword",
+"names": [
+"sword"
+],
+"source": "lvis"
+},
+{
+"key": "syringe",
+"spoken": "syringe",
+"names": [
+"syringe"
+],
+"source": "lvis"
+},
+{
+"key": "Tabasco_sauce",
+"spoken": "Tabasco sauce",
+"names": [
+"Tabasco sauce"
+],
+"source": "lvis"
+},
+{
+"key": "table-tennis_table",
+"spoken": "ping-pong table",
+"names": [
+"table-tennis table",
+"ping-pong table"
+],
+"source": "lvis"
+},
+{
+"key": "table",
+"spoken": "table",
+"names": [
+"table"
+],
+"source": "lvis"
+},
+{
+"key": "table_lamp",
+"spoken": "table lamp",
+"names": [
+"table lamp"
+],
+"source": "lvis"
+},
+{
+"key": "tablecloth",
+"spoken": "tablecloth",
+"names": [
+"tablecloth"
+],
+"source": "lvis"
+},
+{
+"key": "tachometer",
+"spoken": "tachometer",
+"names": [
+"tachometer"
+],
+"source": "lvis"
+},
+{
+"key": "taco",
+"spoken": "taco",
+"names": [
+"taco"
+],
+"source": "lvis"
+},
+{
+"key": "tag",
+"spoken": "tag",
+"names": [
+"tag"
+],
+"source": "lvis"
+},
+{
+"key": "taillight",
+"spoken": "taillight",
+"names": [
+"taillight",
+"rear light"
+],
+"source": "lvis"
+},
+{
+"key": "tambourine",
+"spoken": "tambourine",
+"names": [
+"tambourine"
+],
+"source": "lvis"
+},
+{
+"key": "army_tank",
+"spoken": "army tank",
+"names": [
+"army tank",
+"armored combat vehicle",
+"armoured combat vehicle"
+],
+"source": "lvis"
+},
+{
+"key": "tank_(storage_vessel)",
+"spoken": "storage tank",
+"names": [
+"storage tank"
+],
+"source": "lvis"
+},
+{
+"key": "tank_top_(clothing)",
+"spoken": "tank top",
+"names": [
+"tank top"
+],
+"source": "lvis"
+},
+{
+"key": "tape_(sticky_cloth_or_paper)",
+"spoken": "tape",
+"names": [
+"tape"
+],
+"source": "lvis"
+},
+{
+"key": "tape_measure",
+"spoken": "tape measure",
+"names": [
+"tape measure",
+"measuring tape"
+],
+"source": "lvis"
+},
+{
+"key": "tapestry",
+"spoken": "tapestry",
+"names": [
+"tapestry"
+],
+"source": "lvis"
+},
+{
+"key": "tarp",
+"spoken": "tarp",
+"names": [
+"tarp"
+],
+"source": "lvis"
+},
+{
+"key": "tartan",
+"spoken": "plaid",
+"names": [
+"tartan",
+"plaid"
+],
+"source": "lvis"
+},
+{
+"key": "tassel",
+"spoken": "tassel",
+"names": [
+"tassel"
+],
+"source": "lvis"
+},
+{
+"key": "tea_bag",
+"spoken": "tea bag",
+"names": [
+"tea bag"
+],
+"source": "lvis"
+},
+{
+"key": "teacup",
+"spoken": "teacup",
+"names": [
+"teacup"
+],
+"source": "lvis"
+},
+{
+"key": "teakettle",
+"spoken": "teakettle",
+"names": [
+"teakettle"
+],
+"source": "lvis"
+},
+{
+"key": "teapot",
+"spoken": "teapot",
+"names": [
+"teapot"
+],
+"source": "lvis"
+},
+{
+"key": "teddy_bear",
+"spoken": "teddy bear",
+"names": [
+"teddy bear"
+],
+"source": "lvis"
+},
+{
+"key": "telephone",
+"spoken": "phone",
+"names": [
+"telephone",
+"phone",
+"telephone set"
+],
+"source": "lvis"
+},
+{
+"key": "telephone_booth",
+"spoken": "call box",
+"names": [
+"telephone booth",
+"phone booth",
+"call box"
+],
+"source": "lvis"
+},
+{
+"key": "telephone_pole",
+"spoken": "telephone pole",
+"names": [
+"telephone pole",
+"telegraph pole",
+"telegraph post"
+],
+"source": "lvis"
+},
+{
+"key": "telephoto_lens",
+"spoken": "zoom lens",
+"names": [
+"telephoto lens",
+"zoom lens"
+],
+"source": "lvis"
+},
+{
+"key": "television_camera",
+"spoken": "tv camera",
+"names": [
+"television camera",
+"tv camera"
+],
+"source": "lvis"
+},
+{
+"key": "television_set",
+"spoken": "tv",
+"names": [
+"television set",
+"tv",
+"tv set"
+],
+"source": "lvis"
+},
+{
+"key": "tennis_ball",
+"spoken": "tennis ball",
+"names": [
+"tennis ball"
+],
+"source": "lvis"
+},
+{
+"key": "tennis_racket",
+"spoken": "tennis racket",
+"names": [
+"tennis racket"
+],
+"source": "lvis"
+},
+{
+"key": "tequila",
+"spoken": "tequila",
+"names": [
+"tequila"
+],
+"source": "lvis"
+},
+{
+"key": "thermometer",
+"spoken": "thermometer",
+"names": [
+"thermometer"
+],
+"source": "lvis"
+},
+{
+"key": "thermos_bottle",
+"spoken": "thermos bottle",
+"names": [
+"thermos bottle"
+],
+"source": "lvis"
+},
+{
+"key": "thermostat",
+"spoken": "thermostat",
+"names": [
+"thermostat"
+],
+"source": "lvis"
+},
+{
+"key": "thimble",
+"spoken": "thimble",
+"names": [
+"thimble"
+],
+"source": "lvis"
+},
+{
+"key": "thread",
+"spoken": "yarn",
+"names": [
+"thread",
+"yarn"
+],
+"source": "lvis"
+},
+{
+"key": "thumbtack",
+"spoken": "pushpin",
+"names": [
+"thumbtack",
+"drawing pin",
+"pushpin"
+],
+"source": "lvis"
+},
+{
+"key": "tiara",
+"spoken": "tiara",
+"names": [
+"tiara"
+],
+"source": "lvis"
+},
+{
+"key": "tiger",
+"spoken": "tiger",
+"names": [
+"tiger"
+],
+"source": "lvis"
+},
+{
+"key": "tights_(clothing)",
+"spoken": "leotards",
+"names": [
+"leotards"
+],
+"source": "lvis"
+},
+{
+"key": "timer",
+"spoken": "timer",
+"names": [
+"timer",
+"stopwatch"
+],
+"source": "lvis"
+},
+{
+"key": "tinfoil",
+"spoken": "tinfoil",
+"names": [
+"tinfoil"
+],
+"source": "lvis"
+},
+{
+"key": "tinsel",
+"spoken": "tinsel",
+"names": [
+"tinsel"
+],
+"source": "lvis"
+},
+{
+"key": "tissue_paper",
+"spoken": "tissue paper",
+"names": [
+"tissue paper"
+],
+"source": "lvis"
+},
+{
+"key": "toast_(food)",
+"spoken": "toast",
+"names": [
+"toast"
+],
+"source": "lvis"
+},
+{
+"key": "toaster",
+"spoken": "toaster",
+"names": [
+"toaster"
+],
+"source": "lvis"
+},
+{
+"key": "toaster_oven",
+"spoken": "toaster oven",
+"names": [
+"toaster oven"
+],
+"source": "lvis"
+},
+{
+"key": "toilet",
+"spoken": "toilet",
+"names": [
+"toilet"
+],
+"source": "lvis"
+},
+{
+"key": "toilet_tissue",
+"spoken": "toilet paper",
+"names": [
+"toilet tissue",
+"toilet paper",
+"bathroom tissue"
+],
+"source": "lvis"
+},
+{
+"key": "tomato",
+"spoken": "tomato",
+"names": [
+"tomato"
+],
+"source": "lvis"
+},
+{
+"key": "tongs",
+"spoken": "tongs",
+"names": [
+"tongs"
+],
+"source": "lvis"
+},
+{
+"key": "toolbox",
+"spoken": "toolbox",
+"names": [
+"toolbox"
+],
+"source": "lvis"
+},
+{
+"key": "toothbrush",
+"spoken": "toothbrush",
+"names": [
+"toothbrush"
+],
+"source": "lvis"
+},
+{
+"key": "toothpaste",
+"spoken": "toothpaste",
+"names": [
+"toothpaste"
+],
+"source": "lvis"
+},
+{
+"key": "toothpick",
+"spoken": "toothpick",
+"names": [
+"toothpick"
+],
+"source": "lvis"
+},
+{
+"key": "cover",
+"spoken": "cover",
+"names": [
+"cover"
+],
+"source": "lvis"
+},
+{
+"key": "tortilla",
+"spoken": "tortilla",
+"names": [
+"tortilla"
+],
+"source": "lvis"
+},
+{
+"key": "tow_truck",
+"spoken": "tow truck",
+"names": [
+"tow truck"
+],
+"source": "lvis"
+},
+{
+"key": "towel",
+"spoken": "towel",
+"names": [
+"towel"
+],
+"source": "lvis"
+},
+{
+"key": "towel_rack",
+"spoken": "towel bar",
+"names": [
+"towel rack",
+"towel rail",
+"towel bar"
+],
+"source": "lvis"
+},
+{
+"key": "toy",
+"spoken": "toy",
+"names": [
+"toy"
+],
+"source": "lvis"
+},
+{
+"key": "tractor_(farm_equipment)",
+"spoken": "tractor",
+"names": [
+"tractor"
+],
+"source": "lvis"
+},
+{
+"key": "traffic_light",
+"spoken": "traffic light",
+"names": [
+"traffic light"
+],
+"source": "lvis"
+},
+{
+"key": "dirt_bike",
+"spoken": "dirt bike",
+"names": [
+"dirt bike"
+],
+"source": "lvis"
+},
+{
+"key": "trailer_truck",
+"spoken": "semi truck",
+"names": [
+"trailer truck",
+"tractor trailer",
+"trucking rig"
+],
+"source": "lvis"
+},
+{
+"key": "train_(railroad_vehicle)",
+"spoken": "railroad train",
+"names": [
+"railroad train"
+],
+"source": "lvis"
+},
+{
+"key": "trampoline",
+"spoken": "trampoline",
+"names": [
+"trampoline"
+],
+"source": "lvis"
+},
+{
+"key": "tray",
+"spoken": "tray",
+"names": [
+"tray"
+],
+"source": "lvis"
+},
+{
+"key": "trench_coat",
+"spoken": "trench coat",
+"names": [
+"trench coat"
+],
+"source": "lvis"
+},
+{
+"key": "triangle_(musical_instrument)",
+"spoken": "triangle",
+"names": [
+"triangle"
+],
+"source": "lvis"
+},
+{
+"key": "tricycle",
+"spoken": "tricycle",
+"names": [
+"tricycle"
+],
+"source": "lvis"
+},
+{
+"key": "tripod",
+"spoken": "tripod",
+"names": [
+"tripod"
+],
+"source": "lvis"
+},
+{
+"key": "trousers",
+"spoken": "trousers",
+"names": [
+"trousers"
+],
+"source": "lvis"
+},
+{
+"key": "truck",
+"spoken": "truck",
+"names": [
+"truck"
+],
+"source": "lvis"
+},
+{
+"key": "truffle_(chocolate)",
+"spoken": "chocolate truffle",
+"names": [
+"chocolate truffle"
+],
+"source": "lvis"
+},
+{
+"key": "trunk",
+"spoken": "trunk",
+"names": [
+"trunk"
+],
+"source": "lvis"
+},
+{
+"key": "vat",
+"spoken": "vat",
+"names": [
+"vat"
+],
+"source": "lvis"
+},
+{
+"key": "turban",
+"spoken": "turban",
+"names": [
+"turban"
+],
+"source": "lvis"
+},
+{
+"key": "turkey_(food)",
+"spoken": "turkey",
+"names": [
+"turkey"
+],
+"source": "lvis"
+},
+{
+"key": "turnip",
+"spoken": "turnip",
+"names": [
+"turnip"
+],
+"source": "lvis"
+},
+{
+"key": "turtle",
+"spoken": "turtle",
+"names": [
+"turtle"
+],
+"source": "lvis"
+},
+{
+"key": "turtleneck_(clothing)",
+"spoken": "polo-neck",
+"names": [
+"polo-neck"
+],
+"source": "lvis"
+},
+{
+"key": "typewriter",
+"spoken": "typewriter",
+"names": [
+"typewriter"
+],
+"source": "lvis"
+},
+{
+"key": "umbrella",
+"spoken": "umbrella",
+"names": [
+"umbrella"
+],
+"source": "lvis"
+},
+{
+"key": "underwear",
+"spoken": "underwear",
+"names": [
+"underwear",
+"underclothes",
+"underclothing"
+],
+"source": "lvis"
+},
+{
+"key": "unicycle",
+"spoken": "unicycle",
+"names": [
+"unicycle"
+],
+"source": "lvis"
+},
+{
+"key": "urinal",
+"spoken": "urinal",
+"names": [
+"urinal"
+],
+"source": "lvis"
+},
+{
+"key": "urn",
+"spoken": "urn",
+"names": [
+"urn"
+],
+"source": "lvis"
+},
+{
+"key": "vacuum_cleaner",
+"spoken": "vacuum cleaner",
+"names": [
+"vacuum cleaner"
+],
+"source": "lvis"
+},
+{
+"key": "vase",
+"spoken": "vase",
+"names": [
+"vase"
+],
+"source": "lvis"
+},
+{
+"key": "vending_machine",
+"spoken": "vending machine",
+"names": [
+"vending machine"
+],
+"source": "lvis"
+},
+{
+"key": "vent",
+"spoken": "vent",
+"names": [
+"vent",
+"blowhole",
+"air vent"
+],
+"source": "lvis"
+},
+{
+"key": "vest",
+"spoken": "vest",
+"names": [
+"vest",
+"waistcoat"
+],
+"source": "lvis"
+},
+{
+"key": "videotape",
+"spoken": "videotape",
+"names": [
+"videotape"
+],
+"source": "lvis"
+},
+{
+"key": "vinegar",
+"spoken": "vinegar",
+"names": [
+"vinegar"
+],
+"source": "lvis"
+},
+{
+"key": "violin",
+"spoken": "violin",
+"names": [
+"violin",
+"fiddle"
+],
+"source": "lvis"
+},
+{
+"key": "vodka",
+"spoken": "vodka",
+"names": [
+"vodka"
+],
+"source": "lvis"
+},
+{
+"key": "volleyball",
+"spoken": "volleyball",
+"names": [
+"volleyball"
+],
+"source": "lvis"
+},
+{
+"key": "vulture",
+"spoken": "vulture",
+"names": [
+"vulture"
+],
+"source": "lvis"
+},
+{
+"key": "waffle",
+"spoken": "waffle",
+"names": [
+"waffle"
+],
+"source": "lvis"
+},
+{
+"key": "waffle_iron",
+"spoken": "waffle iron",
+"names": [
+"waffle iron"
+],
+"source": "lvis"
+},
+{
+"key": "wagon",
+"spoken": "wagon",
+"names": [
+"wagon"
+],
+"source": "lvis"
+},
+{
+"key": "wagon_wheel",
+"spoken": "wagon wheel",
+"names": [
+"wagon wheel"
+],
+"source": "lvis"
+},
+{
+"key": "walking_stick",
+"spoken": "walking stick",
+"names": [
+"walking stick"
+],
+"source": "lvis"
+},
+{
+"key": "wall_clock",
+"spoken": "wall clock",
+"names": [
+"wall clock"
+],
+"source": "lvis"
+},
+{
+"key": "wall_socket",
+"spoken": "outlet",
+"names": [
+"wall socket",
+"wall plug",
+"electric outlet"
+],
+"source": "lvis"
+},
+{
+"key": "wallet",
+"spoken": "wallet",
+"names": [
+"wallet",
+"billfold"
+],
+"source": "lvis"
+},
+{
+"key": "walrus",
+"spoken": "walrus",
+"names": [
+"walrus"
+],
+"source": "lvis"
+},
+{
+"key": "wardrobe",
+"spoken": "wardrobe",
+"names": [
+"wardrobe"
+],
+"source": "lvis"
+},
+{
+"key": "washbasin",
+"spoken": "washbowl",
+"names": [
+"washbasin",
+"washbowl",
+"washstand"
+],
+"source": "lvis"
+},
+{
+"key": "automatic_washer",
+"spoken": "washing machine",
+"names": [
+"automatic washer",
+"washing machine"
+],
+"source": "lvis"
+},
+{
+"key": "watch",
+"spoken": "watch",
+"names": [
+"watch",
+"wristwatch"
+],
+"source": "lvis"
+},
+{
+"key": "water_bottle",
+"spoken": "water bottle",
+"names": [
+"water bottle"
+],
+"source": "lvis"
+},
+{
+"key": "water_cooler",
+"spoken": "water cooler",
+"names": [
+"water cooler"
+],
+"source": "lvis"
+},
+{
+"key": "water_faucet",
+"spoken": "water tap",
+"names": [
+"water faucet",
+"water tap"
+],
+"source": "lvis"
+},
+{
+"key": "water_heater",
+"spoken": "water heater",
+"names": [
+"water heater",
+"hot-water heater"
+],
+"source": "lvis"
+},
+{
+"key": "water_jug",
+"spoken": "water jug",
+"names": [
+"water jug"
+],
+"source": "lvis"
+},
+{
+"key": "water_gun",
+"spoken": "water gun",
+"names": [
+"water gun",
+"squirt gun"
+],
+"source": "lvis"
+},
+{
+"key": "water_scooter",
+"spoken": "jet ski",
+"names": [
+"water scooter",
+"sea scooter",
+"jet ski"
+],
+"source": "lvis"
+},
+{
+"key": "water_ski",
+"spoken": "water ski",
+"names": [
+"water ski"
+],
+"source": "lvis"
+},
+{
+"key": "water_tower",
+"spoken": "water tower",
+"names": [
+"water tower"
+],
+"source": "lvis"
+},
+{
+"key": "watering_can",
+"spoken": "watering can",
+"names": [
+"watering can"
+],
+"source": "lvis"
+},
+{
+"key": "watermelon",
+"spoken": "watermelon",
+"names": [
+"watermelon"
+],
+"source": "lvis"
+},
+{
+"key": "weathervane",
+"spoken": "weathervane",
+"names": [
+"weathervane",
+"wind vane"
+],
+"source": "lvis"
+},
+{
+"key": "webcam",
+"spoken": "webcam",
+"names": [
+"webcam"
+],
+"source": "lvis"
+},
+{
+"key": "wedding_cake",
+"spoken": "bridecake",
+"names": [
+"wedding cake",
+"bridecake"
+],
+"source": "lvis"
+},
+{
+"key": "wedding_ring",
+"spoken": "wedding ring",
+"names": [
+"wedding ring",
+"wedding band"
+],
+"source": "lvis"
+},
+{
+"key": "wet_suit",
+"spoken": "wet suit",
+"names": [
+"wet suit"
+],
+"source": "lvis"
+},
+{
+"key": "wheel",
+"spoken": "wheel",
+"names": [
+"wheel"
+],
+"source": "lvis"
+},
+{
+"key": "wheelchair",
+"spoken": "wheelchair",
+"names": [
+"wheelchair"
+],
+"source": "lvis"
+},
+{
+"key": "whipped_cream",
+"spoken": "whipped cream",
+"names": [
+"whipped cream"
+],
+"source": "lvis"
+},
+{
+"key": "whistle",
+"spoken": "whistle",
+"names": [
+"whistle"
+],
+"source": "lvis"
+},
+{
+"key": "wig",
+"spoken": "wig",
+"names": [
+"wig"
+],
+"source": "lvis"
+},
+{
+"key": "wind_chime",
+"spoken": "wind chime",
+"names": [
+"wind chime"
+],
+"source": "lvis"
+},
+{
+"key": "windmill",
+"spoken": "windmill",
+"names": [
+"windmill"
+],
+"source": "lvis"
+},
+{
+"key": "window_box_(for_plants)",
+"spoken": "window box",
+"names": [
+"window box"
+],
+"source": "lvis"
+},
+{
+"key": "windshield_wiper",
+"spoken": "windshield wiper",
+"names": [
+"windshield wiper",
+"windscreen wiper"
+],
+"source": "lvis"
+},
+{
+"key": "windsock",
+"spoken": "windsock",
+"names": [
+"windsock",
+"air sock",
+"air-sleeve"
+],
+"source": "lvis"
+},
+{
+"key": "wine_bottle",
+"spoken": "wine bottle",
+"names": [
+"wine bottle"
+],
+"source": "lvis"
+},
+{
+"key": "wine_bucket",
+"spoken": "wine bucket",
+"names": [
+"wine bucket",
+"wine cooler"
+],
+"source": "lvis"
+},
+{
+"key": "wineglass",
+"spoken": "wineglass",
+"names": [
+"wineglass"
+],
+"source": "lvis"
+},
+{
+"key": "blinder_(for_horses)",
+"spoken": "blinder",
+"names": [
+"blinder"
+],
+"source": "lvis"
+},
+{
+"key": "wok",
+"spoken": "wok",
+"names": [
+"wok"
+],
+"source": "lvis"
+},
+{
+"key": "wolf",
+"spoken": "wolf",
+"names": [
+"wolf"
+],
+"source": "lvis"
+},
+{
+"key": "wooden_spoon",
+"spoken": "wooden spoon",
+"names": [
+"wooden spoon"
+],
+"source": "lvis"
+},
+{
+"key": "wreath",
+"spoken": "wreath",
+"names": [
+"wreath"
+],
+"source": "lvis"
+},
+{
+"key": "wrench",
+"spoken": "wrench",
+"names": [
+"wrench",
+"spanner"
+],
+"source": "lvis"
+},
+{
+"key": "wristband",
+"spoken": "wristband",
+"names": [
+"wristband"
+],
+"source": "lvis"
+},
+{
+"key": "wristlet",
+"spoken": "wristlet",
+"names": [
+"wristlet",
+"wrist band"
+],
+"source": "lvis"
+},
+{
+"key": "yacht",
+"spoken": "yacht",
+"names": [
+"yacht"
+],
+"source": "lvis"
+},
+{
+"key": "yogurt",
+"spoken": "yogurt",
+"names": [
+"yogurt",
+"yoghurt",
+"yoghourt"
+],
+"source": "lvis"
+},
+{
+"key": "yoke_(animal_equipment)",
+"spoken": "yoke",
+"names": [
+"yoke"
+],
+"source": "lvis"
+},
+{
+"key": "zebra",
+"spoken": "zebra",
+"names": [
+"zebra"
+],
+"source": "lvis"
+},
+{
+"key": "zucchini",
+"spoken": "zucchini",
+"names": [
+"zucchini",
+"courgette"
+],
+"source": "lvis"
+},
+{
+"key": "door",
+"spoken": "door",
+"names": [
+"door"
+],
+"source": "extra"
+},
+{
+"key": "door_handle",
+"spoken": "door handle",
+"names": [
+"door handle"
+],
+"source": "extra"
+},
+{
+"key": "light_switch",
+"spoken": "light switch",
+"names": [
+"light switch"
+],
+"source": "extra"
+},
+{
+"key": "power_outlet",
+"spoken": "power outlet",
+"names": [
+"power outlet"
+],
+"source": "extra"
+},
+{
+"key": "power_strip",
+"spoken": "power strip",
+"names": [
+"power strip"
+],
+"source": "extra"
+},
+{
+"key": "extension_cord",
+"spoken": "extension cord",
+"names": [
+"extension cord"
+],
+"source": "extra"
+},
+{
+"key": "charger",
+"spoken": "charger",
+"names": [
+"charger"
+],
+"source": "extra"
+},
+{
+"key": "phone_charger",
+"spoken": "phone charger",
+"names": [
+"phone charger"
+],
+"source": "extra"
+},
+{
+"key": "charging_cable",
+"spoken": "charging cable",
+"names": [
+"charging cable"
+],
+"source": "extra"
+},
+{
+"key": "usb_cable",
+"spoken": "usb cable",
+"names": [
+"usb cable"
+],
+"source": "extra"
+},
+{
+"key": "power_adapter",
+"spoken": "power adapter",
+"names": [
+"power adapter"
+],
+"source": "extra"
+},
+{
+"key": "pill_bottle",
+"spoken": "pill bottle",
+"names": [
+"pill bottle"
+],
+"source": "extra"
+},
+{
+"key": "medicine_bottle",
+"spoken": "medicine bottle",
+"names": [
+"medicine bottle"
+],
+"source": "extra"
+},
+{
+"key": "prescription_bottle",
+"spoken": "prescription bottle",
+"names": [
+"prescription bottle"
+],
+"source": "extra"
+},
+{
+"key": "water_fountain",
+"spoken": "water fountain",
+"names": [
+"water fountain"
+],
+"source": "extra"
+},
+{
+"key": "drinking_fountain",
+"spoken": "drinking fountain",
+"names": [
+"drinking fountain"
+],
+"source": "extra"
+},
+{
+"key": "elevator",
+"spoken": "elevator",
+"names": [
+"elevator"
+],
+"source": "extra"
+},
+{
+"key": "elevator_button",
+"spoken": "elevator button",
+"names": [
+"elevator button"
+],
+"source": "extra"
+},
+{
+"key": "staircase",
+"spoken": "staircase",
+"names": [
+"staircase"
+],
+"source": "extra"
+},
+{
+"key": "handrail",
+"spoken": "handrail",
+"names": [
+"handrail"
+],
+"source": "extra"
+},
+{
+"key": "doorbell",
+"spoken": "doorbell",
+"names": [
+"doorbell"
+],
+"source": "extra"
+},
+{
+"key": "window",
+"spoken": "window",
+"names": [
+"window"
+],
+"source": "extra"
+},
+{
+"key": "window_blinds",
+"spoken": "window blinds",
+"names": [
+"window blinds"
+],
+"source": "extra"
+},
+{
+"key": "smoke_detector",
+"spoken": "smoke detector",
+"names": [
+"smoke detector"
+],
+"source": "extra"
+},
+{
+"key": "exit_sign",
+"spoken": "exit sign",
+"names": [
+"exit sign"
+],
+"source": "extra"
+},
+{
+"key": "hand_sanitizer_dispenser",
+"spoken": "hand sanitizer dispenser",
+"names": [
+"hand sanitizer dispenser"
+],
+"source": "extra"
+},
+{
+"key": "soap_dispenser",
+"spoken": "soap dispenser",
+"names": [
+"soap dispenser"
+],
+"source": "extra"
+},
+{
+"key": "paper_towel_dispenser",
+"spoken": "paper towel dispenser",
+"names": [
+"paper towel dispenser"
+],
+"source": "extra"
+},
+{
+"key": "hand_dryer",
+"spoken": "hand dryer",
+"names": [
+"hand dryer"
+],
+"source": "extra"
+},
+{
+"key": "toilet_paper_roll",
+"spoken": "toilet paper roll",
+"names": [
+"toilet paper roll"
+],
+"source": "extra"
+},
+{
+"key": "coat_hook",
+"spoken": "coat hook",
+"names": [
+"coat hook"
+],
+"source": "extra"
+},
+{
+"key": "whiteboard",
+"spoken": "whiteboard",
+"names": [
+"whiteboard"
+],
+"source": "extra"
+},
+{
+"key": "whiteboard_marker",
+"spoken": "whiteboard marker",
+"names": [
+"whiteboard marker"
+],
+"source": "extra"
+},
+{
+"key": "monitor",
+"spoken": "monitor",
+"names": [
+"monitor"
+],
+"source": "extra"
+},
+{
+"key": "computer",
+"spoken": "computer",
+"names": [
+"computer"
+],
+"source": "extra"
+},
+{
+"key": "office_chair",
+"spoken": "office chair",
+"names": [
+"office chair"
+],
+"source": "extra"
+},
+{
+"key": "desk_lamp",
+"spoken": "desk lamp",
+"names": [
+"desk lamp"
+],
+"source": "extra"
+},
+{
+"key": "headphones",
+"spoken": "headphones",
+"names": [
+"headphones"
+],
+"source": "extra"
+},
+{
+"key": "earbuds",
+"spoken": "earbuds",
+"names": [
+"earbuds"
+],
+"source": "extra"
+},
+{
+"key": "smartwatch",
+"spoken": "smartwatch",
+"names": [
+"smartwatch"
+],
+"source": "extra"
+},
+{
+"key": "tablet",
+"spoken": "tablet",
+"names": [
+"tablet"
+],
+"source": "extra"
+},
+{
+"key": "game_controller",
+"spoken": "game controller",
+"names": [
+"game controller"
+],
+"source": "extra"
+},
+{
+"key": "folder",
+"spoken": "folder",
+"names": [
+"folder"
+],
+"source": "extra"
+},
+{
+"key": "sticky_notes",
+"spoken": "sticky notes",
+"names": [
+"sticky notes"
+],
+"source": "extra"
+},
+{
+"key": "paper_clip",
+"spoken": "paper clip",
+"names": [
+"paper clip"
+],
+"source": "extra"
+},
+{
+"key": "hole_punch",
+"spoken": "hole punch",
+"names": [
+"hole punch"
+],
+"source": "extra"
+},
+{
+"key": "ruler",
+"spoken": "ruler",
+"names": [
+"ruler"
+],
+"source": "extra"
+},
+{
+"key": "glue_stick",
+"spoken": "glue stick",
+"names": [
+"glue stick"
+],
+"source": "extra"
+},
+{
+"key": "highlighter",
+"spoken": "highlighter",
+"names": [
+"highlighter"
+],
+"source": "extra"
+},
+{
+"key": "textbook",
+"spoken": "textbook",
+"names": [
+"textbook"
+],
+"source": "extra"
+},
+{
+"key": "travel_mug",
+"spoken": "travel mug",
+"names": [
+"travel mug"
+],
+"source": "extra"
+},
+{
+"key": "coffee_cup",
+"spoken": "coffee cup",
+"names": [
+"coffee cup"
+],
+"source": "extra"
+},
+{
+"key": "thermos",
+"spoken": "thermos",
+"names": [
+"thermos"
+],
+"source": "extra"
+},
+{
+"key": "lunch_box",
+"spoken": "lunch box",
+"names": [
+"lunch box"
+],
+"source": "extra"
+},
+{
+"key": "food_container",
+"spoken": "food container",
+"names": [
+"food container"
+],
+"source": "extra"
+},
+{
+"key": "cereal_box",
+"spoken": "cereal box",
+"names": [
+"cereal box"
+],
+"source": "extra"
+},
+{
+"key": "milk_carton",
+"spoken": "milk carton",
+"names": [
+"milk carton"
+],
+"source": "extra"
+},
+{
+"key": "soda_can",
+"spoken": "soda can",
+"names": [
+"soda can"
+],
+"source": "extra"
+},
+{
+"key": "snack_bag",
+"spoken": "snack bag",
+"names": [
+"snack bag"
+],
+"source": "extra"
+},
+{
+"key": "granola_bar",
+"spoken": "granola bar",
+"names": [
+"granola bar"
+],
+"source": "extra"
+},
+{
+"key": "dish_soap",
+"spoken": "dish soap",
+"names": [
+"dish soap"
+],
+"source": "extra"
+},
+{
+"key": "dish_rack",
+"spoken": "dish rack",
+"names": [
+"dish rack"
+],
+"source": "extra"
+},
+{
+"key": "kitchen_knife",
+"spoken": "kitchen knife",
+"names": [
+"kitchen knife"
+],
+"source": "extra"
+},
+{
+"key": "cooking_pot",
+"spoken": "cooking pot",
+"names": [
+"cooking pot"
+],
+"source": "extra"
+},
+{
+"key": "oven_mitt",
+"spoken": "oven mitt",
+"names": [
+"oven mitt"
+],
+"source": "extra"
+},
+{
+"key": "electric_kettle",
+"spoken": "electric kettle",
+"names": [
+"electric kettle"
+],
+"source": "extra"
+},
+{
+"key": "recycling_bin",
+"spoken": "recycling bin",
+"names": [
+"recycling bin"
+],
+"source": "extra"
+},
+{
+"key": "trash_bag",
+"spoken": "trash bag",
+"names": [
+"trash bag"
+],
+"source": "extra"
+},
+{
+"key": "light_bulb",
+"spoken": "light bulb",
+"names": [
+"light bulb"
+],
+"source": "extra"
+},
+{
+"key": "batteries",
+"spoken": "batteries",
+"names": [
+"batteries"
+],
+"source": "extra"
+},
+{
+"key": "tool_box",
+"spoken": "tool box",
+"names": [
+"tool box"
+],
+"source": "extra"
+},
+{
+"key": "level_tool",
+"spoken": "level tool",
+"names": [
+"level tool"
+],
+"source": "extra"
+},
+{
+"key": "safety_glasses",
+"spoken": "safety glasses",
+"names": [
+"safety glasses"
+],
+"source": "extra"
+},
+{
+"key": "work_gloves",
+"spoken": "work gloves",
+"names": [
+"work gloves"
+],
+"source": "extra"
+},
+{
+"key": "face_mask",
+"spoken": "face mask",
+"names": [
+"face mask"
+],
+"source": "extra"
+},
+{
+"key": "house_keys",
+"spoken": "house keys",
+"names": [
+"house keys"
+],
+"source": "extra"
+},
+{
+"key": "car_keys",
+"spoken": "car keys",
+"names": [
+"car keys"
+],
+"source": "extra"
+},
+{
+"key": "key_ring",
+"spoken": "key ring",
+"names": [
+"key ring"
+],
+"source": "extra"
+},
+{
+"key": "credit_card",
+"spoken": "credit card",
+"names": [
+"credit card"
+],
+"source": "extra"
+},
+{
+"key": "id_card",
+"spoken": "id card",
+"names": [
+"id card"
+],
+"source": "extra"
+},
+{
+"key": "hair_brush",
+"spoken": "hair brush",
+"names": [
+"hair brush"
+],
+"source": "extra"
+},
+{
+"key": "comb",
+"spoken": "comb",
+"names": [
+"comb"
+],
+"source": "extra"
+},
+{
+"key": "deodorant",
+"spoken": "deodorant",
+"names": [
+"deodorant"
+],
+"source": "extra"
+},
+{
+"key": "lotion_bottle",
+"spoken": "lotion bottle",
+"names": [
+"lotion bottle"
+],
+"source": "extra"
+},
+{
+"key": "nail_clippers",
+"spoken": "nail clippers",
+"names": [
+"nail clippers"
+],
+"source": "extra"
+},
+{
+"key": "tissue_box",
+"spoken": "tissue box",
+"names": [
+"tissue box"
+],
+"source": "extra"
+},
+{
+"key": "cane",
+"spoken": "cane",
+"names": [
+"cane"
+],
+"source": "extra"
+},
+{
+"key": "white_cane",
+"spoken": "white cane",
+"names": [
+"white cane"
+],
+"source": "extra"
+}
+]

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111418">
+  <title>Smart Glasses</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Smart Glasses</h1>
+    <span><a href="photos.html" class="pill">Photos</a> <a href="nod.html" class="pill">Nod</a> <span id="conn" class="pill off">connecting…</span></span>
+  </header>
+
+  <main>
+    <button id="start" class="big">Start audio</button>
+    <p class="hint" id="hint">Tap once to let this page speak. Keep the page open and the screen on
+      while you wear the glasses (phones pause web pages when they lock).</p>
+
+    <section class="card">
+      <h2>Now</h2>
+      <p id="doing" class="doing">—</p>
+      <dl>
+        <dt>LLM</dt><dd id="s-llm">—</dd>
+        <dt>IMU</dt><dd id="s-imu">—</dd>
+        <dt>Matrix</dt><dd id="s-matrix">—</dd>
+        <dt>Audio</dt><dd id="s-audio">—</dd>
+        <dt>MQTT</dt><dd id="s-mqtt">—</dd>
+        <dt>Last</dt><dd id="s-last">—</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Voice</h2>
+      <label>Speed <span id="rate-val">1.0</span>×
+        <input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1.0">
+      </label>
+      <label>Voice
+        <select id="voice"><option value="">phone default</option></select>
+      </label>
+      <button id="test">Test voice</button>
+    </section>
+
+    <section class="card">
+      <h2>Voice questions <span id="voice-state" class="muted"></span></h2>
+      <label>Wake word
+        <input id="wake" autocomplete="off" placeholder="hey glasses">
+      </label>
+      <label class="inline"><input type="checkbox" id="voice-on" checked> Listen for the wake word</label>
+      <div class="row"><button id="save-wake">Save</button> <span id="wake-msg" class="muted small"></span></div>
+      <p class="muted small">Say the wake word, wait for the tone, then ask (or say it all at once:
+        "hey glasses, what is in front of me?"). The LED on the glasses is on while it records your question.</p>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <ol id="history" class="history"></ol>
+    </section>
+  </main>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script src="libs/arduino.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

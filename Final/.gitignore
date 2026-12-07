@@ -1,0 +1,6 @@
+# test photos show Hudson's rooms: kept out of git unless he decides otherwise
+vision/photos/
+vision/models/
+smart-glasses/models/
+voice/models/
+voice/test_audio/

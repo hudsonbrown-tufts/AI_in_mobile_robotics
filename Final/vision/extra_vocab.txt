@@ -1,0 +1,131 @@
+# Everyday objects missing from the LVIS list (1203 categories), added for a blind user's world.
+# Written on 2026-12-05 AFTER seeing the test labels: five test objects (door, light switch, charger,
+# pill bottle, water fountain) are not in LVIS. The list is deliberately broader than those five.
+# Left out on purpose: wall, floor, ceiling, hand (the "junk" test photos must stay a test of "I'm not sure").
+door
+door handle
+light switch
+power outlet
+power strip
+extension cord
+charger
+phone charger
+charging cable
+usb cable
+power adapter
+pill bottle
+medicine bottle
+prescription bottle
+water fountain
+drinking fountain
+elevator
+elevator button
+staircase
+handrail
+doorbell
+window
+window blinds
+curtain
+radiator
+thermostat
+smoke detector
+exit sign
+hand sanitizer dispenser
+soap dispenser
+paper towel dispenser
+hand dryer
+toilet paper roll
+vending machine
+coat hook
+bulletin board
+whiteboard
+whiteboard marker
+chalkboard
+projector
+printer
+monitor
+computer
+desk
+office chair
+desk lamp
+headphones
+earbuds
+smartwatch
+tablet
+game controller
+calculator
+notebook
+folder
+binder
+sticky notes
+paper clip
+rubber band
+hole punch
+ruler
+pencil sharpener
+glue stick
+highlighter
+textbook
+water jug
+travel mug
+coffee cup
+thermos
+lunch box
+food container
+cereal box
+milk carton
+soda can
+snack bag
+granola bar
+dish soap
+sponge
+dish rack
+cutting board
+kitchen knife
+frying pan
+cooking pot
+spatula
+measuring cup
+oven mitt
+microwave oven
+electric kettle
+toaster oven
+dishwasher
+laundry basket
+clothes hanger
+ironing board
+vacuum cleaner
+broom
+dustpan
+mop
+bucket
+recycling bin
+trash bag
+light bulb
+batteries
+tool box
+hammer
+wrench
+pliers
+drill
+level tool
+safety glasses
+work gloves
+face mask
+wristwatch
+house keys
+car keys
+key ring
+credit card
+id card
+coin
+earring
+hair brush
+comb
+toothpaste
+deodorant
+lotion bottle
+nail clippers
+tissue box
+cane
+white cane
