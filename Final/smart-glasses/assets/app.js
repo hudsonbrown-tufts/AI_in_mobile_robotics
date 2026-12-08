@@ -91,30 +91,41 @@ ui.on_message("listening", () => {     // the wake word was heard: a rising tone
 });
 
 // ---------------------------------------------------------------- voice settings
-async function loadSettings() {
-  try {
-    const s = await (await fetch("/api/settings")).json();
-    $("wake").value = s.wake_word || "";
-    $("voice-on").checked = s.voice_on !== false;
-    $("voice-state").textContent = s.voice ? `· ${s.voice}` : "";
-    $("wake-msg").textContent = (s.warnings || []).join("; ");
-  } catch (e) { /* board not answering yet */ }
+// Measured on 101 voices the detector never heard + 3.2 h of other speech (results/wake_word.json)
+const TRADEOFF = [[0.995, "83%", "under 1"], [0.99, "90%", "about 1"], [0.98, "94%", "about 2"],
+                  [0.95, "96%", "about 5"], [0.9, "98%", "about 9"], [0.8, "98%", "about 14"], [0.5, "99%", "about 26"]];
+let sliderBusy = false;
+function showThreshold(t) {
+  $("thr-val").textContent = `${(100 * t).toFixed(1).replace(/\.0$/, "")}%`;
+  $("wake-thr").style.left = `${100 * t}%`;
+  const row = TRADEOFF.reduce((a, b) => Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a);
+  $("thr-hint").textContent = `Around this setting it caught ${row[1]} of "hey glasses" from new voices, ` +
+    `with ${row[2]} false wake(s) per hour. Lower = wakes more easily, but more often by mistake.`;
 }
-async function saveSettings() {
-  const q = `wake_word=${encodeURIComponent($("wake").value)}&voice_on=${$("voice-on").checked ? 1 : 0}`;
+function showSettings(s) {
+  $("voice-on").checked = s.voice_on !== false;
+  $("voice-state").textContent = s.voice ? `· ${s.voice}` : "";
+  if (s.score !== null && s.score !== undefined) $("wake-score").style.width = `${Math.round(100 * s.score)}%`;
+  if (s.peak !== null && s.peak !== undefined) $("wake-peak").textContent = `${Math.round(100 * s.peak)}%`;
+  if (s.threshold && !sliderBusy) { $("thr").value = s.threshold; showThreshold(Number(s.threshold)); }
+}
+$("thr").oninput = () => { sliderBusy = true; showThreshold(Number($("thr").value)); };
+$("thr").onchange = async () => {
   try {
-    const s = await (await fetch(`/api/settings?${q}`, { method: "POST" })).json();
-    $("wake-msg").textContent = s.ok ? ("Saved." + ((s.warnings || []).length ? " " + s.warnings.join("; ") : ""))
-                                     : ("Not saved: " + s.error);
-    if (s.ok) $("wake").value = s.wake_word;
+    const s = await (await fetch(`/api/settings?wake_threshold=${$("thr").value}`, { method: "POST" })).json();
+    $("wake-msg").textContent = `Saved: it wakes when it is at least ${$("thr-val").textContent} sure.`;
+    sliderBusy = false; showSettings(s);
+  } catch (e) { $("wake-msg").textContent = "The board didn't answer."; sliderBusy = false; }
+};
+async function saveSettings() {
+  try {
+    const s = await (await fetch(`/api/settings?voice_on=${$("voice-on").checked ? 1 : 0}`, { method: "POST" })).json();
+    $("wake-msg").textContent = s.ok ? "Saved." : "Not saved.";
+    showSettings(s);
   } catch (e) { $("wake-msg").textContent = "The board didn't answer."; }
 }
-$("save-wake").onclick = saveSettings;
 $("voice-on").onchange = saveSettings;
-loadSettings();
-setInterval(() => fetch("/api/settings").then((r) => r.json()).then((s) => {
-  $("voice-state").textContent = s.voice ? `· ${s.voice}` : "";
-}).catch(() => {}), 5000);
+setInterval(() => fetch("/api/settings").then((r) => r.json()).then(showSettings).catch(() => {}), 400);
 
 ui.on_message("nod", (msg) => {         // the same two-tone beep as the nod trainer: "your nod registered"
   if (unlocked) { tone(1320, 0.12); setTimeout(() => tone(1760, 0.12), 140); }

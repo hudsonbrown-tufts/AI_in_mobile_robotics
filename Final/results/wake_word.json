@@ -1,0 +1,91 @@
+{
+ "chosen": {
+  "threshold": 0.995,
+  "recall_heldout_voices": 0.825,
+  "false_per_hour": 0.63,
+  "recall_windows_voices": 0.667,
+  "false_windows_clips": 2
+ },
+ "table": [
+  {
+   "threshold": 0.5,
+   "recall_heldout_voices": 0.993,
+   "false_per_hour": 26.06,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 11
+  },
+  {
+   "threshold": 0.7,
+   "recall_heldout_voices": 0.993,
+   "false_per_hour": 17.9,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 9
+  },
+  {
+   "threshold": 0.8,
+   "recall_heldout_voices": 0.983,
+   "false_per_hour": 13.82,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 8
+  },
+  {
+   "threshold": 0.9,
+   "recall_heldout_voices": 0.977,
+   "false_per_hour": 9.11,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 6
+  },
+  {
+   "threshold": 0.95,
+   "recall_heldout_voices": 0.96,
+   "false_per_hour": 5.34,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 4
+  },
+  {
+   "threshold": 0.98,
+   "recall_heldout_voices": 0.944,
+   "false_per_hour": 2.2,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 4
+  },
+  {
+   "threshold": 0.99,
+   "recall_heldout_voices": 0.901,
+   "false_per_hour": 1.26,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 3
+  },
+  {
+   "threshold": 0.995,
+   "recall_heldout_voices": 0.825,
+   "false_per_hour": 0.63,
+   "recall_windows_voices": 0.667,
+   "false_windows_clips": 2
+  },
+  {
+   "threshold": 0.999,
+   "recall_heldout_voices": 0.026,
+   "false_per_hour": 0.0,
+   "recall_windows_voices": 0.0,
+   "false_windows_clips": 0
+  }
+ ],
+ "consec": 2,
+ "refractory_s": 2.0,
+ "heldout_negative_hours": 3.185,
+ "heldout_positive_clips": 303,
+ "windows_voice_positive_clips": 24,
+ "windows_voice_negative_clips": 60,
+ "training_windows": 31705,
+ "mined_hard_negatives": 2206,
+ "clips": {
+  "pos": 2712,
+  "near": 1808,
+  "sentence": 1808,
+  "words": 10848
+ },
+ "seconds": 925,
+ "used_threshold": 0.99,
+ "used_threshold_why": "The automatic rule (<= 1 false wake/hour) picked 0.995, which misses 1 in 6 wake words (82.5%); 0.99 catches 90% of held-out voices at ~1.3 false wakes/hour (measured on 3.2 h of held-out speech)."
+}

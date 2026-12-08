@@ -11,8 +11,10 @@ the web page), and "/status" as a command. Every command is logged to
 command_log.jsonl (for the write-up's reliability numbers).
 """
 
+import itertools
 import json
 import queue
+import threading
 import time
 from pathlib import Path
 
@@ -25,8 +27,10 @@ from imu_stream import ImuStream
 from mqtt_link import MqttLink
 from nod_control import NodControl
 from photos import PhotoStore
+from planner import Interrupted as PlannerInterrupted
 from planner import Planner
 from settings import Settings
+from skills import Interrupted as SkillsInterrupted
 from skills import SkillError, Skills
 from voice import Voice
 from web import Web
@@ -39,12 +43,18 @@ HEARTBEAT_S = 5.0
 MAX_QUEUE = 10
 LOG_PATH = Path(__file__).resolve().parent / "command_log.jsonl"
 
-commands = queue.Queue()
+# MQTT is the most important input: it goes first, it interrupts voice / nod work, and while an MQTT
+# command is waiting or running no new voice question or nod starts (Hudson, 2026-12-08).
+commands = queue.PriorityQueue()                 # (priority, order, time, text, source)
+PRIORITY = {"mqtt": 0, "voice": 1, "nod": 2}
+order = itertools.count()
+interrupt = threading.Event()                    # set by an incoming MQTT command while voice / nod work runs
+mqtt_pending = [0]                               # MQTT commands queued or running
 state = {"app": "smart-glasses", "version": VERSION, "state": "starting", "doing": "starting up",
          "started": time.time(), "commands_done": 0, "last_command": None, "last_result": None,
          "matrix": "unknown", "imu": "unknown", "mqtt": "connecting", "llm": "starting",
          "audio": "no Listen page connected", "camera": "closed", "last_seen": None, "nod": "no model yet",
-         "voice": "starting", "listening_led": False, "led_user": "off", "no_audio_led": False,
+         "voice": "starting",
          "errors": []}
 
 
@@ -57,7 +67,14 @@ def on_command(text):
     if commands.qsize() >= MAX_QUEUE:
         link.publish(CMD_TOPIC, "Sorry, I'm busy: too many commands waiting. Try again in a moment.")
         return
-    commands.put((time.time(), text, "mqtt"))
+    mqtt_pending[0] += 1
+    put(text, "mqtt")
+    if state.get("source") in ("voice", "nod") and state["state"] == "busy":
+        interrupt.set()                          # MQTT overrides whatever voice / nod work is running
+
+
+def put(text, source):
+    commands.put((PRIORITY[source], next(order), time.time(), text, source))
 
 
 def status_text():
@@ -105,25 +122,6 @@ def for_voice(plan):
         else:
             out.append(s)
     return out
-led_shown = None
-
-
-def apply_led():
-    """One place decides the 5 mm LED: camera open -> on (privacy rule) > "no audio" warning > the led skill."""
-    global led_shown
-    from skills import LED_MODES
-    if camera.is_open or state["listening_led"]:          # camera on, or recording a spoken question
-        want = LED_MODES["on"]
-    elif state["no_audio_led"]:
-        want = LED_MODES["no_audio"]
-    else:
-        want = LED_MODES[state["led_user"]]
-    if want != led_shown:
-        try:
-            Bridge.call("led_mode", want)
-            led_shown = want
-        except Exception:
-            pass
 
 
 # ------------------------------------------------------------------ main loop --
@@ -143,8 +141,6 @@ def check_hardware():
         state["matrix"] = state["imu"] = "sketch not answering"
     n = web.listening()
     state["audio"] = f"{n} phone(s) listening" if n else "no Listen page connected"
-    if n:                                         # a phone is listening again: stop the "no audio" blink
-        state["no_audio_led"] = False
     state["camera"] = (f"open ({camera.name})" if camera.is_open else "closed") +         (f"; {camera.error}" if camera.error else "")
     state["llm"] = planner.state + (f" ({planner.model})" if planner.model else "")
     state["voice"] = voice.state
@@ -168,7 +164,11 @@ def heartbeat():
 
 def handle(t_received, text, source="mqtt"):
     t0 = time.time()
+    interrupt.clear()
+    state["source"] = source
     voice.paused = True                          # don't listen to ourselves while answering
+    abort = None if source == "mqtt" else interrupt   # only voice / nod work can be interrupted
+    skills.abort = abort
     is_nod = text == NOD_COMMAND
     quick = fixed_commands.STATUS.match(text) is not None          # /status: answered at once, no LLM
     doing = "nod: looking" if is_nod else ("answering /status" if quick else "thinking (LLM)")
@@ -180,7 +180,10 @@ def handle(t_received, text, source="mqtt"):
     elif text == NOT_CAUGHT:
         plan, how = [{"skill": "say", "text": "Sorry, I didn't catch that."}], "voice (not understood)"
     else:
-        plan, how = planner.plan(text, channel="voice" if source == "voice" else "mqtt")
+        try:
+            plan, how = planner.plan(text, channel="voice" if source == "voice" else "mqtt", abort=abort)
+        except PlannerInterrupted:
+            plan, how = [], "interrupted by an MQTT command (while planning)"
         if source == "voice":
             plan = for_voice(plan)
     t_plan = time.time() - t0
@@ -188,6 +191,8 @@ def handle(t_received, text, source="mqtt"):
     try:
         results = skills.run_plan(plan)
         outcome, detail = "done", results
+    except SkillsInterrupted:
+        outcome, detail = "interrupted", "an MQTT command came in, so this was dropped"
     except SkillError as exc:
         outcome, detail = "failed", str(exc)
         try:
@@ -200,6 +205,12 @@ def handle(t_received, text, source="mqtt"):
     if outcome != "done":
         state["errors"] = (state["errors"] + [f"{time.strftime('%H:%M:%S')} {detail}"])[-5:]
     voice.paused = False
+    if source == "mqtt":
+        mqtt_pending[0] = max(0, mqtt_pending[0] - 1)
+    if how.startswith("interrupted"):
+        outcome, detail = "interrupted", "an MQTT command came in, so this was dropped"
+    skills.abort = None
+    state["source"] = None
     entry = {"t": time.strftime("%Y-%m-%d %H:%M:%S"), "command": text, "source": source, "how": how, "plan": plan,
              "outcome": outcome, "detail": detail, "wait_s": round(t0 - t_received, 3),
              "plan_s": round(t_plan, 3), "run_s": round(time.time() - t0, 3)}
@@ -223,19 +234,17 @@ def loop():
             except Exception:
                 pass
             state.update(state="idle", doing="nothing (waiting for a command)")
-    apply_led()
     stream.poll()                                # head motion for the nod detector
     if nod.take():
         try:                                     # the Listen page beeps, so the wearer knows the nod registered
             web.ui.send_message("nod", {"id": nod.event_id, "acting": nod.enabled and state["state"] == "idle"})
         except Exception:
             pass
-        if nod.enabled and state["state"] == "idle" and commands.empty():
-            commands.put((time.time(), NOD_COMMAND, "nod"))
+        if nod.enabled and state["state"] == "idle" and commands.empty() and not mqtt_pending[0]:
+            put(NOD_COMMAND, "nod")
     while not voice_events.empty():              # wake word / spoken question (from the voice thread)
         kind, text = voice_events.get_nowait()
         if kind == "wake":
-            state["listening_led"] = True        # privacy: the LED is on while a question is recorded
             state["doing"] = "listening for your question"
             try:
                 web.ui.send_message("listening", {})
@@ -244,10 +253,12 @@ def loop():
                 pass
             log("voice: wake word heard")
         elif kind == "question":
-            state["listening_led"] = False
             log(f"voice: heard {text!r}")
             web.answer("heard", text or "(not understood)")
-            commands.put((time.time(), text if text else NOT_CAUGHT, "voice"))
+            if mqtt_pending[0]:
+                log("voice: question dropped (an MQTT command comes first)")
+            else:
+                put(text if text else NOT_CAUGHT, "voice")
     if now - last_check > 2.0:
         last_check = now
         check_hardware()
@@ -255,7 +266,7 @@ def loop():
         last_heartbeat = now
         heartbeat()
     try:
-        t_received, text, source = commands.get(timeout=0.2)
+        _, _, t_received, text, source = commands.get(timeout=0.2)
     except queue.Empty:
         return
     handle(t_received, text, source)

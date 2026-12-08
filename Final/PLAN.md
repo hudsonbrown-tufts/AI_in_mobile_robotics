@@ -337,6 +337,7 @@ picture or data file is.
     of one attention head.
 
 ## 11. Decisions (Hudson, 2026-12-02)
+0. **2026-12-08: the 5 mm LED was removed** (it broke). There is no "camera / mic on" light any more; the privacy rule in section 8 about the LED no longer applies.
 1. Camera: the Midterm 2 USB webcam (it has the microphone). Lights: a standard 5 mm LED to show the camera is on, plus the UNO Q's LED matrix. No RGB strip.
 2. Topic: `ME193/q/hudson/cmd`, for commands and replies. Replies are marked, so the board ignores its own.
 3. A 3D-printed glasses frame.

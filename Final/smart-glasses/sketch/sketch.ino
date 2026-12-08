@@ -1,7 +1,7 @@
 // Smart Glasses (ME193 final), STM32 side.
 //
 // Stage 1: the LED matrix (text, still if it fits, otherwise scrolling).
-// Stage 4: matrix icons, the head IMU (MPU-6050), the 5 mm "camera on" LED.
+// Stage 4: matrix icons and the head IMU (MPU-6050).
 //
 // Bridge functions (all provide_safe: they run in loop()'s thread):
 //   show_text(text) -> 0 = fits, shown still; 1 = scrolls. Printable ASCII,
@@ -20,18 +20,16 @@
 //                      ROWS_PER_REPLY rows at 50 Hz (4 readings at 200 Hz averaged), each 6 int16:
 //                      accel in counts (2048 per g) and gyro with its offset removed (16.4 counts per deg/s).
 //                      seq = the number of the first row (so python can see gaps); rows are removed once sent.
-//   led_mode(m)     -> the 5 mm LED on D13: 0 off, 1 on, 2 blink, 3 "no audio" pattern.
 //   ping()          -> sketch version.
 //
 // IMU wiring (as HW6-HW8): VCC -> 3.3V, GND -> GND, SDA -> SDA, SCL -> SCL, AD0 low -> 0x68.
-// LED: D13 -> 220 ohm -> LED anode, LED cathode -> GND.
 // The matrix is drawn rotated 180 degrees (FLIP_180): the board sits upside down on the glasses.
 #include <Arduino_RouterBridge.h>
 #include <Arduino_LED_Matrix.h>
 #include <Wire.h>
 #include <math.h>
 
-const int SKETCH_VERSION = 5;
+const int SKETCH_VERSION = 6;
 
 // ---------------------------------------------------------------- matrix -----
 const int MATRIX_COLS = 13;
@@ -370,19 +368,6 @@ void readImu() {
   updateImu(v);
 }
 
-// ---------------------------------------------------------------- 5 mm LED ---
-const int LED_PIN = 13;
-int ledMode = 0;
-
-void updateLed() {
-  unsigned long t = millis();
-  bool on = false;
-  if (ledMode == 1) on = true;
-  else if (ledMode == 2) on = (t / 250) % 2 == 0;                 // blink 2 Hz
-  else if (ledMode == 3) on = (t % 2000) < 120 || ((t % 2000) > 240 && (t % 2000) < 360);  // double flash: no audio
-  digitalWrite(LED_PIN, on ? HIGH : LOW);
-}
-
 // ---------------------------------------------------------------- Bridge -----
 int show_text(String text) {
   char buf[MAX_TEXT + 1];
@@ -433,14 +418,10 @@ String get_rows() {
   return String(out);
 }
 
-int led_mode(int m) { ledMode = (m >= 0 && m <= 3) ? m : 0; return ledMode; }
-
 int ping() { return SKETCH_VERSION; }
 
 // ---------------------------------------------------------------- main -------
 void setup() {
-  pinMode(LED_PIN, OUTPUT);
-  digitalWrite(LED_PIN, LOW);
   matrix.begin();
   matrix.setGrayscaleBits(3);
   matrix.clear();
@@ -459,12 +440,10 @@ void setup() {
   Bridge.provide_safe("get_imu", get_imu);
   Bridge.provide_safe("zero_imu", zero_imu);
   Bridge.provide_safe("get_rows", get_rows);
-  Bridge.provide_safe("led_mode", led_mode);
   Bridge.provide_safe("ping", ping);
 }
 
 void loop() {
   readImu();
   drawMatrix();
-  updateLed();
 }

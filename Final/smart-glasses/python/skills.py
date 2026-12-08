@@ -15,17 +15,21 @@ import skills_spec
 MAX_MATRIX_TEXT = 100            # the Bridge refuses messages over ~128 bytes
 SAFE_TOPIC = re.compile(r"^[A-Za-z0-9_\-]+(/[A-Za-z0-9_\-]+)*$")
 ICON_NAMES = skills_spec.ICONS   # same order as ICONS[] in the sketch
-LED_MODES = {"off": 0, "on": 1, "blink": 2, "no_audio": 3}
 
 
 class SkillError(Exception):
     pass
 
 
+class Interrupted(Exception):
+    """An MQTT command came in while voice / nod work was running."""
+
+
 class Skills:
     def __init__(self, link, cmd_topic, web, state, status_text, camera=None, identifier=None, log=print):
         self.link, self.cmd_topic, self.web, self.state = link, cmd_topic, web, state
         self.camera, self.identifier = camera, identifier
+        self.abort = None                      # set by main.py for voice / nod work: MQTT overrides it
         self.status_text = status_text
         self.log = log
 
@@ -36,9 +40,14 @@ class Skills:
         except Exception as exc:
             raise SkillError(f"the glasses' microcontroller isn't answering ({name}: {exc})")
 
+    def check(self):
+        if self.abort is not None and self.abort.is_set():
+            raise Interrupted()
+
     def _wait_shown(self, chars):
         limit = time.time() + (chars * 6 + 20) * 0.07 + 4.0
         while time.time() < limit:
+            self.check()
             try:
                 if int(Bridge.call("text_passes")) >= 1:
                     return
@@ -68,25 +77,18 @@ class Skills:
         self._wait_shown(0)
         return f"showed the {icon} icon"
 
-    def led(self, mode):
-        """The 5 mm LED. main.py's apply_led() decides what it actually shows: while the camera is open
-        it is always on (privacy rule), then the "no audio" warning, then this setting."""
-        self.state["led_user"] = mode
-        self.state["no_audio_led"] = False
-        return f"LED {mode}"
-
     def say(self, text):
         """Spoken on the phone AND written on the matrix, at the same time; done when both are."""
         clean = "".join(ch if 32 <= ord(ch) < 127 else "?" for ch in str(text))[:MAX_MATRIX_TEXT]
         self._call("show_text", clean)                 # starts on the matrix (doesn't wait)
         self.web.answer("said", text)
-        spoken = self.web.say(text)                    # waits until the phone has said it
+        spoken = self.web.say(text, abort=self.abort)  # waits until the phone has said it
+        self.check()
         self._wait_shown(len(clean))                   # and until the matrix has shown it in full
         if spoken:
             return f"said {text!r} on the phone and showed it on the matrix"
         # nobody listening: it is on the matrix only; blink the "no audio" pattern and say so
         self.state["audio"] = "no Listen page connected"
-        self.state["no_audio_led"] = True              # main.py blinks the "no audio" pattern until a phone listens
         return f"no phone listening: showed {text!r} on the matrix only"
 
     def imu(self, what):
@@ -101,7 +103,10 @@ class Skills:
         return value
 
     def wait(self, seconds):
-        time.sleep(max(0, min(30, float(seconds))))
+        end = time.time() + max(0, min(30, float(seconds)))
+        while time.time() < end:                   # in small steps, so an MQTT command can interrupt
+            self.check()
+            time.sleep(min(0.1, max(0, end - time.time())))
         return f"waited {seconds} s"
 
     def reply(self, text, topic=None):
@@ -120,10 +125,6 @@ class Skills:
         """Look through the camera and name the object (identify.py), honestly: "maybe ..." / "something I can't identify"."""
         if self.camera is None or self.identifier is None or not self.identifier.ready():
             raise SkillError("my object model isn't installed yet")
-        try:                                       # privacy rule: the LED is on BEFORE the camera takes the picture
-            Bridge.call("led_mode", LED_MODES["on"])
-        except Exception:
-            pass
         frame = self.camera.latest(max_age=0.5, wait=4.0, settled_s=1.0)
         if frame is None:
             raise SkillError(self.camera.error or "the camera gave no picture")
@@ -139,6 +140,7 @@ class Skills:
     def run_plan(self, plan):
         values, results = {}, []
         for step in plan:
+            self.check()
             skill = step.get("skill")
             text = self.fill(step["text"], values) if "text" in step else None
             if skill == "matrix_text":
@@ -147,8 +149,6 @@ class Skills:
             elif skill == "matrix_icon":
                 self.state["doing"] = f"showing the {step['icon']} icon"
                 results.append(self.matrix_icon(step["icon"]))
-            elif skill == "led":
-                results.append(self.led(step["mode"]))
             elif skill == "say":
                 self.state["doing"] = f"saying {text!r}"
                 results.append(self.say(text))

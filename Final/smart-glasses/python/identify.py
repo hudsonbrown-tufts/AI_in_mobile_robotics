@@ -50,7 +50,7 @@ class Identifier:
                 raise FileNotFoundError(f"the object model isn't on the board yet ({MODEL.name}): "
                                         "run python Final/vision/setup_identify.py")
             t0 = time.time()
-            self.model = ClipNamer("mobileclip_s0", MODEL, VOCAB, EMBEDS, threads=4)
+            self.model = ClipNamer("mobileclip_s0", MODEL, VOCAB, EMBEDS, threads=2)   # 2: leave cores for the LLM
             self.log(f"identify: MobileCLIP-S0 loaded in {time.time() - t0:.1f} s")
         return self.model
 

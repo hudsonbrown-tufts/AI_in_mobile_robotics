@@ -18,13 +18,11 @@ MAX_STEPS = 8
 MAX_TEXT = 100
 IMU_WHAT = ["yaw", "pitch", "roll", "motion"]
 ICONS = ["smile", "heart", "check", "x", "question", "eye", "arrow_left", "arrow_right"]
-LED_MODES = ["on", "off", "blink"]
 
 # name -> (arguments {arg: kind}, what it does: the line the LLM sees)
 SKILLS = {
     "matrix_text": ({"text": "text"}, "show text on the LED matrix"),
     "matrix_icon": ({"icon": ICONS}, "show a small picture on the LED matrix"),
-    "led": ({"mode": LED_MODES}, "the 5 mm LED on the glasses: on, off or blink"),
     "say": ({"text": "text"}, "speak text out loud on the speaker"),
     "identify": ({}, "look through the camera and name the object in front: gives {object}"),
     "imu": ({"what": IMU_WHAT}, "read the head IMU: yaw, pitch or roll in degrees, or motion (still/moving): gives {yaw} {pitch} {roll} or {motion}"),

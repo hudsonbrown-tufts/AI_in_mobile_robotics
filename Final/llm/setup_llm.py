@@ -29,7 +29,7 @@ CANDIDATES = {
                      "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"),
 }
 CTX = 2048
-THREADS = 4
+THREADS = 3                 # leave one core for the app (wake word, IMU, camera): with all 4, llama.cpp collapses to ~0.2 tok/s whenever anything else runs
 
 
 def main():

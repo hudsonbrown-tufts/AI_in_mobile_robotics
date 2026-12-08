@@ -513,9 +513,95 @@ Hudson's plan: Stage 5 = the head nod with a training page; the wake word and vo
 - at first **"no microphone"**: inside the App Lab container `/proc/asound/cards` doesn't exist. `find_mic()` now parses `arecord -l` (checked: it lists `card 0: camera`). That fix was **deployed, but not yet confirmed**: right after the deploy the board stopped answering (WiFi blip or power, unknown). Hudson paused here.
 
 ### Next (Stage 5.1, continue)
-1. Board reachable again → check the status says "listening for 'hey glasses'" + the CPU use of the voice thread (the board must keep up live).
+1. ~~Board reachable → listening, CPU~~: done (listening; ~44% of one core).
 2. Hudson: open the Listen page, Start audio, say "hey glasses" ... "what is in front of me?". Check the tone, LED, answer, false wakes while talking normally.
 3. If the board went down from power again: a solid 5 V / 3 A supply (the LLM + Vosk + camera together).
+
+## 2026-12-08: a TRAINED "hey glasses" wake-word detector (works for any voice without training on it)
+Hudson: the Vosk text-matching wake word "doesn't work very well" in real use. The wake word is now fixed to **"hey glasses"**.
+
+**How it works for anyone's voice:** it was trained once on hundreds of different (synthetic) voices, so it learns the word, not a person.
+- **Training speech:** Piper TTS `en_US-libritts_r-medium` = **904 speakers** (LibriTTS-R, real people's voices). `Final/voice/wake/make_wake_data.py`: per speaker 3 × "hey glasses" (random speed / expressiveness / punctuation), 2 near-misses ("hey classes", "the glasses", "okay glasses", "hey there" ...) and 2 sentences.
+  - **Every 9th speaker (101) is held out:** never trained on, only tested.
+- **Features:** openWakeWord's pretrained ONNX models (melspectrogram + Google speech embedding, Apache-2.0, copied into `smart-glasses/wake_data/`). One 96-number embedding per 80 ms of the last 0.79 s; the detector sees the last 16 (about 1.3 s).
+  - `smart-glasses/python/wake_features.py` is shared by training and the board.
+  - **Bug found:** my first streaming code placed its 80 ms steps 160 samples off the training grid; batch vs stream differed by up to 6.7. Fixed (absolute sample positions). Now identical (max difference 0) for chunks of 333 / 1000 / 4000 samples.
+- **Augmentation:** a 2 s canvas of silence / white / pink / brown noise / quiet babble, random gain, synthetic room echo, a cheap-mic band-pass; the phrase ends at a random point near the end.
+- **Model:** a small MLP (16×96 → 96 → LayerNorm → 96 → 1), PyTorch on the laptop, **exported to numpy** (`wake_data/hey_glasses.npz`). The numpy forward pass equals torch (0.997494 both). Fires after 2 high windows in a row, then is quiet for 2 s. `smart-glasses/python/wake_detector.py`.
+
+**Round 1** (only 50 sentences + 25 near-misses as negatives): caught 98% of held-out voices at 0.9, but **~100 false wakes/hour**. It learned "not these sentences" instead of "not anything else".
+
+**Round 2:**
+- **+10,848 clips of random 3–9-word sequences** from the 10,000 most common English words (`make_wake_negatives.py`, `common_words.txt`; sequences with "hey glasses" discarded);
+- **2 rounds of hard-negative mining** (the windows of training negatives the detector wrongly scored ≥ 0.3 were added as negatives: 1.3%, then 0.4%).
+- 17,176 clips, 29,499 training windows + 2,206 mined. Training: 15 min on the laptop.
+- Held-out results (101 new voices; false wakes on **3.2 h** of held-out speech + noise; `results/wake_word.json`):
+
+| threshold | caught (held-out voices) | false wakes / hour | Windows SAPI voices caught |
+|---|---|---|---|
+| 0.9 | 97.7% | 9.1 | 2/3 |
+| 0.95 | 96.0% | 5.3 | 2/3 |
+| 0.98 | 94.4% | 2.2 | 2/3 |
+| **0.99 (used)** | **90.1%** | **1.3** | 2/3 |
+| 0.995 | 82.5% | 0.6 | 2/3 |
+
+- The automatic rule (≤ 1/hour) picked 0.995; **0.99 is used** because it misses half as many wake words for about 1 false wake an hour.
+- A false wake only gives a tone, 5 s of listening, then "didn't catch that".
+- **Weak spot:** the two Windows voices (not from Piper) only woke it 2 times in 3. Voices unlike the training ones are less reliable, so real people need to try it.
+
+**voice.py v2:**
+- the trained detector listens all the time;
+- **Vosk only writes down the question after the wake**, with 0.3 s of pre-roll, so "hey glasses what's this" in one breath keeps its first word;
+- the wake-word setting was removed; the Listen page shows the fixed wake word, voice on/off and a **live wake-score bar**.
+
+**On the board** (Keeb Haus 5g, 192.168.1.137):
+- deployed; status **"listening for 'hey glasses'"**, score 0.002 at rest, mic level 2028. So the **mic fix (`arecord -l`) is confirmed**.
+- The whole app uses about **44% of one core** while listening (load average 0.93 of 4).
+
+## 2026-12-08: a "how sure it must be" slider for the wake word
+- Hudson: saying "hey glasses", the detector was "moderately sure but not super sure", so it didn't reach 0.99.
+- **The Listen page's Voice card:**
+  - a slider from 50% to 99.5% (saved as `wake_threshold` in `data/settings.json`, applied to the running detector at once);
+  - a red line on the live score bar where it wakes;
+  - **"best in the last 3 s"** (`WakeDetector.peak()`, the last 40 scores), so a short peak isn't missed by the 0.4 s page refresh;
+  - a hint with the measured trade-off near the chosen setting (from `results/wake_word.json`, e.g. 95% → about 96% caught, about 5 false wakes/hour).
+- Tested through `/api/settings`: 0.95 then back to 0.99, applied live; the peak is reported.
+- For the write-up: the synthetic training voices are cleaner than a real voice through the webcam mic, so real scores run lower. Lowering the threshold trades more false wakes for fewer misses. Hudson's chosen setting and his real-world miss/false-wake counts belong in the results.
+
+## 2026-12-08: MQTT first: it overrides voice and nod; the LLM on 3 cores
+Hudson: "now it isn't listening to mqtt. mqtt should be the most important thing. have it override everything else."
+
+**What was wrong** (from `command_log.jsonl` and the llm-server timings):
+- An MQTT command ("put a heart on the screen") took **86.7 s** to plan, and a voice one 104.7 s. Generation fell from ~3 to **0.22 tokens/s**.
+- The prompt cache was fine (9–25 new tokens) and there was **no swapping** (zram 4 KB used, 2.6 GB free).
+- The cause is CPU contention: llama.cpp on all **4** cores collapses whenever anything else needs a core (the wake-word detector, Vosk, the camera model at 4 threads, the app).
+
+**Fixes:**
+- **LLM on 3 threads** (`setup_llm.py THREADS = 3`), the camera model on 2 (`identify.py`), so one core is left for the app.
+  - Measured with the wake detector running alongside: prompt 3.2 tokens/s, generation **2.2 tokens/s, steady**. An MQTT plan takes about **20 s** (19.3–26.5 s) instead of 11 s on an idle board / 87 s when contended.
+- **MQTT has priority** (`main.py`):
+  - a priority queue (MQTT, then voice, then nod);
+  - an MQTT command arriving while voice/nod work runs sets `interrupt`;
+  - while an MQTT command is queued or running, no nod is queued and a finished voice question is dropped (logged);
+  - the voice listener is paused while any command runs.
+- **Interrupting really stops the work:**
+  - the planner streams the LLM answer, and a watcher thread **shuts the connection** the moment the flag is set (llama-server then stops generating);
+  - every skill step and wait checks the flag (matrix scroll, `wait`, waiting for the phone to finish speaking).
+  - Board test (`testing/test_interrupt_board.py`): flag set at 1.5 s → planner stopped at **1.50 s**. The first version checked only between streamed tokens and took 7.8 s (the LLM sends nothing while it reads the prompt).
+- **After the deploy:** `/status` in 0.3 s; "write Hi on the LED matrix and then tell me over MQTT that it is done" → "I am done" in 24.1 s.
+- **Seen once at start-up:** `ValueError: Too many packets in payload` from the web page's Socket.IO library (a phone page reconnecting with a backlog); the app kept running.
+
+## 2026-12-08: the 5 mm LED removed (broken)
+- Hudson: "the blue led isn't working". The board check showed the code side was fine: sketch v5, D13 = PB13 is a plain GPIO in the Zephyr pin map, and `led_mode` 2 (blink) and 1 (on) were accepted. Hudson: the LED is broken; remove it from the code.
+- **Removed:**
+  - the sketch's LED (pin, `updateLed`, `led_mode`; now **sketch v6**);
+  - the `led` skill (`skills_spec.SKILLS`; the grammar and prompt follow automatically);
+  - `skills.led` and the "LED on before the picture" step in `identify`;
+  - `main.apply_led` and its state (camera-on / listening / "no audio" patterns);
+  - the page texts; `testing/led_check_board.py`.
+- **LLM test sets:** the 8 LED commands (6 in `command_set.py`, 2 in the hold-out) are now **out of domain** (must be refused). Benchmark results before this date used the old skill list with `led`.
+- **Lost with it:** the visible "camera / mic is on" indicator for people nearby (PLAN section 8, privacy).
+- Checked on the board: sketch version 6, listening; all 80 expected plans pass the checker.
 
 ### Next
 - **Hudson:** reload the Listen page and check the nod beep. Optionally record more normal movement (about 10 min) for a meaningful false-trigger number.

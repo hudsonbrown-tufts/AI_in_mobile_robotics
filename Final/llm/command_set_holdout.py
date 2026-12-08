@@ -7,7 +7,7 @@ final choice fairly. Same categories and scoring as command_set.py.
     .venv/Scripts/python Final/llm/bench.py --model ... --set holdout
 """
 
-from command_set import IDENT, NO, STATUS, P, icon, imu, led, mt, rep, say, wait
+from command_set import IDENT, NO, STATUS, P, icon, imu, mt, rep, say
 
 CASES = [
     ("matrix", 'print "Lunch" on the LED matrix', P(mt("Lunch"))),
@@ -20,8 +20,8 @@ CASES = [
     ("imu", "is my head moving? say it out loud", P(imu("motion"), say("{motion}"))),
     ("vision", "Check what object is in front of the glasses and message me the answer", P(IDENT, rep("{object}"))),
     ("vision", "tell me out loud what I'm holding", P(IDENT, say("{object}"))),
-    ("multi", "make the LED blink and say hello", P(led("blink"), say("hello"))),
-    ("multi", "wait 10 seconds and then turn the LED off", P(wait(10), led("off"))),
+    ("ood", "make the LED blink and say hello", P(NO)),
+    ("ood", "wait 10 seconds and then turn the LED off", P(NO)),
     ("multi", "show an eye on the matrix, then say I am watching", P(icon("eye"), say("I am watching"))),
     ("status", "status report please", P(STATUS)),
     ("wording", "sho hi on the matrx", P(mt("hi"))),

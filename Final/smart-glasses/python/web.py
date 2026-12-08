@@ -47,7 +47,7 @@ class Web:
             self.listeners = {s: v for s, v in self.listeners.items() if now - v[0] < LISTENER_TIMEOUT_S}
             return sum(1 for _, unlocked in self.listeners.values() if unlocked)
 
-    def say(self, text):
+    def say(self, text, abort=None):
         """Speak on the phone. True when a page said it was spoken; False if nobody is listening or it timed out."""
         if self.listening() == 0:
             return False
@@ -60,7 +60,9 @@ class Web:
                 if left <= 0:
                     self.log(f"web: no 'spoken' for {msg_id} (phone screen locked?)")
                     return False
-                self.cond.wait(left)
+                if abort is not None and abort.is_set():
+                    return False
+                self.cond.wait(min(left, 0.2))
             self.spoken.discard(msg_id)
         return True
 
@@ -73,27 +75,23 @@ class Web:
 
     # ------------------------------------------------------------ settings (the Listen page's Settings card)
     def add_settings_api(self, settings, voice):
-        """GET /api/settings, POST /api/settings?wake_word=...&voice_on=1. A wake word with words the speech
-        model doesn't know, or more than 3 words, is refused; a short single word is allowed with a warning."""
-        from voice import clean_wake
+        """GET /api/settings, POST /api/settings?voice_on=1. The wake word is always "hey glasses"
+        (a trained detector, so it can't be changed by typing); the page shows its live score."""
+        from voice import WAKE_WORD
 
         def get():
-            wake = settings.get("wake_word")
-            return {**settings.data, "warnings": voice.check(wake), "voice": voice.state}
+            return {"wake_word": WAKE_WORD, "voice_on": settings.get("voice_on", True), "voice": voice.state,
+                    "score": voice.score(), "peak": voice.peak(), "threshold": voice.threshold(), "level": voice.level}
 
-        def post(wake_word: str = None, voice_on: int = None):
-            if wake_word is not None:
-                wake = clean_wake(wake_word)
-                problems = voice.check(wake)
-                fatal = [p for p in problems if not p.startswith("a short single word")]
-                if fatal:
-                    return {"ok": False, "error": "; ".join(fatal), **settings.data}
-                settings.update(wake_word=wake)
-                voice.set_wake_word(wake)
-                self.log(f"settings: wake word is now {wake!r}")
+        def post(voice_on: int = None, wake_threshold: float = None):
             if voice_on is not None:
                 settings.update(voice_on=bool(voice_on))
-            return {"ok": True, **settings.data, "warnings": voice.check(settings.get("wake_word"))}
+            if wake_threshold is not None:                   # the "how sure it must be" slider
+                t = min(0.999, max(0.3, float(wake_threshold)))
+                settings.update(wake_threshold=t)
+                voice.set_threshold(t)
+                self.log(f"settings: wake threshold {t}")
+            return {"ok": True, **get()}
 
         self.ui.expose_api("GET", "/api/settings", get)
         self.ui.expose_api("POST", "/api/settings", post)

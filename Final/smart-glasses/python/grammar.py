@@ -3,8 +3,8 @@
 llama.cpp picks the next token among those the grammar still allows, so with
 these the model physically cannot:
   - write broken JSON or anything outside the plan;
-  - use a skill that doesn't exist, or a bad argument (an icon, IMU axis or LED
-    mode not on the list, a wait over 30 s);
+  - use a skill that doesn't exist, or a bad argument (an icon or IMU axis not on
+    the list, a wait over 30 s);
   - mix cannot_do with other steps, or write more than MAX_STEPS steps;
   - put a placeholder other than {yaw} {pitch} {roll} {motion} {object} in text.
 What the grammar can't check (a value used before it's found, or found and never

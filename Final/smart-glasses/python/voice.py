@@ -1,20 +1,18 @@
-"""Wake word + spoken questions (Stage 5.1), fully offline with Vosk (vosk-model-small-en-us-0.15).
+"""Wake word + spoken questions (Stage 5.1 v2), fully offline.
 
-VoiceEngine (testable on the laptop with WAV files) takes 16 kHz mono 16-bit audio chunks and runs ONE
-full Vosk recognizer all the time (no grammar). Each utterance (speech between pauses) is checked:
-  wake       the utterance STARTS with the exact wake phrase ("hey glasses, what is this?"), or it is ONLY
-             the wake phrase with its first word blurred ("a glasses" / "the glasses" in noise).
-             "the glasses are on the table" or "hey classes" do not wake it.
-  question   the words after the wake phrase in the same utterance, or else the next utterance
-             (up to NO_SPEECH_S of silence, MAX_QUESTION_S in all).
-Any wake word works at once (nothing is trained). Measured on synthetic speech
-(Final/testing/test_voice_synth.py) this beat a grammar-limited recognizer (fewer false wakes, and
-Vosk's grammar mode crashed now and then).
-Events (returned by feed()): ("wake", None), ("question", text) -- text "" if nothing was understood.
+Wake word: always "hey glasses", detected by a small TRAINED detector (wake_detector.py). It was trained
+once on 803 synthetic voices and tested on 101 voices it never heard, so it works for anyone without
+training on their voice (Final/voice/wake/, results/wake_word.json). The first version matched Vosk's
+text against the wake phrase; that worked on test voices but poorly in real use.
+Question: after the wake word, Vosk (vosk-model-small-en-us-0.15, offline) writes down the question until
+it hears the end of the utterance, MAX_QUESTION_S in all, or NO_SPEECH_S without speech. Vosk only runs
+then, so listening costs little CPU.
 
+VoiceEngine (testable on the laptop with WAV files): feed() 16 kHz mono 16-bit chunks ->
+events ("wake", None), ("question", text) -- text "" if nothing was understood.
 Voice (the board) reads the webcam's microphone with arecord in a thread and puts the events in a
-queue for main.py (every Bridge call stays in the main thread). Audio is never saved. While
-`paused` (the glasses are answering) the microphone is still read, but nothing is listened for.
+queue for main.py (every Bridge call stays in the main thread). Audio is never saved. While `paused`
+(the glasses are answering) the microphone is still read, but nothing is listened for.
 """
 
 import json
@@ -22,12 +20,19 @@ import re
 import subprocess
 import threading
 import time
+from collections import deque
 from pathlib import Path
 
+import numpy as np
 from vosk import KaldiRecognizer, Model, SetLogLevel
 
+from wake_detector import MODEL as WAKE_MODEL
+from wake_detector import WakeDetector
+
+WAKE_WORD = "hey glasses"
 RATE = 16000
 CHUNK = 4000                       # bytes = 0.125 s of 16-bit mono audio
+PREROLL_S = 0.3                    # audio just before the wake fired goes to the question too
 MAX_QUESTION_S = 8.0
 NO_SPEECH_S = 5.0
 APP = Path(__file__).resolve().parent.parent
@@ -35,83 +40,48 @@ MODEL_DIR = APP / "models" / "vosk-model-small-en-us-0.15"
 SetLogLevel(-1)
 
 
-def clean_wake(text):
-    return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", "", str(text).lower())).strip()
-
-
-def check_wake_word(model, wake):
-    """-> list of warnings ([] = fine). Every word must be in the model's vocabulary."""
-    words = clean_wake(wake).split()
-    problems = []
-    if not words:
-        return ["type a wake word"]
-    if len(words) > 3:
-        problems.append("use at most 3 words")
-    find = getattr(model, "vosk_model_find_word", None) or getattr(model, "find_word")   # name differs by vosk version
-    missing = [w for w in words if find(w) < 0]
-    if missing:
-        problems.append(f"not in the speech model's vocabulary: {', '.join(missing)}")
-    if len(words) == 1 and len(words[0]) < 6:
-        problems.append("a short single word wakes the glasses by mistake more often; two words are safer")
-    return problems
-
-
 class VoiceEngine:
-    def __init__(self, model, wake_word):
-        self.model = model
-        self.rec = KaldiRecognizer(model, RATE)
-        self.set_wake_word(wake_word)
+    def __init__(self, vosk_model, detector):
+        self.model = vosk_model
+        self.det = detector
         self.mode = "listening"
+        self.q_rec = None
         self.q_start = 0.0
+        self.heard = False
         self.t = 0.0                               # seconds of audio fed so far (the engine's clock)
-
-    def set_wake_word(self, wake):
-        self.wake = clean_wake(wake)
-        self.wake_words = self.wake.split()
-
-    def match_wake(self, text):
-        """-> None (no wake) or the rest of the utterance after the wake phrase ("" if none)."""
-        words = clean_wake(text).split()
-        n = len(self.wake_words)
-        if not n or len(words) < n:
-            return None
-        if words[:n] == self.wake_words:                         # exact wake phrase at the start
-            return " ".join(words[n:])
-        if n >= 2 and len(words) == n and words[1:] == self.wake_words[1:] and len(words[0]) <= 4:
-            return ""                                            # only the wake phrase, first word blurred
-        return None
-
-    def _utterance(self, text):
-        if self.mode == "listening":
-            rest = self.match_wake(text)
-            if rest is None:
-                return []
-            if rest:                                             # "hey glasses what is this" in one go
-                return [("wake", None), ("question", rest)]
-            self.mode, self.q_start = "question", self.t
-            return [("wake", None)]
-        if text:                                                 # the question
-            self.mode = "listening"
-            return [("question", text)]
-        return []
+        self.recent = deque(maxlen=int(PREROLL_S * RATE * 2 / CHUNK) + 1)
 
     def feed(self, chunk):
-        """Feed audio; returns a list of events."""
+        """Feed audio (bytes); returns a list of events."""
         self.t += len(chunk) / (2 * RATE)
-        events = []
-        if self.rec.AcceptWaveform(chunk):                       # Vosk heard the end of an utterance
-            events = self._utterance(json.loads(self.rec.Result()).get("text", ""))
-        if self.mode == "question" and not events:
-            waited = self.t - self.q_start
-            partial = json.loads(self.rec.PartialResult()).get("partial", "")
-            if waited > MAX_QUESTION_S or (not partial and waited > NO_SPEECH_S):
-                self.mode = "listening"
-                final = json.loads(self.rec.FinalResult()).get("text", "")
-                events = [("question", final)]
-        return events
+        fired = self.det.feed(np.frombuffer(chunk, np.int16))   # always fed, so its timing stays continuous
+        self.recent.append(chunk)
+        if self.mode == "listening":
+            if not fired:
+                return []
+            self.mode, self.q_start, self.heard = "question", self.t, False
+            self.q_rec = KaldiRecognizer(self.model, RATE)
+            pre = b"".join(self.recent)[-int(PREROLL_S * RATE) * 2:]
+            self.q_rec.AcceptWaveform(pre)
+            return [("wake", None)]
+        # question mode
+        if self.q_rec.AcceptWaveform(chunk):       # Vosk heard the end of an utterance
+            text = json.loads(self.q_rec.Result()).get("text", "")
+            if text:
+                return self._done(text)
+        elif json.loads(self.q_rec.PartialResult()).get("partial"):
+            self.heard = True
+        waited = self.t - self.q_start
+        if waited > MAX_QUESTION_S or (not self.heard and waited > NO_SPEECH_S):
+            return self._done(json.loads(self.q_rec.FinalResult()).get("text", ""))
+        return []
+
+    def _done(self, text):
+        self.mode, self.q_rec = "listening", None
+        return [("question", text.strip())]
 
     def stop_question(self):
-        self.mode = "listening"
+        self.mode, self.q_rec = "listening", None
 
 
 def find_mic():
@@ -134,25 +104,36 @@ class Voice:
         self.state = "starting"
         self.paused = False
         self.engine = None
-        self.model = None
         self.level = 0
         threading.Thread(target=self._run, daemon=True).start()
 
-    def set_wake_word(self, wake):
-        if self.engine:
-            self.engine.set_wake_word(wake)
+    def score(self):
+        return round(self.engine.det.last_score, 3) if self.engine else None
 
-    def check(self, wake):
-        return check_wake_word(self.model, wake) if self.model else ["the speech model isn't loaded yet"]
+    def peak(self):
+        return round(self.engine.det.peak(), 3) if self.engine else None
+
+    def threshold(self):
+        return self.engine.det.threshold if self.engine else self.settings.get("wake_threshold")
+
+    def set_threshold(self, t):
+        if self.engine:
+            self.engine.det.threshold = float(t)
 
     def _run(self):
         if not MODEL_DIR.exists():
             self.state = "no speech model (run Final/voice/setup_voice.py)"
             return
+        if not WAKE_MODEL.exists():
+            self.state = "no wake-word model (train it: Final/voice/wake/train_wake.py)"
+            return
         t0 = time.time()
-        self.model = Model(str(MODEL_DIR))
-        self.engine = VoiceEngine(self.model, self.settings.get("wake_word"))
-        self.log(f"voice: model loaded in {time.time() - t0:.1f} s; wake word {self.engine.wake!r}")
+        self.engine = VoiceEngine(Model(str(MODEL_DIR)), WakeDetector())
+        saved = self.settings.get("wake_threshold")      # the Listen page's slider (default: the trained value)
+        if saved:
+            self.engine.det.threshold = float(saved)
+        self.log(f"voice: models loaded in {time.time() - t0:.1f} s; wake word {WAKE_WORD!r} "
+                 f"(threshold {self.engine.det.threshold})")
         while True:
             dev = find_mic()
             if dev is None:
@@ -167,13 +148,13 @@ class Voice:
                     chunk = proc.stdout.read(CHUNK)
                     if not chunk:
                         break
-                    samples = memoryview(chunk).cast("h")
-                    self.level = max(abs(s) for s in samples[::8]) if len(samples) else 0
+                    samples = np.frombuffer(chunk, np.int16)
+                    self.level = int(np.abs(samples).max()) if len(samples) else 0
                     if not self.settings.get("voice_on", True) or self.paused:
                         self.state = "off" if not self.settings.get("voice_on", True) else "busy (not listening)"
                         self.engine.stop_question()
                         continue
-                    self.state = (f"listening for {self.engine.wake!r}" if self.engine.mode == "listening"
+                    self.state = (f"listening for {WAKE_WORD!r}" if self.engine.mode == "listening"
                                   else "recording the question")
                     for ev in self.engine.feed(chunk):
                         self.events.put(ev)

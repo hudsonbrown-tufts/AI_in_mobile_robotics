@@ -4,3 +4,4 @@ vision/models/
 smart-glasses/models/
 voice/models/
 voice/test_audio/
+voice/wake_data/

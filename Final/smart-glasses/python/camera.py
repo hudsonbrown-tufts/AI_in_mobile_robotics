@@ -4,8 +4,6 @@
   (Stage 0: the webcam was /dev/video0 + video1, the Qualcomm video encoder/decoder video2/3).
 - Opened on demand, kept open while something uses it (the photo page's preview,
   identify), and closed after IDLE_CLOSE_S without use.
-- `is_open` drives the 5 mm LED (main.py): the camera never runs without the LED
-  on (privacy rule, PLAN section 8).
 """
 
 import glob

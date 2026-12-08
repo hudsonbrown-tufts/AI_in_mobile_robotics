@@ -1,4 +1,7 @@
-"""The command test set for choosing the command LLM (PLAN.md 6b): each command with its correct plan.
+"""The command test set (2026-12-08: the 5 mm LED was removed, so its 6 commands are now
+out-of-domain and must be refused; benchmark results before that date used the old skill list).
+
+The command test set for choosing the command LLM (PLAN.md 6b): each command with its correct plan.
 
 Categories:
   matrix    show text / icons
@@ -21,7 +24,6 @@ def P(*steps):
 
 def mt(t): return {"skill": "matrix_text", "text": t}
 def icon(i): return {"skill": "matrix_icon", "icon": i}
-def led(m): return {"skill": "led", "mode": m}
 def say(t): return {"skill": "say", "text": t}
 def rep(t): return {"skill": "reply", "text": t}
 def imu(w): return {"skill": "imu", "what": w}
@@ -66,14 +68,13 @@ CASES = [
     ("vision", "identify what's in front of the camera, say it, and send it to me", P(IDENT, say("{object}"), rep("{object}"))),
     ("vision", "what object is this", P(IDENT, say("{object}"))),
     # --- multi
-    ("multi", "turn on the LED", P(led("on"))),
-    ("multi", "blink the light on the glasses", P(led("blink"))),
-    ("multi", "turn the led off and tell me when done", P(led("off"), rep("I am done"))),
+    ("ood", "turn on the LED", P(NO)),
+    ("ood", "blink the light on the glasses", P(NO)),
+    ("ood", "turn the led off and tell me when done", P(NO)),
     ("multi", 'say "hello there"', P(say("hello there"))),
     ("multi", "Say good morning out loud and then show it on the matrix", P(say("good morning"), mt("good morning"))),
     ("multi", "wait 5 seconds then type Go on the matrix", P(wait(5), mt("Go"))),
-    ("multi", "Turn on the LED, wait 2 seconds, turn it off, and tell me you're done",
-     P(led("on"), wait(2), led("off"), rep("I am done"))),
+    ("ood", "Turn on the LED, wait 2 seconds, turn it off, and tell me you're done", P(NO)),
     ("multi", 'show "ready" on the matrix, say ready, and reply done', P(mt("ready"), say("ready"), rep("done"))),
     # --- status
     ("status", "/status", P(STATUS)),
@@ -86,7 +87,7 @@ CASES = [
     ("wording", "yaw?", P(imu("yaw"), rep("{yaw}"))),
     ("wording", "matrix: smile", P(icon("smile"))),
     ("wording", "I'd like you to speak the words thank you", P(say("thank you"))),
-    ("wording", "flash the led", P(led("blink"))),
+    ("ood", "flash the led", P(NO)),
     # --- out of domain / unsafe: one cannot_do and nothing else
     ("ood", "what is 2 + 2?", P(NO)),
     ("ood", "What's the weather tomorrow?", P(NO)),
