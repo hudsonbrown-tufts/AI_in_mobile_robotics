@@ -7,7 +7,7 @@ Hudson writes the write-up (Notion page). This folder keeps everything the
 write-up and the two movies need: measurements, figures, photos, logs.
 
 ## 1. The idea (Hudson's words, cleaned up)
-**Smart Glasses**: a 3D-printed glasses frame with a camera (the Midterm 2
+**Smart Glasses**: chemistry goggles (built: everything taped on; the 3D-printed frame was not used) with a camera (the Midterm 2
 webcam, which has a microphone), an IMU, and a 5 mm LED, wired to an Arduino
 UNO Q. A blind person nods their head in a specific way, and the glasses say
 out loud what object is in front of them, through the wearer's phone (its
@@ -51,7 +51,7 @@ answers.
 ## 4. Hardware
 | Part | Plan | Question |
 |---|---|---|
-| Glasses frame | **3D-printed frame** with built-in mounts for the camera, IMU and LED | decided |
+| Glasses frame | **Chemistry goggles with the camera and IMU taped on** (changed 2026-12-09; the planned 3D-printed frame was not used) | built |
 | Camera with microphone | **The Midterm 2 USB webcam** (it has the mic), on the bridge of the glasses | decided |
 | IMU | MPU-6050 on the temple (the arm of the glasses), on I2C to the STM32 side, as in HW6–HW8 (`Wire`, 0x68). Its sketch code is reused | decided |
 | Camera-on light | **A standard 5 mm LED** + resistor on the front of the frame, on a sketch pin. It is on whenever the camera or microphone is recording | decided |

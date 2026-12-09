@@ -610,3 +610,17 @@ Hudson: "now it isn't listening to mqtt. mqtt should be the most important thing
 - **Hudson:** point the glasses at real objects and try identify. Also re-take the keyboard photos (lost) if wanted.
 - Re-measure the speeds with 4 threads on a solid 5 V / 3 A supply (laptop/power-bank power was marginal).
 - Stage 4, part 3: the microphone (speech to text) and the wake word.
+
+## Videos (2026-12-08)
+
+- **Movie 1 (system, 60 s, captions, no voice-over):** `videos/system_movie.mp4`, made by `videos/make_system_movie.py`.
+  - Drawn paper cut-outs, posed "on twos" (6 poses/s) with hand-placed wobble.
+  - The sound is the app's real tones (nod beep, listening tone), plus paper taps.
+  - Scenes: title, hardware, nod, identify, voice, MQTT plan, refusal, end card. To change a caption, edit `CAPTIONS` and re-run (about 30 s).
+- **Movie 2 (transformer, 2–4 min, Hudson's voice-over):** the script is in `videos/transformer_script.md` (11 sections, about 3 min 20 s). Waiting for Hudson's recordings; then fetch the real tokens and next-token probabilities from the board's llama-server.
+- **Movie 2 rendered (2026-12-09):** `videos/transformer_movie.mp4` (3:17), made by `videos/make_transformer_movie.py` from "Voice Recording.m4a".
+  - Retakes: the last take of each part is used (`SECTIONS`). The movie soundtrack was re-transcribed to check this.
+  - Pictures are timed to Vosk word times (`transcribe_voice.py` -> `data/voice_words.json`).
+  - Real data: the token split and IDs come from Qwen2.5's tokenizer (`data/qwen2.5_tokenizer.json`).
+  - The next-token bars (parts 8-9) and attention weights (part 5) are illustrations, marked on screen (the board was off). To use real bars, set `NEXT_TOKEN` + `NEXT_TOKEN_IS_REAL` and re-run (~1 min).
+- The 1-min movie now shows chemistry goggles with the parts taped on (not a 3D-printed frame).
